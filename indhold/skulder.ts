@@ -136,6 +136,10 @@ export const skulder: Region = {
     {
       id: "objektivt",
       titel: "Objektivt",
+      // 2026-12-02 (lægens ønske om færre rækker): kernen er inspektion, aktiv/passiv bevægelighed,
+      // smertebue, Hawkins, kraft og AC-led. De øvrige er "ekstra" og står under "Vis flere fund" (F);
+      // de dukker selv op, når et kernefund peger i deres retning (fremHvis), og er altid med, når de
+      // er besvaret. Ingen felter er fjernet, og rangeringen bruger dem uændret. Ren visning, UDKAST.
       felter: [
         {
           id: "fejlstilling",
@@ -150,6 +154,8 @@ export const skulder: Region = {
           id: "roedme",
           label: "Rødme",
           type: "enkelt",
+          ekstra: true,
+          fremHvis: [[{ felt: "feber", er: "ja" }]],
           valg: [
             { id: "ingen", label: "Ingen", notat: "Ingen rødme." },
             { id: "ja", label: "Ja", notat: "Rødme." }
@@ -159,6 +165,8 @@ export const skulder: Region = {
           id: "varme",
           label: "Varme",
           type: "enkelt",
+          ekstra: true,
+          fremHvis: [[{ felt: "feber", er: "ja" }]],
           valg: [
             { id: "ingen", label: "Ingen", notat: "Ingen varmeøgning." },
             { id: "ja", label: "Ja", notat: "Varmeøgning." }
@@ -216,18 +224,10 @@ export const skulder: Region = {
           id: "neer",
           label: "Neer",
           type: "enkelt",
+          ekstra: true,
           valg: [
             { id: "neg", label: "Negativ", notat: "Neers test negativ." },
             { id: "pos", label: "Positiv", notat: "Neers test positiv." }
-          ]
-        },
-        {
-          id: "jobe",
-          label: "Jobe/empty can",
-          type: "enkelt",
-          valg: [
-            { id: "neg", label: "Negativ", notat: "Jobes test (empty can) negativ." },
-            { id: "pos", label: "Positiv", notat: "Jobes test (empty can) positiv." }
           ]
         },
         {
@@ -243,9 +243,22 @@ export const skulder: Region = {
           ]
         },
         {
+          id: "jobe",
+          label: "Jobe/empty can",
+          type: "enkelt",
+          ekstra: true,
+          fremHvis: [[{ felt: "kraft", er: "abd" }], [{ felt: "kraft", er: "udad" }], [{ felt: "kraft", er: "flere" }]],
+          valg: [
+            { id: "neg", label: "Negativ", notat: "Jobes test (empty can) negativ." },
+            { id: "pos", label: "Positiv", notat: "Jobes test (empty can) positiv." }
+          ]
+        },
+        {
           id: "erlag",
           label: "ER lag (arm ved siden)",
           type: "enkelt",
+          ekstra: true,
+          fremHvis: [[{ felt: "kraft", er: "abd" }], [{ felt: "kraft", er: "udad" }], [{ felt: "kraft", er: "flere" }]],
           valg: [
             { id: "neg", label: "Negativ", notat: "Intet udadrotations-lag (ER lag sign negativ)." },
             { id: "pos", label: "Positiv", notat: "Udadrotations-lag (ER lag sign positiv)." }
@@ -255,6 +268,8 @@ export const skulder: Region = {
           id: "droparm",
           label: "Drop arm",
           type: "enkelt",
+          ekstra: true,
+          fremHvis: [[{ felt: "kraft", er: "abd" }], [{ felt: "kraft", er: "udad" }], [{ felt: "kraft", er: "flere" }]],
           valg: [
             { id: "neg", label: "Negativ", notat: "Drop arm-test negativ." },
             { id: "pos", label: "Positiv", notat: "Drop arm-test positiv." }
@@ -264,6 +279,8 @@ export const skulder: Region = {
           id: "bellypress",
           label: "Belly press",
           type: "enkelt",
+          ekstra: true,
+          fremHvis: [[{ felt: "kraft", er: "indad" }], [{ felt: "kraft", er: "flere" }]],
           valg: [
             { id: "neg", label: "Negativ", notat: "Belly press-test negativ." },
             { id: "pos", label: "Positiv", notat: "Belly press-test positiv." }
@@ -273,6 +290,8 @@ export const skulder: Region = {
           id: "apprehension",
           label: "Apprehension",
           type: "enkelt",
+          ekstra: true,
+          fremHvis: [[{ felt: "luksationer", er: "en" }], [{ felt: "luksationer", er: "flere" }], [{ felt: "traumetype", er: "luksation" }]],
           valg: [
             { id: "neg", label: "Negativ", notat: "Apprehension-test negativ." },
             { id: "pos", label: "Positiv", notat: "Apprehension-test positiv." }

@@ -28,6 +28,15 @@ describe("tolkTast – region åben", () => {
     expect(tolkTast({ key: "ArrowDown", repeat: true }, "felt", "region")).toEqual({ type: "flyt", retning: 1 });
   });
 
+  it("F folder ekstra fund ud/ind i felterne, men ikke i tekstfelter, panel eller på startskærmen", () => {
+    expect(tolkTast({ key: "f" }, "felt", "region")).toEqual({ type: "flereFund" });
+    expect(tolkTast({ key: "F" }, "felt", "region")).toEqual({ type: "flereFund" });
+    expect(tolkTast({ key: "f" }, "tekst", "region")).toEqual({ type: "ingen" });
+    expect(tolkTast({ key: "f" }, "panel", "region")).toEqual({ type: "ingen" });
+    expect(tolkTast({ key: "f" }, "felt", "start")).toEqual({ type: "ingen" });
+    expect(tolkTast({ key: "f", repeat: true }, "felt", "region")).toEqual({ type: "ingen" });
+  });
+
   it("holdt N-tast (repeat) gentager ikke", () => {
     expect(tolkTast({ key: "n", repeat: true }, "felt", "region")).toEqual({ type: "ingen" });
     expect(tolkTast({ key: "N", repeat: true }, "felt", "region")).toEqual({ type: "ingen" });

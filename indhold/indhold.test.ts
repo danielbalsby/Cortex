@@ -67,6 +67,15 @@ describe.each(regioner)("indhold: $navn", (region) => {
     for (const felt of felter) tjekBetingelser(felt.visHvis, `visHvis i "${felt.id}"`);
   });
 
+  it("har fremHvis kun på ekstra fund, og betingelserne peger på eksisterende felter og valg", () => {
+    for (const felt of felter.filter((item) => item.fremHvis)) {
+      expect(felt.ekstra, `"${felt.id}" har fremHvis uden at være ekstra`).toBe(true);
+      for (const gruppe of felt.fremHvis ?? []) tjekBetingelser(gruppe, `fremHvis i "${felt.id}"`);
+    }
+    // Tekstfelter (Supplerende) foldes aldrig væk.
+    for (const felt of felter.filter((item) => item.ekstra)) expect(felt.type, `"${felt.id}"`).not.toBe("tekst");
+  });
+
   it("har en notatskabelon, hvor hvert felt indgår præcis én gang (undtagen felter kun til flag)", () => {
     const iNotat = region.notat.flatMap((afsnit) => afsnit.felter);
     unikke(iNotat, "notatskabelonen");

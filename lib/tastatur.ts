@@ -1,16 +1,46 @@
 import type { Felt, Region, Svar } from "../indhold/typer";
-import { alleFelter, erSynligt, saetSvar } from "./notat";
+import { alleFelter, erSynligt, passer, saetSvar } from "./notat";
 
-export function synligeFelter(region: Region, svar: Svar): Felt[] {
-  return alleFelter(region).filter((felt) => erSynligt(felt, svar));
+/**
+ * Står feltet på skærmen? Synligt (visHvis) og – for ekstra fund – enten udfoldet,
+ * besvaret eller fremhævet af fremHvis. Et besvaret felt foldes aldrig væk.
+ */
+export function erVist(felt: Felt, svar: Svar, flereFund: boolean): boolean {
+  if (!erSynligt(felt, svar)) return false;
+  if (!felt.ekstra || flereFund || felt.id in svar) return true;
+  return (felt.fremHvis ?? []).some((gruppe) => passer(gruppe, svar));
 }
 
-/** Feltet før/efter det aktive blandt de synlige. Bliver stående i enderne. */
-export function naboFelt(region: Region, svar: Svar, aktivId: string | undefined, retning: 1 | -1): string | undefined {
-  const felter = synligeFelter(region, svar);
+/** Ekstra fund, der lige nu er foldet væk (synlige, men ikke vist). */
+export function sammenfoldede(felter: readonly Felt[], svar: Svar): Felt[] {
+  return felter.filter((felt) => felt.ekstra && erSynligt(felt, svar) && !erVist(felt, svar, false));
+}
+
+export function synligeFelter(region: Region, svar: Svar, flereFund = true): Felt[] {
+  return alleFelter(region).filter((felt) => erVist(felt, svar, flereFund));
+}
+
+/** Feltet før/efter det aktive blandt de viste. Bliver stående i enderne. */
+export function naboFelt(
+  region: Region,
+  svar: Svar,
+  aktivId: string | undefined,
+  retning: 1 | -1,
+  flereFund = true
+): string | undefined {
+  const felter = synligeFelter(region, svar, flereFund);
   if (felter.length === 0) return undefined;
   const index = felter.findIndex((felt) => felt.id === aktivId);
-  if (index === -1) return felter[0].id;
+  if (index === -1) {
+    // Det aktive felt er foldet væk: gå til nærmeste viste felt i den ønskede retning.
+    const alle = alleFelter(region);
+    const fra = alle.findIndex((felt) => felt.id === aktivId);
+    if (fra === -1) return felter[0].id;
+    const vist = new Set(felter.map((felt) => felt.id));
+    const efter = alle.slice(fra + 1).find((felt) => vist.has(felt.id));
+    const foer = alle.slice(0, fra).reverse().find((felt) => vist.has(felt.id));
+    return (retning === 1 ? efter ?? foer : foer ?? efter)?.id;
+  }
   return felter[Math.min(felter.length - 1, Math.max(0, index + retning))].id;
 }
 
@@ -39,14 +69,15 @@ export function vaelgMedTal(
 }
 
 /**
- * N-genvejen: udfylder normalfundet i de synlige felter, der har et
+ * N-genvejen: udfylder normalfundet i de viste felter, der har et
  * normalfund og endnu ikke er besvaret. Overskriver aldrig et eksisterende svar.
  */
-export function udfyldNormale(region: Region, svar: Svar): Svar {
+export function udfyldNormale(region: Region, svar: Svar, flereFund = true): Svar {
   let naeste = svar;
   for (const felt of alleFelter(region)) {
     const normal = felt.valg?.find((valg) => valg.normal);
-    if (!normal || felt.id in naeste || !erSynligt(felt, naeste)) continue;
+    // Felter, der er foldet væk, udfyldes ikke: lægen har ikke set dem.
+    if (!normal || felt.id in naeste || !erVist(felt, naeste, flereFund)) continue;
     naeste = saetSvar(region, naeste, felt.id, felt.type === "flere" ? [normal.id] : normal.id);
   }
   return naeste;

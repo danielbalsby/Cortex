@@ -20,6 +20,7 @@ export type Handling =
   | { type: "flyt"; retning: 1 | -1 }
   | { type: "tal"; tal: number }
   | { type: "normal" }
+  | { type: "flereFund" }
   | { type: "fortryd" }
   | { type: "tilNotat" }
   | { type: "tagForslag" }
@@ -64,5 +65,7 @@ export function tolkTast(tast: Tast, fokus: Fokus, skaerm: Skaerm): Handling {
   if (fokus === "tekst") return INGEN; // almindelig skrivning
   if (/^[1-9]$/.test(tast.key)) return { type: "tal", tal: Number(tast.key) };
   if (tast.key === "n" || tast.key === "N") return { type: "normal" };
+  // F folder de ekstra fund ud eller ind (fx skulderens bekræftende tests).
+  if (tast.key === "f" || tast.key === "F") return { type: "flereFund" };
   return INGEN;
 }

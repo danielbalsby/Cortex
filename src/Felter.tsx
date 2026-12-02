@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import type { Felt, Region, Svar } from "../indhold/typer";
 import { lignerCpr } from "../lib/cpr";
 import { erSynligt } from "../lib/notat";
+import { erVist, sammenfoldede } from "../lib/tastatur";
 
 type Props = {
   region: Region;
@@ -11,12 +12,33 @@ type Props = {
   onAktiv: (feltId: string) => void;
   onSvar: (feltId: string, vaerdi: string | string[]) => void;
   nSat?: readonly string[]; // felter udfyldt af N og ikke rørt siden
+  flereFund?: boolean; // ekstra fund foldet ud (tast F)
+  onFlereFund?: () => void;
 };
 
-export function Felter({ region, svar, aktivFelt, onAktiv, onSvar, nSat = [] }: Props) {
+export function Felter({ region, svar, aktivFelt, onAktiv, onSvar, nSat = [], flereFund = false, onFlereFund }: Props) {
   return (
     <>
-      {region.grupper.map((gruppe) => (
+      {region.grupper.map((gruppe) => {
+        const viste = gruppe.felter.filter((felt) => erVist(felt, svar, flereFund));
+        const foldet = sammenfoldede(gruppe.felter, svar);
+        const harEkstra = gruppe.felter.some((felt) => felt.ekstra && erSynligt(felt, svar));
+        // Fold-knappen står før gruppens tekstfelt (Supplerende), så fritekst forbliver sidst.
+        const tekstIndex = viste.findIndex((felt) => felt.type === "tekst");
+        const knapFoer = tekstIndex === -1 ? viste.length : tekstIndex;
+        const knap = harEkstra && (flereFund || foldet.length > 0) && (
+          <button
+            key="flereFund"
+            className="flereFund"
+            aria-expanded={flereFund}
+            title={flereFund ? undefined : foldet.map((felt) => felt.label).join(", ")}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={onFlereFund}
+          >
+            {flereFund ? "Færre fund" : `${foldet.length} flere fund`} <kbd>F</kbd>
+          </button>
+        );
+        return (
         <div key={gruppe.id} className="gruppe">
           <h2>
             {gruppe.titel}
@@ -26,21 +48,22 @@ export function Felter({ region, svar, aktivFelt, onAktiv, onSvar, nSat = [] }: 
               </span>
             )}
           </h2>
-          {gruppe.felter
-            .filter((felt) => erSynligt(felt, svar))
-            .map((felt) => (
-              <FeltRaekke
-                key={felt.id}
-                felt={felt}
-                vaerdi={svar[felt.id]}
-                aktiv={felt.id === aktivFelt}
-                afN={nSat.includes(felt.id)}
-                onAktiv={onAktiv}
-                onSvar={onSvar}
-              />
-            ))}
+          {viste.flatMap((felt, index) => [
+            index === knapFoer ? knap : null,
+            <FeltRaekke
+              key={felt.id}
+              felt={felt}
+              vaerdi={svar[felt.id]}
+              aktiv={felt.id === aktivFelt}
+              afN={nSat.includes(felt.id)}
+              onAktiv={onAktiv}
+              onSvar={onSvar}
+            />
+          ])}
+          {knapFoer === viste.length && knap}
         </div>
-      ))}
+        );
+      })}
     </>
   );
 }

@@ -39,6 +39,11 @@ export type Felt = {
   pladsholder?: string; // for "tekst"
   visHvis?: Betingelse[]; // feltet vises kun, når betingelserne passer
   kunTilFlag?: true; // feltet bruges kun til røde flag og skrives ikke i notatet (fx alder)
+  // Ekstra fund: står sammenfoldet under "Vis flere fund" (tast F), så skærmen viser en kort kerne.
+  // Feltet vises alligevel, når det er besvaret, eller når en af fremHvis-grupperne passer
+  // (alle betingelser i gruppen). Ren visning: svaret indgår i notat, flag og rangering som ethvert andet.
+  ekstra?: true;
+  fremHvis?: Betingelse[][];
 };
 
 export type FeltGruppe = { id: string; titel: string; felter: Felt[] };
