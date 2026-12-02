@@ -120,7 +120,7 @@ describe.each(regioner)("indhold: $navn", (region) => {
       region.roedeFlag.flatMap((flag) => (flag.fremhaevHvis ?? []).flat().map((b) => `${b.felt}=${b.er}`))
     );
     for (const felt of felter.filter((item) => item.id === "roedeflag")) {
-      for (const valg of felt.valg ?? []) {
+      for (const valg of (felt.valg ?? []).filter((item) => !item.eneste)) {
         expect(fremhaevende.has(`${felt.id}=${valg.id}`), `"${valg.label}" fremhæver intet rødt flag`).toBe(true);
       }
     }

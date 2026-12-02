@@ -55,3 +55,25 @@ describe("udfyldNormale (knæ)", () => {
     expect(bygNotat(knae, svar)).not.toMatch(/i\.a\.|intet abnormt|normale forhold/i);
   });
 });
+
+describe("Ingen røde/gule flag (lænderyg)", () => {
+  it("tast 1 vælger 'Ingen røde flag' og rydder positive valg; et positivt valg rydder 'Ingen'", async () => {
+    const { ryg } = await import("../indhold/ryg");
+    const ingen = vaelgMedTal(ryg, { roedeflag: ["kraeft", "feber"] }, "roedeflag", 1);
+    expect(ingen.svar).toEqual({ roedeflag: ["ingen"] });
+    const kraeft = vaelgMedTal(ryg, ingen.svar, "roedeflag", 2);
+    expect(kraeft.svar).toEqual({ roedeflag: ["kraeft"] });
+    expect(vaelgMedTal(ryg, { roedeflag: ["ingen"] }, "roedeflag", 1).svar).toEqual({});
+    expect(vaelgMedTal(ryg, { guleflag: ["psyke"] }, "guleflag", 1).svar).toEqual({ guleflag: ["ingen"] });
+  });
+
+  it("'Ingen røde flag' skrives i notatet, fremhæver intet flag og N sætter det aldrig", async () => {
+    const { ryg } = await import("../indhold/ryg");
+    const { sorterFlag } = await import("./flag");
+    expect(bygNotat(ryg, { roedeflag: ["ingen"] })).toMatch(/^S: Benægter tidligere kræft/);
+    expect(udfyldNormale(ryg, {}).roedeflag).toBeUndefined();
+    const flag = sorterFlag(ryg, { roedeflag: ["ingen"] });
+    expect(flag.matcher).toEqual([]);
+    expect(flag.oevrige).toHaveLength(ryg.roedeFlag.length); // alle røde flag vises stadig
+  });
+});

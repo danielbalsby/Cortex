@@ -28,6 +28,17 @@ export function saetSvar(_region: Region, svar: Svar, feltId: string, vaerdi: st
   return naeste;
 }
 
+/**
+ * Slår ét valg til/fra i et flervalgsfelt. Et valg med `eneste` (fx "Ingen røde flag")
+ * udelukker de øvrige: vælges det, ryddes de andre; vælges et andet, ryddes det.
+ */
+export function skiftFlervalg(felt: Felt, valgte: readonly string[], valgId: string): string[] {
+  if (valgte.includes(valgId)) return valgte.filter((id) => id !== valgId);
+  const eneste = new Set((felt.valg ?? []).filter((valg) => valg.eneste).map((valg) => valg.id));
+  if (eneste.has(valgId)) return [valgId];
+  return [...valgte.filter((id) => !eneste.has(id)), valgId];
+}
+
 /** Kun svar i felter, der vises. Det er dem, notat og røde flag bygger på. */
 export function synligeSvar(region: Region, svar: Svar): Svar {
   let naeste: Svar = svar;

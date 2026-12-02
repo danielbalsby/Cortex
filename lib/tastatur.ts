@@ -1,5 +1,5 @@
 import type { Felt, Region, Svar } from "../indhold/typer";
-import { alleFelter, erSynligt, saetSvar } from "./notat";
+import { alleFelter, erSynligt, saetSvar, skiftFlervalg } from "./notat";
 
 export function synligeFelter(region: Region, svar: Svar): Felt[] {
   return alleFelter(region).filter((felt) => erSynligt(felt, svar));
@@ -31,8 +31,7 @@ export function vaelgMedTal(
   const nu = svar[feltId];
   if (felt.type === "flere") {
     const valgte = Array.isArray(nu) ? nu : [];
-    const naeste = valgte.includes(valg.id) ? valgte.filter((id) => id !== valg.id) : [...valgte, valg.id];
-    return { svar: saetSvar(region, svar, feltId, naeste), rykFrem: false };
+    return { svar: saetSvar(region, svar, feltId, skiftFlervalg(felt, valgte, valg.id)), rykFrem: false };
   }
   if (nu === valg.id) return { svar: saetSvar(region, svar, feltId, ""), rykFrem: false };
   return { svar: saetSvar(region, svar, feltId, valg.id), rykFrem: true };

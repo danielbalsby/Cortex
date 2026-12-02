@@ -29,6 +29,9 @@ export type Valg = {
   label: string; // teksten på knappen
   notat: string; // sætningen, der skrives i notatet
   normal?: true; // normalfund: det, tasten N udfylder (fra trin 3)
+  // Kun i "flere": valget udelukker de øvrige i feltet (fx "Ingen røde flag").
+  // Vælges det, ryddes de andre; vælges et andet, ryddes det.
+  eneste?: true;
 };
 
 export type Felt = {
