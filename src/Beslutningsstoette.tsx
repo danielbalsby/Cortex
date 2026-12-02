@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { Kilde, Kildebelagt, Region, Svar } from "../indhold/typer";
+import type { Kilde, Kildebelagt, Region, RoedtFlag, Svar } from "../indhold/typer";
 import { sorterFlag, type FlagStatus } from "../lib/flag";
 import { foreneligeDiagnoser, planForslag } from "../lib/forslag";
 import { lrTekst, rangering, type Bidrag, type Rangeret } from "../lib/rangering";
@@ -30,25 +30,9 @@ export function Beslutningsstoette({ region, svar, valgte, onVaelg, onTagForslag
   const harDiagnose = valgteDiagnoser.length > 0;
 
   const { matcher, oevrige: oevrigeFlag } = sorterFlag(region, svar);
-  const flagPunkt = ({ flag, status }: (typeof matcher)[number]) => {
-    const { titel, rest } = kortTitel(flag.tekst);
-    return (
-      <Punkt
-        key={flag.id}
-        punkt={flag}
-        kilder={kilder}
-        klasse={status === "matcher" ? "flag fremhaevet" : "flag"}
-        titel={<span className="flagTitel">{titel}</span>}
-        markering={<FlagMaerke status={status} />}
-        // Et flag, der matcher dine valg, viser sin handling uden udfoldning.
-        under={status === "matcher" ? <span className="handling">→ {flag.handling}</span> : undefined}
-      >
-        {rest && <span>{rest}</span>}
-        {status !== "matcher" && <span className="handling">→ {flag.handling}</span>}
-        <span className="flagStatus">{FLAG_FORKLARING[status]}</span>
-      </Punkt>
-    );
-  };
+  const flagPunkt = ({ flag, status }: (typeof matcher)[number]) => (
+    <FlagPunkt key={flag.id} flag={flag} status={status} kilder={kilder} />
+  );
 
   // Rangering efter kildernes likelihood ratios (højst tre); øvrige forenelige diagnoser følger i filens rækkefølge.
   const rangerede = rangering(region, svar)
@@ -77,40 +61,44 @@ export function Beslutningsstoette({ region, svar, valgte, onVaelg, onTagForslag
       titel={
         <span className="ombryd">
           <span className="navn">{diff.navn}</span>
-          {passerMed && <span className="passerMed"> · {passerMed.join(", ")}</span>}
+          {passerMed && <span className="passerMed">passer med: {passerMed.join(", ")}</span>}
           {rang && (
             <span className="passerMed">
-              {" "}
-              · for: {rang.for.map(bidragTekst).join(", ")}
+              for: {rang.for.map(bidragTekst).join(", ")}
               {rang.imod.length > 0 && ` · imod: ${rang.imod.map(bidragTekst).join(", ")}`}
             </span>
           )}
         </span>
       }
       valg={{ label: "V", valgt: valgte.includes(diff.id), onVaelg: () => onVaelg(diff.id) }}
+      detaljerEtiket={rang ? "Kilder, LR og status" : undefined}
+      detaljer={
+        (rang || passerMed) && (
+          <div className="evidens">
+            {rang &&
+              [...rang.for, ...rang.imod].map((b) => (
+                <p key={b.fund}>
+                  {bidragTekst(b)}
+                  {b.population && ` · ${b.population}`} ·{" "}
+                  {b.kilder.map((id) => (
+                    <KildeLink key={id} kilde={kilder.get(id)} id={id} />
+                  ))}
+                </p>
+              ))}
+            {rang && (
+              <p>
+                Forslag: rangeret efter kildernes likelihood ratios for dine fund – ikke en sandsynlighed. Forekomsten i
+                almen praksis indgår ikke, og fund fra forskellige tests antages uafhængige. Andre diagnoser er ikke udelukket.
+              </p>
+            )}
+            {passerMed && (
+              <p>Forslag: fremhævet, fordi dine fund passer med kildens beskrivelse. Andre diagnoser er ikke udelukket.</p>
+            )}
+          </div>
+        )
+      }
     >
       {diff.kendetegn.length > 0 && <span className="kendetegn">{diff.kendetegn.join(" · ")}</span>}
-      {rang &&
-        [...rang.for, ...rang.imod].map((b) => (
-          <span key={b.fund} className="kendetegn">
-            {bidragTekst(b)}
-            {b.population && ` · ${b.population}`} ·{" "}
-            {b.kilder.map((id) => (
-              <KildeLink key={id} kilde={kilder.get(id)} id={id} />
-            ))}
-          </span>
-        ))}
-      {rang && (
-        <span className="flagStatus">
-          Forslag: rangeret efter kildernes likelihood ratios for dine fund – ikke en sandsynlighed. Forekomsten i
-          almen praksis indgår ikke, og fund fra forskellige tests antages uafhængige. Andre diagnoser er ikke udelukket.
-        </span>
-      )}
-      {passerMed && (
-        <span className="flagStatus">
-          Forslag: fremhævet, fordi dine fund passer med kildens beskrivelse. Andre diagnoser er ikke udelukket.
-        </span>
-      )}
     </Punkt>
   );
 
@@ -157,8 +145,9 @@ export function Beslutningsstoette({ region, svar, valgte, onVaelg, onTagForslag
     <div className="stoette" key={region.id}>
       <section className="flagSektion">
         <h2>
-          Røde flag <span className="antal">{region.roedeFlag.length}</span>
+          Obs diagnoser <span className="antal">{region.roedeFlag.length}</span>
           {matcher.length > 0 && <span className="matchAntal">{matcher.length} matcher dine valg</span>}
+          <UdkastMaerke punkter={region.roedeFlag} />
         </h2>
         {region.roedeFlag.length === 0 ? (
           <p className="tom">Intet indhold endnu.</p>
@@ -261,7 +250,8 @@ function UdkastMaerke({ punkter }: { punkter: { status: string }[] }) {
   );
 }
 
-// Forklaring af flagets status, vist når flaget foldes ud. "Ikke fremhævet" er ikke "udelukket".
+// Flagets status forklaret med ord. Står kun under "Kilder og status" (og som tooltip), ikke på hver linje.
+// "Ikke fremhævet" er ikke "udelukket".
 const FLAG_FORKLARING: Record<FlagStatus, string> = {
   matcher: "Matcher dine valg.",
   "ikke-vurderet": "Ikke vurderet: felter, fremhævningen afhænger af, er ikke udfyldt. Flaget er ikke udelukket.",
@@ -269,11 +259,34 @@ const FLAG_FORKLARING: Record<FlagStatus, string> = {
   "uden-betingelse": "Vurderes klinisk: ingen felter i Cortex kan fremhæve dette flag."
 };
 
-function FlagMaerke({ status }: { status: FlagStatus }) {
-  if (status === "matcher") return <span className="match">Matcher</span>;
-  if (status === "ikke-vurderet") return <span className="ikkeVurderet">ikke vurderet</span>;
-  if (status === "uden-betingelse") return <span className="ikkeVurderet">vurderes klinisk</span>;
-  return null;
+/**
+ * Ét rødt flag, roligt: sammenfoldet er det én linje med navnet. Et flag, der matcher dine valg,
+ * står med rød titel og sin handling under (uden udfoldning). Udfoldet vises beskrivelse og
+ * handling; kilder, godkendelse, status og kildekonflikt ligger ét klik længere inde.
+ * Intet indhold fjernes eller ændres – kun hvornår det vises.
+ */
+function FlagPunkt({ flag, status, kilder }: { flag: RoedtFlag; status: FlagStatus; kilder: Map<string, Kilde> }) {
+  const { titel, rest } = kortTitel(flag.tekst);
+  const matcher = status === "matcher";
+  return (
+    <li className={matcher ? "punkt flag fremhaevet" : "punkt flag"} title={FLAG_FORKLARING[status]}>
+      <details className="punktDetaljer">
+        <summary>
+          <span className="titelLinje">
+            <span className="flagTitel">{titel.replace(/:$/, "")}</span>
+            {matcher && <span className="handling under">→ {flag.handling}</span>}
+          </span>
+        </summary>
+        <div className="punktTekst">
+          {rest && <span className="flagRest">{rest}</span>}
+          {!matcher && <span className="handling">→ {flag.handling}</span>}
+        </div>
+        <KildeFold punkt={flag} kilder={kilder}>
+          {!matcher && <p className="flagStatus">{FLAG_FORKLARING[status]}</p>}
+        </KildeFold>
+      </details>
+    </li>
+  );
 }
 
 /**
@@ -287,9 +300,9 @@ export function FlagStribe({ region, svar }: { region: Region; svar: Svar }) {
     return t.length > 45 ? `${t.slice(0, 44)}…` : t;
   };
   return (
-    <aside className="flagStribe" aria-label="Røde flag (oversigt)">
+    <aside className="flagStribe" aria-label="Obs diagnoser (oversigt)">
       <span className="stribeTitel">
-        Røde flag ({region.roedeFlag.length}){matcher.length > 0 && ` · ${matcher.length} matcher dine valg`}
+        Obs diagnoser ({region.roedeFlag.length}){matcher.length > 0 && ` · ${matcher.length} matcher dine valg`}
       </span>
       {matcher.length > 0 && (
         <span className="stribeMatcher">
@@ -321,7 +334,8 @@ function Punkt({
   titel,
   markering,
   valg,
-  under,
+  detaljer,
+  detaljerEtiket,
   children
 }: {
   punkt: Kildebelagt;
@@ -330,10 +344,10 @@ function Punkt({
   titel: ReactNode;
   markering?: ReactNode;
   valg?: { label: string; valgt: boolean; onVaelg: () => void };
-  under?: ReactNode; // vises altid under titlen (kun til flag, der matcher)
+  detaljer?: ReactNode; // evidensdetaljer, der ligger sammen med kilderne (ét klik længere inde)
+  detaljerEtiket?: string;
   children: ReactNode;
 }) {
-  const godkendt = punkt.status === "GODKENDT";
   return (
     <li className={`punkt ${valg?.valgt ? "valgtPunkt" : ""} ${klasse}`}>
       <div className="punktRaekke">
@@ -343,27 +357,9 @@ function Punkt({
             {markering}
           </summary>
           <div className="punktTekst">{children}</div>
-          <div className="punktMeta">
-            {punkt.kilder.length === 0 ? (
-              <span className="maerke mangler">KILDE MANGLER</span>
-            ) : (
-              punkt.kilder.map((id) => <KildeLink key={id} kilde={kilder.get(id)} id={id} />)
-            )}
-            <span className={godkendt ? "maerke ok" : "maerke kladde"}>
-              {godkendt ? `✓ GODKENDT ${punkt.godkendtDato ?? ""}` : "UDKAST"}
-            </span>
-          </div>
-          {punkt.konflikt && (
-            <div className="konflikt">
-              <strong>⚠ Kilderne er uenige</strong>
-              <p>{punkt.konflikt.beskrivelse}</p>
-              <p>
-                {punkt.konflikt.kilder.map((id) => (
-                  <KildeLink key={id} kilde={kilder.get(id)} id={id} />
-                ))}
-              </p>
-            </div>
-          )}
+          <KildeFold punkt={punkt} kilder={kilder} etiket={detaljerEtiket}>
+            {detaljer}
+          </KildeFold>
         </details>
         {valg && (
           <button
@@ -376,8 +372,65 @@ function Punkt({
           </button>
         )}
       </div>
-      {under && <div className="under">{under}</div>}
     </li>
+  );
+}
+
+/**
+ * "Kilder og status ›": kilder, godkendelse, kildekonflikt og evt. evidensdetaljer ligger ét klik
+ * inde i et udfoldet punkt. Summary-linjen viser stadig, at kilde mangler, og at kilderne er uenige.
+ */
+function KildeFold({
+  punkt,
+  kilder,
+  etiket = "Kilder og status",
+  children
+}: {
+  punkt: Kildebelagt;
+  kilder: Map<string, Kilde>;
+  etiket?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <details className="kildeDetaljer">
+      <summary>
+        {punkt.kilder.length === 0 ? <span className="maerke mangler">KILDE MANGLER</span> : `${etiket} (${punkt.kilder.length})`}
+        {punkt.konflikt && <span className="uenige"> · kilderne er uenige</span>}
+        {punkt.status === "UDKAST" && <span> · udkast</span>}
+      </summary>
+      {children}
+      <KildeOgStatus punkt={punkt} kilder={kilder} />
+    </details>
+  );
+}
+
+/** Kilder, godkendelsesstatus og evt. navngiven kildekonflikt for ét punkt. */
+function KildeOgStatus({ punkt, kilder }: { punkt: Kildebelagt; kilder: Map<string, Kilde> }) {
+  const godkendt = punkt.status === "GODKENDT";
+  return (
+    <>
+      <div className="punktMeta">
+        {punkt.kilder.length === 0 ? (
+          <span className="maerke mangler">KILDE MANGLER</span>
+        ) : (
+          punkt.kilder.map((id) => <KildeLink key={id} kilde={kilder.get(id)} id={id} />)
+        )}
+        <span className={godkendt ? "maerke ok" : "maerke kladde"}>
+          {godkendt ? `✓ GODKENDT ${punkt.godkendtDato ?? ""}` : "UDKAST"}
+        </span>
+      </div>
+      {punkt.konflikt && (
+        <div className="konflikt">
+          <strong>⚠ Kilderne er uenige</strong>
+          <p>{punkt.konflikt.beskrivelse}</p>
+          <p>
+            {punkt.konflikt.kilder.map((id) => (
+              <KildeLink key={id} kilde={kilder.get(id)} id={id} />
+            ))}
+          </p>
+        </div>
+      )}
+    </>
   );
 }
 
