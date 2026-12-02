@@ -5,8 +5,8 @@ import { eksempel } from "../indhold/eksempel";
 import type { Svar } from "../indhold/typer";
 import { planForslag } from "../lib/forslag";
 import { kopier } from "../lib/kopier";
-import { bygNotat, saetSvar, skjulteSvar, synligeSvar } from "../lib/notat";
-import { naboFelt, udfyldNormale, vaelgMedTal } from "../lib/tastatur";
+import { alleFelter, bygNotat, saetSvar, skjulteSvar, synligeSvar } from "../lib/notat";
+import { erVist, naboFelt, sammenfoldede, udfyldNormale, vaelgMedTal } from "../lib/tastatur";
 import { Beslutningsstoette, FlagStribe } from "./Beslutningsstoette";
 import { Felter } from "./Felter";
 import { Gennemgang } from "./Gennemgang";
@@ -38,6 +38,8 @@ export function App() {
   const [historik, setHistorik] = useState<Tilstand[]>([]);
   // Felter, som N har udfyldt, og som lægen ikke har rørt siden. Vises afvigende på knapperne.
   const [nSat, setNSat] = useState<string[]>([]);
+  // Ekstra fund (fx skulderens bekræftende tests) foldet ud. Kun visning – ikke en del af notatet.
+  const [flereFund, setFlereFund] = useState(false);
   // Den konsultation, der blev ryddet ved Esc Esc eller regionsskift – kan hentes tilbage med Ctrl+Z.
   const ryddet = useRef<(Tilstand & { region: Aaben; historik: Tilstand[] }) | null>(null);
 
@@ -57,7 +59,22 @@ export function App() {
     setNSat([]);
     setHistorik([]);
     setKopiStatus("");
-    setAktivFelt(nyt ? naboFelt(nyt, {}, undefined, 1) : undefined);
+    setFlereFund(false);
+    setAktivFelt(nyt ? naboFelt(nyt, {}, undefined, 1, false) : undefined);
+  }
+
+  // F: fold de ekstra fund ud (fokus til det første, der dukker op) eller ind igen.
+  function skiftFlereFund() {
+    if (!indhold) return;
+    const naeste = !flereFund;
+    setFlereFund(naeste);
+    if (naeste) {
+      const foerste = sammenfoldede(alleFelter(indhold), svar)[0];
+      if (foerste) setAktivFelt(foerste.id);
+    } else if (aktivFelt) {
+      const felt = alleFelter(indhold).find((item) => item.id === aktivFelt);
+      if (felt && !erVist(felt, svar, false)) setAktivFelt(naboFelt(indhold, svar, aktivFelt, -1, false));
+    }
   }
 
   function husk() {
@@ -77,7 +94,7 @@ export function App() {
       setHistorik(gammel.historik);
       setKopiStatus("");
       const genskabt = hentIndhold(gammel.region);
-      setAktivFelt(genskabt ? naboFelt(genskabt, gammel.svar, undefined, 1) : undefined);
+      setAktivFelt(genskabt ? naboFelt(genskabt, gammel.svar, undefined, 1, flereFund) : undefined);
       return;
     }
     setHistorik((h) => h.slice(0, -1));
@@ -158,13 +175,13 @@ export function App() {
           vaelgRegion(handling.maal as Aaben);
           return;
         case "flyt":
-          if (indhold) setAktivFelt(naboFelt(indhold, svar, aktivFelt, handling.retning));
+          if (indhold) setAktivFelt(naboFelt(indhold, svar, aktivFelt, handling.retning, flereFund));
           return;
         case "tal": {
           if (!indhold || !aktivFelt) return;
           const resultat = vaelgMedTal(indhold, svar, aktivFelt, handling.tal);
           opdaterSvar(resultat.svar);
-          if (resultat.rykFrem) setAktivFelt(naboFelt(indhold, resultat.svar, aktivFelt, 1));
+          if (resultat.rykFrem) setAktivFelt(naboFelt(indhold, resultat.svar, aktivFelt, 1, flereFund));
           return;
         }
         case "tilNotat": {
@@ -183,7 +200,10 @@ export function App() {
           document.querySelector<HTMLButtonElement>(".forslag .forenelig .tilNotat")?.focus();
           return;
         case "normal":
-          if (indhold) opdaterSvar(udfyldNormale(indhold, svar), true);
+          if (indhold) opdaterSvar(udfyldNormale(indhold, svar, flereFund), true);
+          return;
+        case "flereFund":
+          skiftFlereFund();
           return;
       }
     }
@@ -239,6 +259,8 @@ export function App() {
               svar={svar}
               aktivFelt={aktivFelt}
               onAktiv={setAktivFelt}
+              flereFund={flereFund}
+              onFlereFund={skiftFlereFund}
               onSvar={(feltId, vaerdi) => opdaterSvar(saetSvar(indhold, svar, feltId, vaerdi))}
             />
           </section>
