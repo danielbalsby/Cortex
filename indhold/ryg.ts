@@ -123,6 +123,13 @@ export const ryg: Region = {
           label: "Røde flag (anamnese)",
           type: "flere",
           valg: [
+            {
+              id: "ingen",
+              label: "Ingen røde flag",
+              notat:
+                "Benægter tidligere kræft, feber/almen sygdomsfølelse, vægttab, konstante smerter/hvilesmerter, traume, osteoporose/steroidbehandling, stofmisbrug/immunsuppression og morgenstivhed over en time.",
+              eneste: true
+            },
             { id: "kraeft", label: "Tidl. kræft", notat: "Tidligere kræftsygdom." },
             { id: "feber", label: "Feber/almen sygdom", notat: "Feber eller generel sygdomsfølelse." },
             { id: "vaegttab", label: "Vægttab", notat: "Vægttab." },
@@ -138,6 +145,12 @@ export const ryg: Region = {
           label: "Gule flag",
           type: "flere",
           valg: [
+            {
+              id: "ingen",
+              label: "Ingen gule flag",
+              notat: "Ingen sygemelding eller arbejdsrelaterede problemer, ingen angst/depression og ingen udbredte smerter/træthed.",
+              eneste: true
+            },
             { id: "arbejde", label: "Sygemelding/arbejde", notat: "Sygemelding eller arbejdsrelaterede problemer." },
             { id: "psyke", label: "Angst/depression", notat: "Emotionelle problemer (angst eller depression)." },
             { id: "udbredt", label: "Udbredte smerter/træthed", notat: "Generaliserede smerter, træthed eller andre tillægssymptomer." }
