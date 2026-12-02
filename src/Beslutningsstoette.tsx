@@ -5,6 +5,7 @@ import { sorterFlag, type FlagStatus } from "../lib/flag";
 import { foreneligeDiagnoser, planForslag } from "../lib/forslag";
 import { lrTekst, rangering, type Bidrag, type Rangeret } from "../lib/rangering";
 import { kortTitel, planVisning } from "../lib/visning";
+import { Henvisningstekster } from "./Henvisningstekst";
 
 // Viser regionens kliniske punkter præcis som de står i indholdsfilen.
 // Komponenten indeholder ingen klinisk tekst og drager ingen konklusioner.
@@ -219,6 +220,7 @@ export function Beslutningsstoette({ region, svar, valgte, onVaelg, onTagForslag
             {visning.henvisning.oevrige.map(henvisningPunkt)}
           </Fold>
         </ul>
+        <Henvisningstekster region={region} svar={svar} valgte={valgte} />
       </section>
     </div>
   );
