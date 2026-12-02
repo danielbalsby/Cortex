@@ -181,7 +181,7 @@ kbd {
 .stoette h2 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; }
 .antal { font-weight: 400; letter-spacing: 0; color: var(--daempet); }
 .udkast { margin-left: auto; padding: 0 6px; border: 1px dashed #b3bcb8; border-radius: 4px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; text-transform: none; color: var(--daempet); }
-.matchAntal { color: var(--advarsel); font-weight: 700; letter-spacing: 0.04em; }
+.matchAntal { color: var(--advarsel); font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 0.85rem; }
 .forDiagnose { color: var(--tekst); letter-spacing: 0.02em; text-transform: none; font-size: 0.85rem; font-weight: 600; }
 .punkter { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 .stoette .tom { padding: 2px 0 4px; font-size: 0.9rem; }
@@ -220,18 +220,32 @@ kbd {
 .tilNotat.valgt, .punkt:hover .tilNotat.valgt, .punkt:focus-within .tilNotat.valgt, .tilNotat.valgt:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .punkt.valgtPunkt { background: var(--accent-svag); }
 
-/* Røde flag: altid alle synlige. Én tynd rød linje for hele listen; kun flag, der matcher, får farve og fed. */
-.flagListe { border-left: 2px solid #e3b7ad; padding-left: 4px; }
+/* Røde flag: altid alle synlige, én rolig linje pr. flag. Kun flag, der matcher dine valg,
+   får farve (rød titel og tynd rød kant) og viser handlingen. Resten ét eller to klik inde. */
 .flagTitel { font-weight: 400; }
-.flagListe .punktDetaljer > summary { padding: 2px 0; }
-.flag.fremhaevet { background: #fbeae6; }
-.flag.fremhaevet .flagTitel { font-weight: 700; color: var(--advarsel); }
-.match { flex: 0 0 auto; color: var(--advarsel); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
-.ikkeVurderet { flex: 0 0 auto; color: #98a29f; font-size: 0.72rem; }
+.flagListe .punktDetaljer > summary { padding: 3px 0; }
+.flag { border-left: 2px solid transparent; }
+.flag.fremhaevet { border-left-color: var(--advarsel); border-radius: 0 6px 6px 0; }
+.flag.fremhaevet .flagTitel { font-weight: 600; color: var(--advarsel); }
+.flag .titelLinje { display: flex; flex-direction: column; gap: 1px; }
+.handling.under { font-size: 0.9rem; }
+.flagRest { color: var(--daempet); }
+/* Beskrivelse og kilder flugter med punktets titel. */
+.flag .punktTekst { padding-left: calc(0.6em + 8px); }
+.flag .kildeDetaljer { margin-left: calc(0.6em + 8px); }
+.evidens p { margin: 4px 0 0; }
+.kildeDetaljer { margin: 2px 0 0 14px; font-size: 0.8rem; color: var(--daempet); }
+.kildeDetaljer > summary { cursor: pointer; list-style: none; width: fit-content; }
+.kildeDetaljer > summary::-webkit-details-marker { display: none; }
+.kildeDetaljer > summary::after { content: " ›"; }
+.kildeDetaljer[open] > summary::after { content: " ‹"; }
+.kildeDetaljer > summary:hover { color: var(--tekst); }
+.kildeDetaljer > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.kildeDetaljer .punktMeta, .kildeDetaljer .konflikt { margin-left: 0; }
+.kildeDetaljer .flagStatus { margin: 4px 0 0; }
+.uenige { color: var(--tekst); }
 .flagStatus { color: var(--daempet); font-size: 0.82rem; }
-.flagStatus:empty { display: none; }
-.handling { color: var(--tekst); font-weight: 500; }
-.under { padding: 0 0 6px 14px; font-size: 0.9rem; }
+.handling { color: var(--tekst); font-weight: 400; }
 
 .oevrige { list-style: none; margin-top: 4px; }
 .oevrige > details > summary { cursor: pointer; color: var(--daempet); font-size: 0.88rem; padding: 4px 6px; list-style: none; border-radius: 6px; }
@@ -257,7 +271,8 @@ kbd {
 
 /* Forslag: grøn (accent), ikke rød – det er forslag, ikke alarmer. */
 .forslag .gruppeTitel { color: var(--accent); }
-.passerMed { color: var(--daempet); font-weight: 400; font-size: 0.85rem; }
+.passerMed { display: block; color: var(--daempet); font-weight: 400; font-size: 0.85rem; }
+.forslag .punktTekst, .forslag .kildeDetaljer { padding-left: 0; margin-left: calc(0.6em + 8px); }
 .punkt.forenelig .navn { color: var(--accent); }
 .punkt.forenelig .tilNotat { border-color: var(--kant); background: var(--flade); color: var(--daempet); }
 .planForslag { list-style: none; margin: 4px 0 6px; padding: 8px 10px; border-radius: 6px; background: var(--accent-svag); }
