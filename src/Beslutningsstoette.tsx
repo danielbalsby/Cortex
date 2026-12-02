@@ -212,10 +212,10 @@ export function Beslutningsstoette({ region, svar, valgte, onVaelg, onTagForslag
           {behandlingFremme.map(behandlingPunkt)}
           {henvisningFremme.length > 0 && <li className="gruppeTitel">Henvisning</li>}
           {henvisningFremme.map(henvisningPunkt)}
-          <Fold titel={harDiagnose ? "Øvrig behandling" : "Al behandling"} antal={visning.behandling.oevrige.length}>
+          <Fold titel={harDiagnose ? "Øvrig behandling" : "Behandling"} antal={visning.behandling.oevrige.length}>
             {visning.behandling.oevrige.map(behandlingPunkt)}
           </Fold>
-          <Fold titel={harDiagnose ? "Øvrige henvisninger" : "Alle henvisninger"} antal={visning.henvisning.oevrige.length}>
+          <Fold titel={harDiagnose ? "Øvrige henvisninger" : "Henvisning"} antal={visning.henvisning.oevrige.length}>
             {visning.henvisning.oevrige.map(henvisningPunkt)}
           </Fold>
         </ul>

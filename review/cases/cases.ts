@@ -119,7 +119,7 @@ export const CASES: Case[] = [
       ["almen", "upaavirket"], ["holdning", "normal"], ["bevaegelighed", "nedsat"], ["lasegue", "neg"],
       ["kraft", "normal"], ["reflekser", "normale"], ["sensibilitet", "normal"]
     ],
-    valgte: ["diff-uspecifik", "beh-aktivitet", "beh-medicin-akut"]
+    valgte: ["diff-uspecifik", "beh-raad", "beh-medicin"]
   },
   {
     id: "ryg-2-cauda",

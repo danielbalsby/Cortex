@@ -573,62 +573,36 @@ export const ryg: Region = {
   ],
 
   behandling: [
+    // Samlet 2026-12-02 efter lægens ønske: færre valg i P. Kildeteksten pr. diagnose står ved udfoldning.
     {
-      id: "beh-aktivitet",
+      id: "beh-raad",
       tekst:
-        "Patientuddannelse: tryghedsskabende dialog om den gode prognose. Fortsæt vanlig aktivitet frem for aflastning og sengeleje (sengeleje kun hvis patienten ikke magter at være oppe, højst 2 dage). Sygemelding så kort som mulig med opfølgning efter 1–2 uger, evt. gradueret.",
-      notat: "Informeret om den gode prognose. Opfordret til at fortsætte vanlig aktivitet. Opfølgning om 1–2 uger.",
-      kilder: ["lh-laendesmerter", "rh-uden-udstraaling"],
+        "Nyopståede lænderygsmerter: tryghedsskabende dialog om den gode prognose. Fortsæt vanlig aktivitet frem for aflastning og sengeleje (sengeleje kun hvis patienten ikke magter at være oppe, højst 2 dage). Sygemelding så kort som mulig med opfølgning efter 1–2 uger, evt. gradueret. Lumbal rodaffektion: let aktivitet frem for sengeleje. Spinalstenose: nedsæt smerteprovokerende aktiviteter og erstat med anden aktivitet; aktive øvelser.",
+      notat: "Informeret om den gode prognose. Rådgivet om at holde sig aktiv og lave øvelser. Opfølgning om 1–2 uger.",
+      kilder: ["lh-laendesmerter", "rh-uden-udstraaling", "lh-rodaffektion", "lh-spinalstenose"],
       status: "UDKAST"
     },
     {
-      id: "beh-medicin-akut",
+      id: "beh-medicin",
       tekst:
-        "Nyopståede lænderygsmerter: paracetamol og NSAID, hvis der ikke er kontraindikationer. Opioider kun efter nøje overvejelse; svage opioider kun ved kontraindikation for eller manglende effekt af NSAID. Anvend ikke SSRI, TCA eller neuroleptika. Kroniske lændesmerter: medicin bør kun spille en mindre rolle; anvend ikke opioider.",
-      gaelderFor: ["diff-uspecifik"],
-      notat: "Paracetamol og NSAID efter behov.",
-      kilder: ["lh-laendesmerter"],
-      status: "UDKAST"
-    },
-    {
-      id: "beh-medicin-rod",
-      tekst:
-        "Lumbal rodaffektion: paracetamol 1 g × 4 dagligt alene eller med NSAID (fx ibuprofen 400–600 mg × 3 dagligt i perioder på 1–2 uger, hvis det tåles). Opioider kun kortvarigt ved meget stærke smerter. Ved neuropatiske smerter evt. gabapentin eller pregabalin.",
-      gaelderFor: ["diff-rod"],
+        "Nyopståede lænderygsmerter: paracetamol og NSAID, hvis der ikke er kontraindikationer. Opioider kun efter nøje overvejelse; svage opioider kun ved kontraindikation for eller manglende effekt af NSAID. Anvend ikke SSRI, TCA eller neuroleptika. Kroniske lændesmerter: medicin bør kun spille en mindre rolle; anvend ikke opioider. Lumbal rodaffektion: paracetamol 1 g × 4 dagligt alene eller med NSAID (fx ibuprofen 400–600 mg × 3 dagligt i perioder på 1–2 uger, hvis det tåles); opioider kun kortvarigt ved meget stærke smerter; ved neuropatiske smerter evt. gabapentin eller pregabalin. Spinalstenose: paracetamol, evt. NSAID kortvarigt; medicin mod neuropatiske smerter kun efter nøje overvejelse. Sandsynliggjort spondylartrit: NSAID-behandlingsforsøg forud for henvisning til reumatolog.",
+      gaelderFor: ["diff-uspecifik", "diff-rod", "diff-stenose", "diff-spa"],
       notat: "Paracetamol, evt. med NSAID i 1–2 uger.",
-      kilder: ["lh-rodaffektion"],
+      kilder: ["lh-laendesmerter", "lh-rodaffektion", "lh-spinalstenose", "rh-spondylartrit"],
       status: "UDKAST"
     },
     {
-      id: "beh-manuel-traening",
+      id: "beh-traening",
       tekst:
-        "Overvej manuel ledmobilisering og superviseret fysisk træning i tillæg til vanlig behandling ved nyopståede lænderygsmerter (NKR, gengivet i Lægehåndbogen). Træning har ikke bedre effekt end andre tiltag i akutfasen (0–4 uger), men anbefales ved langvarige gener og for at forebygge recidiv.",
-      gaelderFor: ["diff-uspecifik"],
-      notat: "Henvist til fysioterapeut/kiropraktor mhp. træning og evt. manuel behandling.",
-      kilder: ["lh-laendesmerter"],
-      status: "UDKAST"
-    },
-    {
-      id: "beh-rod-traening",
-      tekst:
-        "Lumbal rodaffektion: let aktivitet frem for sengeleje; superviseret øvelsesterapi, evt. retningsspecifikke øvelser eller neuromuskulær træning, og manuel ledmobilisering i tillæg til vanlig behandling. Ikke-kirurgisk behandling bør afprøves før kirurgisk vurdering, medmindre der er vedvarende meget stærke smerter, svære pareser eller cauda equina. Akupunktur har ingen dokumenteret effekt.",
-      gaelderFor: ["diff-rod"],
-      notat: "Rådgivet om let aktivitet. Henvist til superviseret øvelsesterapi.",
-      kilder: ["lh-rodaffektion"],
-      status: "UDKAST"
-    },
-    {
-      id: "beh-ikke-anbefalet",
-      tekst:
-        "Anbefales ikke: traktion, TENS, ultralydsbehandling, korset/rygstøtte. Ikke-dansk kilde: Lægehåndbogen bygger her på NICE guideline 2016 (ikke læst direkte); ingen dansk kilde fundet. Akupunktur: se konflikt.",
-      gaelderFor: ["diff-uspecifik", "diff-rod"],
-      notat: "Ikke indikation for traktion, TENS eller korset.",
-      kilder: ["lh-laendesmerter"],
+        "Nyopståede lænderygsmerter: overvej manuel ledmobilisering og superviseret fysisk træning i tillæg til vanlig behandling (NKR, gengivet i Lægehåndbogen). Træning har ikke bedre effekt end andre tiltag i akutfasen (0–4 uger), men anbefales ved langvarige gener og for at forebygge recidiv. Lumbal rodaffektion: superviseret øvelsesterapi, evt. retningsspecifikke øvelser eller neuromuskulær træning, og manuel ledmobilisering; ikke-kirurgisk behandling bør afprøves før kirurgisk vurdering, medmindre der er vedvarende meget stærke smerter, svære pareser eller cauda equina. Spinalstenose: aktive øvelser individuelt eller på hold; kiropraktor i pakkeforløb. Spondylartrit: evt. fysioterapi forud for henvisning. Anbefales ikke: traktion, TENS, ultralydsbehandling, korset/rygstøtte (Lægehåndbogen bygger her på NICE 2016, ikke-dansk, ikke læst direkte).",
+      gaelderFor: ["diff-uspecifik", "diff-rod", "diff-stenose", "diff-spa"],
+      notat: "Superviseret træning hos fysioterapeut/kiropraktor, evt. med manuel behandling.",
+      kilder: ["lh-laendesmerter", "lh-rodaffektion", "lh-spinalstenose", "rh-spondylartrit"],
       status: "UDKAST",
       konflikt: {
         beskrivelse:
-          "Akupunktur: NKR (gengivet i Lægehåndbogen) – tilbyd kun efter nøje overvejelse, da den gavnlige effekt er usikker. NICE (gengivet i Lægehåndbogen, ikke-dansk) – frarådes. NICE-dokumentet er ikke læst direkte.",
-        kilder: ["lh-laendesmerter"]
+          "Akupunktur: NKR (gengivet i Lægehåndbogen) – tilbyd kun efter nøje overvejelse, da den gavnlige effekt er usikker. NICE (gengivet i Lægehåndbogen, ikke-dansk) – frarådes. Lægehåndbogen om rodaffektion: ingen dokumenteret effekt. NICE-dokumentet er ikke læst direkte.",
+        kilder: ["lh-laendesmerter", "lh-rodaffektion"]
       }
     },
     {
@@ -645,23 +619,6 @@ export const ryg: Region = {
         "Ved usikkerhed om underliggende sygdom: Hb, leukocytter med differentialtælling, SR, CRP. Ved langvarige eller recidiverende gener: HLA-B27; overvej basisk fosfatase, calcium, fosfat, PSA.",
       notat: "Blodprøver taget mhp. underliggende sygdom.",
       kilder: ["lh-laendesmerter"],
-      status: "UDKAST"
-    },
-    {
-      id: "beh-stenose",
-      tekst:
-        "Spinalstenose: nedsæt smerteprovokerende aktiviteter og erstat med anden aktivitet; paracetamol, evt. NSAID kortvarigt; medicin mod neuropatiske smerter kun efter nøje overvejelse. Aktive øvelser individuelt eller på hold; kiropraktor i pakkeforløb.",
-      gaelderFor: ["diff-stenose"],
-      notat: "Rådgivet om aktivitetstilpasning og aktive øvelser.",
-      kilder: ["lh-spinalstenose"],
-      status: "UDKAST"
-    },
-    {
-      id: "beh-spa",
-      tekst: "Sandsynliggjort spondylartrit: NSAID og evt. fysioterapi kan iværksættes forud for henvisning til reumatolog.",
-      gaelderFor: ["diff-spa"],
-      notat: "NSAID-behandlingsforsøg forud for henvisning.",
-      kilder: ["rh-spondylartrit"],
       status: "UDKAST"
     },
     {

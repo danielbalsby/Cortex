@@ -17,7 +17,7 @@
 - reflekser = normale
 - sensibilitet = normal
 
-Afkrydset (V/P): diff-uspecifik, beh-aktivitet, beh-medicin-akut
+Afkrydset (V/P): diff-uspecifik, beh-raad, beh-medicin
 
 ## Notat
 
@@ -25,7 +25,7 @@ Afkrydset (V/P): diff-uspecifik, beh-aktivitet, beh-medicin-akut
 S: Smerter i lænden uden udstråling. Akut debut ved løft eller vrid. Varighed få dage. Tidligere lignende episoder. Ingen vandladnings- eller afføringsforstyrrelser og ingen føleforstyrrelser i ridebukseområdet.
 O: Upåvirket almentilstand. Normal gang og holdning. Nedsat bevægelighed i lænderyggen. Negativ Lasègue bilateralt. Normal kraft i underekstremiteterne. Normale og symmetriske patellar- og achillesreflekser. Normal sensibilitet i underekstremiteterne.
 V: Foreneligt med uspecifikke lænderygsmerter.
-P: Informeret om den gode prognose. Opfordret til at fortsætte vanlig aktivitet. Opfølgning om 1–2 uger. Paracetamol og NSAID efter behov.
+P: Informeret om den gode prognose. Rådgivet om at holde sig aktiv og lave øvelser. Opfølgning om 1–2 uger. Paracetamol, evt. med NSAID i 1–2 uger.
 ```
 
 ## Røde flag (8, alle vises altid)
