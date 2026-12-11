@@ -206,6 +206,7 @@ export const skulder: Region = {
         {
           id: "hawkins",
           label: "Hawkins-Kennedy",
+          hjaelp: "Fiksér akromion og indadrotér armen fra 90° elevation. Positiv: genkendelige smerter, oftest lateralt over deltoideus (Lægehåndbogen 2025: Rotator cuff-skade)",
           type: "enkelt",
           valg: [
             { id: "neg", label: "Negativ", notat: "Hawkins-Kennedys test negativ." },
@@ -224,6 +225,7 @@ export const skulder: Region = {
         {
           id: "jobe",
           label: "Jobe/empty can",
+          hjaelp: "Armen eleveret 90°, tommelfingeren peger nedad; vurdér kraften ved elevation mod modstand – isometrisk test af supraspinatus (Lægehåndbogen 2025: Rotator cuff-skade)",
           type: "enkelt",
           valg: [
             { id: "neg", label: "Negativ", notat: "Jobes test (empty can) negativ." },
@@ -344,7 +346,7 @@ export const skulder: Region = {
       titel: "Rotatorcuff-skade",
       aar: 2025,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/ortopaedi/tilstande-og-sygdomme/skulder-og-overarm/rotatorcuff-skade/",
-      sidstTjekket: "2026-11-14"
+      sidstTjekket: "2026-12-11"
     },
     {
       id: "lh-skulderluksation",

@@ -122,7 +122,7 @@ function FeltRaekke({
       tabIndex={0}
       onFocus={() => onAktiv(felt.id)}
     >
-      <span className="feltLabel" id={labelId}>
+      <span className="feltLabel" id={labelId} title={felt.hjaelp}>
         {felt.label}
         {felt.kunTilFlag && <span className="kunFlag">ikke i notat</span>}
       </span>

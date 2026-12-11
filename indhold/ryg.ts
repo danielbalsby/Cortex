@@ -237,7 +237,12 @@ export const ryg: Region = {
           type: "enkelt",
           valg: [
             { id: "normal", label: "Normal", notat: "Normal sensibilitet i underekstremiteterne." },
-            { id: "dermatom", label: "↓ dermatomalt", notat: "Nedsat sensibilitet svarende til et dermatom." },
+            {
+              id: "dermatom",
+              label: "↓ dermatomalt",
+              notat: "Nedsat sensibilitet svarende til et dermatom.",
+              hjaelp: "L4: forside lår, medialt underben · L5: lateralt underben ud i 1. tå · S1: bagside underben, lateral fodrand (Lægehåndbogen 2026: Lumbal rodaffektion)"
+            },
             { id: "ridebukse", label: "↓ ridebukseområdet", notat: "Nedsat sensibilitet i ridebukseområdet." }
           ]
         },

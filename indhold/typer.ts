@@ -36,6 +36,7 @@ export type Valg = {
 export type Felt = {
   id: string;
   label: string;
+  hjaelp?: string; // påmindelse ved hover på feltets navn (fx testudførelse), med kilde og årstal. Ikke i notatet.
   type: "enkelt" | "flere" | "tekst";
   valg?: Valg[]; // for "enkelt" og "flere"
   pladsholder?: string; // for "tekst"
