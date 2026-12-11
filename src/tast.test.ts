@@ -9,6 +9,13 @@ describe("tolkTast – startskærm", () => {
     expect(tolkTast({ key: "g" }, "felt", "start")).toEqual({ type: "aabn", maal: "gennemgang" });
     expect(tolkTast({ key: "9" }, "felt", "start")).toEqual({ type: "ingen" });
   });
+
+  it("åbner hals (infektionsblokken) med H – men ikke fra et tekstfelt eller i en åben region", () => {
+    expect(tolkTast({ key: "h" }, "felt", "start")).toEqual({ type: "aabn", maal: "hals" });
+    expect(tolkTast({ key: "H" }, "felt", "start")).toEqual({ type: "aabn", maal: "hals" });
+    expect(tolkTast({ key: "h" }, "tekst", "start")).toEqual({ type: "ingen" });
+    expect(tolkTast({ key: "h" }, "felt", "region")).toEqual({ type: "ingen" });
+  });
 });
 
 describe("tolkTast – region åben", () => {

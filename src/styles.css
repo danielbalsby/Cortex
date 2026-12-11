@@ -330,3 +330,9 @@ kbd {
 }
 .kropEtiket.over { border-color: var(--accent); color: var(--accent); }
 .kropEtiket.uden { color: var(--daempet); border-style: dashed; }
+
+/* Startskærm: bevægeapparat og infektion side om side. */
+.blokke { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; }
+.blokke h2 { margin: 18px 0 0; font-size: 0.95rem; font-weight: 600; color: var(--daempet); }
+.blokke .krop { width: min(320px, 42vw); }
+.regioner .blokStart { margin-left: 14px; }

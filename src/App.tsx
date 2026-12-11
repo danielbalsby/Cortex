@@ -11,9 +11,10 @@ import { Beslutningsstoette, FlagStribe } from "./Beslutningsstoette";
 import { Felter } from "./Felter";
 import { Gennemgang } from "./Gennemgang";
 import { Krop } from "./Krop";
+import { infektionPunkter } from "./krop-infektion";
 import { mskPunkter } from "./krop-msk";
 import { Notat, type KopiStatus } from "./Notat";
-import { REGIONER, type RegionId } from "./regioner";
+import { ALLE_REGIONER, INFEKTIONER, REGIONER, type RegionId } from "./regioner";
 import { tolkTast, type Fokus, type Skaerm } from "./tast";
 
 const NULSTIL_VINDUE_MS = 1000;
@@ -44,7 +45,7 @@ export function App() {
   const ryddet = useRef<(Tilstand & { region: Aaben; historik: Tilstand[] }) | null>(null);
 
   const indhold = hentIndhold(region);
-  const aktiv = region === "eksempel" ? eksempel : REGIONER.find((item) => item.id === region);
+  const aktiv = region === "eksempel" ? eksempel : ALLE_REGIONER.find((item) => item.id === region);
   const notat = indhold ? bygNotat(indhold, svar, valgte) : "";
   const synlige = indhold ? synligeSvar(indhold, svar) : svar;
   const skjulte = indhold ? skjulteSvar(indhold, svar) : [];
@@ -199,17 +200,19 @@ export function App() {
       <header className="top">
         <strong className="logo">Cortex</strong>
         <nav className="regioner" aria-label="Region">
-          {REGIONER.map((item, index) => (
+          {[...REGIONER.map((item, index) => ({ ...item, tast: String(index + 1) })), ...INFEKTIONER].map((item) => (
             <button
               key={item.id}
-              className={item.id === region ? "region aktiv" : "region"}
+              className={[item.id === region ? "region aktiv" : "region", item.id === INFEKTIONER[0].id ? "blokStart" : ""]
+                .filter(Boolean)
+                .join(" ")}
               aria-pressed={item.id === region}
               onClick={() => {
                 // Klik på den allerede åbne region rydder ikke notatet.
                 if (item.id !== region) vaelgRegion(item.id);
               }}
             >
-              {!region && <kbd>{index + 1}</kbd>} {item.navn}
+              {!region && <kbd>{item.tast}</kbd>} {item.navn}
             </button>
           ))}
         </nav>
@@ -259,8 +262,22 @@ export function App() {
       ) : (
         <main className="start">
           <h1>Vælg region</h1>
-          <p>Tryk 1–5, eller klik på kroppen.</p>
-          <Krop punkter={mskPunkter((id) => Boolean(INDHOLD[id]))} onVaelg={(id) => vaelgRegion(id as RegionId)} />
+          <p>Tryk 1–5 eller H, eller klik på kroppen.</p>
+          <div className="blokke">
+            <section aria-label="Bevægeapparat">
+              <h2>Bevægeapparat</h2>
+              <Krop punkter={mskPunkter((id) => Boolean(INDHOLD[id]))} onVaelg={(id) => vaelgRegion(id as RegionId)} />
+            </section>
+            <section aria-label="Infektion">
+              <h2>Infektion</h2>
+              <Krop
+                punkter={infektionPunkter((id) => Boolean(INDHOLD[id]))}
+                onVaelg={(id) => {
+                  if (INFEKTIONER.some((item) => item.id === id) && INDHOLD[id]) vaelgRegion(id as RegionId);
+                }}
+              />
+            </section>
+          </div>
           <p className="lille">
             <kbd>G</kbd> gennemgang af røde flag og konflikter · <kbd>0</kbd> eksempel på beslutningsstøtten (ikke
             klinisk indhold)

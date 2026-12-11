@@ -112,7 +112,7 @@ function indholdsrapport(region: Region): string {
 }
 
 describe("fuldt indhold pr. region", () => {
-  for (const id of ["skulder", "albue", "ryg", "knae", "ankel"])
+  for (const id of ["skulder", "albue", "ryg", "knae", "ankel", "hals"])
     it(id, async () => {
       const region = INDHOLD[id];
       if (!region) throw new Error(id);
