@@ -38,13 +38,17 @@ export function Krop({ punkter, onVaelg, aktiv }: Props) {
     <div className="krop" style={{ aspectRatio: `${KROP_BREDDE} / ${KROP_HOEJDE}` }}>
       <svg viewBox={`0 0 ${KROP_BREDDE} ${KROP_HOEJDE}`} aria-hidden="true">
         <g className="kropForm">
-          <circle cx="180" cy="38" r="19" />
-          <path d="M180 56 V72" className="lem" style={{ strokeWidth: 12 }} />
-          <path d="M150 74 H210 Q218 74 218 84 L210 188 Q208 198 198 198 H162 Q152 198 150 188 L142 84 Q142 74 150 74 Z" />
-          <path d="M148 86 L137 150 L132 212" className="lem" />
-          <path d="M212 86 L223 150 L228 212" className="lem" />
-          <path d="M168 196 L164 282 L162 362 L152 370" className="lem" style={{ strokeWidth: 16 }} />
-          <path d="M192 196 L196 282 L198 362 L208 370" className="lem" style={{ strokeWidth: 16 }} />
+          {/* Én sammenhængende kontur, spejlsymmetrisk, ca. 8 hovedlængder. Prikkernes placering
+              (skulder 84, albue 150, knæ 282, ankel 362) passer til konturen og må ikke flyttes. */}
+          <ellipse cx="180" cy="37" rx="16" ry="21" />
+          <path d="M189 54 C189 62 190 67 193 70 C200 74 210 75 218 79 C228 82 233 92 232 105 C232 120 232 136 231 148 C233 163 236 182 236 200 C239 210 239 222 234 231 C230 236 224 234 223 226 C222 216 223 208 224 201 C222 184 219 165 217 152 C216 138 215 124 211 110 C208 126 202 142 201 160 C201 174 208 186 210 201 C212 226 207 256 203 272 C202 280 203 289 202 297 C207 316 205 340 201 356 C201 364 204 368 209 372 C213 375 212 380 205 380 C199 380 194 380 192 378 C192 372 193 366 193 358 C189 338 187 316 189 297 C190 289 189 280 188 272 C186 250 184 226 180 209 C176 226 174 250 172 272 C171 280 170 289 171 297 C173 316 171 338 167 358 C167 366 168 372 168 378 C166 380 161 380 155 380 C148 380 147 375 151 372 C156 368 159 364 159 356 C155 340 153 316 158 297 C157 289 158 280 157 272 C153 256 148 226 150 201 C152 186 159 174 159 160 C158 142 152 126 149 110 C145 124 144 138 143 152 C141 165 138 184 136 201 C137 208 138 216 137 226 C136 234 130 236 126 231 C121 222 121 210 124 200 C124 182 127 163 129 148 C128 136 128 120 128 105 C127 92 132 82 142 79 C150 75 160 74 167 70 C170 67 171 62 171 54 Z" />
+          <g className="kropLinjer">
+            {/* Få, diskrete anatomiske linjer: kraveben, brystmuskler, linea alba og lyske. */}
+            <path d="M183 85 Q196 80 211 82 M177 85 Q164 80 149 82" />
+            <path d="M181 119 Q195 126 207 111 M179 119 Q165 126 153 111" />
+            <path d="M180 128 V170" />
+            <path d="M206 192 Q196 200 184 210 M154 192 Q164 200 176 210" />
+          </g>
         </g>
         {punkter.map((p) => {
           const xs = p.punkter.map((q) => q.x);

@@ -306,8 +306,8 @@ kbd {
 /* Kropsoversigten på startskærmen: neutral silhuet, prikker i accentfarven. Ingen nye farver. */
 .krop { position: relative; width: min(360px, 80vw); max-height: 60vh; margin: 14px auto 0; }
 .krop svg { display: block; width: 100%; height: 100%; }
-.kropForm { fill: var(--kant); }
-.kropForm .lem { fill: none; stroke: var(--kant); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+.kropForm { fill: #cdd4d0; stroke: #b4bdb8; stroke-width: 1; stroke-linejoin: round; }
+.kropLinjer { fill: none; stroke: #f4f5f3; stroke-width: 1.2; stroke-linecap: round; opacity: 0.8; }
 .kropPunkt { cursor: pointer; }
 .kropPunkt circle { fill: var(--accent-svag); stroke: var(--accent); stroke-width: 2; }
 .kropPunkt .streg { stroke: var(--kant); stroke-width: 1; }
