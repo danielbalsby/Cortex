@@ -200,9 +200,24 @@ export const ryg: Region = {
           type: "enkelt",
           valg: [
             { id: "normal", label: "Normal", notat: "Normal kraft i underekstremiteterne." },
-            { id: "l4", label: "↓ L4", notat: "Nedsat kraft ved knæekstension (L4)." },
-            { id: "l5", label: "↓ L5", notat: "Nedsat kraft ved dorsalfleksion af fod og storetå / hælgang (L5)." },
-            { id: "s1", label: "↓ S1", notat: "Nedsat kraft ved plantarfleksion / tågang (S1)." },
+            {
+              id: "l4",
+              label: "↓ L4",
+              notat: "Nedsat kraft ved knæekstension (L4).",
+              hjaelp: "L4 · Kraft: ekstension over knæet · Refleks: patellar · Sens.: forside lår, medialt underben (Lægehåndbogen 2026: Lumbal rodaffektion)"
+            },
+            {
+              id: "l5",
+              label: "↓ L5",
+              notat: "Nedsat kraft ved dorsalfleksion af fod og storetå / hælgang (L5).",
+              hjaelp: "L5 · Kraft: hofteabduktion, dorsalfleksion, eversion af foden · Refleks: medial haserefleks · Sens.: lateralt underben ud i 1. tå (Lægehåndbogen 2026: Lumbal rodaffektion)"
+            },
+            {
+              id: "s1",
+              label: "↓ S1",
+              notat: "Nedsat kraft ved plantarfleksion / tågang (S1).",
+              hjaelp: "S1 · Kraft: plantarfleksion af fod og tæer · Refleks: achilles · Sens.: bagside underben, lateral fodrand (Lægehåndbogen 2026: Lumbal rodaffektion)"
+            },
             { id: "betydende", label: "Betydende parese", notat: "Betydende parese (grad 3 eller mindre)." }
           ]
         },
@@ -222,7 +237,12 @@ export const ryg: Region = {
           type: "enkelt",
           valg: [
             { id: "normal", label: "Normal", notat: "Normal sensibilitet i underekstremiteterne." },
-            { id: "dermatom", label: "↓ dermatomalt", notat: "Nedsat sensibilitet svarende til et dermatom." },
+            {
+              id: "dermatom",
+              label: "↓ dermatomalt",
+              notat: "Nedsat sensibilitet svarende til et dermatom.",
+              hjaelp: "L4: forside lår, medialt underben · L5: lateralt underben ud i 1. tå · S1: bagside underben, lateral fodrand (Lægehåndbogen 2026: Lumbal rodaffektion)"
+            },
             { id: "ridebukse", label: "↓ ridebukseområdet", notat: "Nedsat sensibilitet i ridebukseområdet." }
           ]
         },
@@ -304,7 +324,7 @@ export const ryg: Region = {
       titel: "Lumbal rodaffektion",
       aar: 2026,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/neurologi/tilstande-og-sygdomme/muskelskelet/lumbal-rodaffektion/",
-      sidstTjekket: "2026-11-14"
+      sidstTjekket: "2026-12-11"
     },
     {
       id: "lh-spinalstenose",

@@ -216,6 +216,7 @@ export const knae: Region = {
         {
           id: "mcmurray",
           label: "McMurray",
+          hjaelp: "Rygleje, knæet maksimalt flekteret. Palpér ledspalten og ekstendér passivt med roteret fod. Medial menisk: udadrotation + abduktion; lateral: indadrotation + adduktion. Positiv: smerte, afværgen eller klik (Lægehåndbogen 2026: Menisktest)",
           type: "enkelt",
           valg: [
             { id: "neg", label: "Negativ", notat: "McMurrays test negativ." },
@@ -225,6 +226,7 @@ export const knae: Region = {
         {
           id: "thessaly",
           label: "Thessaly",
+          hjaelp: "Patienten står på ét ben med knæet i 20° fleksion, støttet i hænderne, og roterer indad og udad 3 gange. Smerte tyder på menisklæsion (Lægehåndbogen 2026: Menisktest)",
           type: "enkelt",
           valg: [
             { id: "neg", label: "Negativ", notat: "Thessalys test negativ." },
@@ -254,6 +256,7 @@ export const knae: Region = {
         {
           id: "lachman",
           label: "Lachman",
+          hjaelp: "Knæet i 20° fleksion. Én hånd om låret lige over knæet, den anden om proksimale tibia; træk underbenet frem. Positiv: større forskydning end i det raske knæ; vurdér fast stop (Lægehåndbogen 2026: Test for korsbåndskade i knæet)",
           type: "enkelt",
           visHvis: [{ felt: "traume", er: "ja" }],
           valg: [
@@ -486,7 +489,7 @@ export const knae: Region = {
       titel: "Meniskskade i knæet",
       aar: 2026,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/ortopaedi/tilstande-og-sygdomme/knae/meniskskade-i-knaeet/",
-      sidstTjekket: "2026-11-24"
+      sidstTjekket: "2026-12-11"
     },
     {
       id: "lh-korsbaand-forreste",
@@ -495,7 +498,7 @@ export const knae: Region = {
       titel: "Korsbåndskade, forreste",
       aar: 2026,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/ortopaedi/tilstande-og-sygdomme/knae/korsbaandskade-forreste/",
-      sidstTjekket: "2026-11-14"
+      sidstTjekket: "2026-12-11"
     },
     {
       id: "lh-mcl",
