@@ -131,7 +131,7 @@ function FeltRaekke({
           <button
             key={valg.id}
             className={valgte.includes(valg.id) ? (afN ? "chip valgt afN" : "chip valgt") : "chip"}
-            title={afN && valgte.includes(valg.id) ? "Sat med N – ikke bekræftet enkeltvis" : undefined}
+            title={afN && valgte.includes(valg.id) ? "Sat med N – ikke bekræftet enkeltvis" : valg.hjaelp}
             aria-pressed={valgte.includes(valg.id)}
             tabIndex={-1}
             // Fokus bliver på rækken, så tal og piletaster virker efter et museklik.

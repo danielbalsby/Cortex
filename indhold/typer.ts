@@ -27,6 +27,8 @@ export type Betingelse = { felt: string; er: string };
 export type Valg = {
   id: string;
   label: string; // teksten på knappen
+  // Påmindelse, der vises ved hover (title). Kort, med kilde og årstal i teksten. Skrives ikke i notatet.
+  hjaelp?: string;
   notat: string; // sætningen, der skrives i notatet
   normal?: true; // normalfund: det, tasten N udfylder (fra trin 3)
 };
