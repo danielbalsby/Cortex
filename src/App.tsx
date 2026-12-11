@@ -10,6 +10,8 @@ import { naboFelt, udfyldNormale, vaelgMedTal } from "../lib/tastatur";
 import { Beslutningsstoette, FlagStribe } from "./Beslutningsstoette";
 import { Felter } from "./Felter";
 import { Gennemgang } from "./Gennemgang";
+import { Krop } from "./Krop";
+import { mskPunkter } from "./krop-msk";
 import { Notat, type KopiStatus } from "./Notat";
 import { REGIONER, type RegionId } from "./regioner";
 import { tolkTast, type Fokus, type Skaerm } from "./tast";
@@ -257,7 +259,8 @@ export function App() {
       ) : (
         <main className="start">
           <h1>Vælg region</h1>
-          <p>Tryk 1–5, eller klik på en region ovenfor.</p>
+          <p>Tryk 1–5, eller klik på kroppen.</p>
+          <Krop punkter={mskPunkter((id) => Boolean(INDHOLD[id]))} onVaelg={(id) => vaelgRegion(id as RegionId)} />
           <p className="lille">
             <kbd>G</kbd> gennemgang af røde flag og konflikter · <kbd>0</kbd> eksempel på beslutningsstøtten (ikke
             klinisk indhold)
