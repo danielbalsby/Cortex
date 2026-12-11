@@ -74,8 +74,11 @@ describe.each(regioner)("indhold: $navn", (region) => {
     const skalINotat = felter.filter((felt) => !felt.kunTilFlag).map((felt) => felt.id);
     expect([...iNotat].sort()).toEqual([...skalINotat].sort());
     for (const felt of felter.filter((item) => item.kunTilFlag)) {
-      const brugt = region.roedeFlag.some((flag) => (flag.fremhaevHvis ?? []).flat().some((b) => b.felt === felt.id));
-      expect(brugt, `"${felt.id}" er kun til flag, men fremhæver intet flag`).toBe(true);
+      const flag = region.roedeFlag.some((item) => (item.fremhaevHvis ?? []).flat().some((b) => b.felt === felt.id));
+      const forslag = [...region.behandling, ...region.henvisning].some((item) =>
+        (item.foreslaaHvis ?? []).flat().some((b) => b.felt === felt.id)
+      );
+      expect(flag || forslag, `"${felt.id}" er kun til flag/forslag, men bruges hverken af et flag eller et forslag`).toBe(true);
     }
   });
 

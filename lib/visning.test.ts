@@ -44,6 +44,19 @@ describe("planVisning: knæ", () => {
   });
 });
 
+describe("planVisning: hals", () => {
+  const hals = INDHOLD.hals!;
+  it("antibiotika, der ikke passer til alder/allergi, foldes sammen – ubesvaret folder intet", () => {
+    const voksenAllergi = planVisning(hals, ["diff-gas"], { alder: "voksen", allergi: "ja" });
+    expect(ids(voksenAllergi.behandling.naer)).toContain("beh-allergi");
+    for (const id of ["beh-penicillin", "beh-penicillin-barn", "beh-allergi-barn", "beh-recidiv"])
+      expect(ids(voksenAllergi.behandling.oevrige)).toContain(id);
+    const ubesvaret = planVisning(hals, ["diff-gas"], {});
+    for (const id of ["beh-penicillin", "beh-penicillin-barn", "beh-allergi", "beh-allergi-barn"])
+      expect(ids(ubesvaret.behandling.naer)).toContain(id);
+  });
+});
+
 describe("kortTitel", () => {
   it("bruger teksten før kolon og bevarer resten", () => {
     expect(kortTitel("Aflåst knæ: vridtraume.")).toEqual({ titel: "Aflåst knæ:", rest: "vridtraume." });

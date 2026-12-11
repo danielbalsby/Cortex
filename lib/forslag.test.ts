@@ -81,3 +81,21 @@ describe("forslag til plan", () => {
     expect(planForslag(R, { b: "x" }, ["d1", "b1"]).forslag).toEqual(["h1"]);
   });
 });
+
+describe("behandling med egen betingelse (foreslaaHvis)", () => {
+  const R2: Region = {
+    ...R,
+    behandling: [
+      { id: "b4", tekst: "B4 kun ved a=nej", forslagVed: ["d1"], foreslaaHvis: [[{ felt: "a", er: "nej" }]], notat: "B4.", ...kilde },
+      { id: "b5", tekst: "B5 kun ved a=ja", forslagVed: ["d1"], foreslaaHvis: [[{ felt: "a", er: "ja" }]], notat: "B5.", ...kilde }
+    ]
+  };
+
+  it("foreslås kun, når betingelsen passer – ikke når feltet er ubesvaret", () => {
+    expect(planForslag(R2, { b: "x" }, ["d1"]).forslag).not.toContain("b4");
+    expect(planForslag(R2, { b: "x" }, ["d1"]).forslag).not.toContain("b5");
+    expect(planForslag(R2, { a: "nej", b: "x" }, ["d1"]).forslag).toContain("b4");
+    expect(planForslag(R2, { a: "nej", b: "x" }, ["d1"]).forslag).not.toContain("b5");
+    expect(planForslag(R2, { a: "ja", b: "x" }, ["d1"]).forslag).toContain("b5");
+  });
+});

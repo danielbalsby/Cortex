@@ -12,6 +12,10 @@ import type { Region } from "./typer";
 // Alt nedenfor er UDKAST skrevet 2026-12-11 ud fra de anførte kilder, som alle er
 // åbnet og læst den dag. Kun du sætter status: "GODKENDT".
 //
+// Gennemgang 2026-12-11 (infektionsfaglig review): antibiotikaforslag afhænger nu af alder,
+// allergi og episode (foreslaaHvis), feber registreres med tærskel, og tre nye konflikter er
+// navngivet (virale symptomer, behandlingssvigt, dyrkning for gr. C/G).
+//
 // Kilderne er uenige om feber-tærsklen i Centor (DSAM ≥ 38 °C; Lægehåndbogen og
 // Region Hovedstaden ≥ 38,5 °C), om aldersmodificeret Centor og om antal døgndoser
 // penicillin til børn. Konflikterne er navngivet i de berørte punkter.
@@ -26,6 +30,19 @@ export const hals: Region = {
       titel: "Anamnese",
       felter: [
         {
+          // Styrer kun, hvilken dosis der foreslås (børn/voksne). Skrives ikke i notatet: alderen står i journalen.
+          id: "alder",
+          label: "Alder",
+          type: "enkelt",
+          kunTilFlag: true,
+          hjaelp:
+            "Styrer dosisforslaget. Under 3 år er tonsillitis næsten altid viral, med atypiske symptomer (Lægehåndbogen 2026: Streptokokhalsinfektion)",
+          valg: [
+            { id: "barn", label: "Barn", notat: "Barn." },
+            { id: "voksen", label: "Voksen", notat: "Voksen." }
+          ]
+        },
+        {
           id: "varighed",
           label: "Varighed",
           type: "enkelt",
@@ -38,9 +55,12 @@ export const hals: Region = {
           id: "feber",
           label: "Feber",
           type: "enkelt",
+          hjaelp:
+            "Centor-kriterie. Tærskel: DSAM ≥ 38 °C; Lægehåndbogen > 38,5 °C; Region H ≥ 38,5 °C (DSAM 2024, Lægehåndbogen 2026, Region H 2025)",
           valg: [
             { id: "nej", label: "Nej", notat: "Ingen feber." },
-            { id: "ja", label: "Ja", notat: "Feber." }
+            { id: "lav", label: "38–38,4", notat: "Feber 38–38,4 °C." },
+            { id: "hoej", label: "≥ 38,5", notat: "Feber ≥ 38,5 °C." }
           ]
         },
         {
@@ -252,7 +272,8 @@ export const hals: Region = {
       kendetegn: [
         "Centor: feber, tonsilbelægninger, ømme forstørrede forreste halslymfeknuder, ingen hoste (1 point hver).",
         "Ca. 30 % af halsbetændelser er bakterielle; GAS hyppigst hos 3–15-årige.",
-        "Strep A-test: sensitivitet ca. 85 % (DSAM) / > 90 % (LH), specificitet ca. 95 %; positivt svar tages som sandt."
+        "Strep A-test: sensitivitet ca. 85 % (DSAM) / > 90 % (LH), specificitet ca. 95 %; positivt svar tages som sandt.",
+        "Skarlagensfeber: diffust rødt, gåsehudsagtigt udslæt, der bleger ved tryk og sparer området om munden; senere hindbærtunge og afskalning."
       ],
       notat: "Akut streptokoktonsillitis.",
       foreneligHvis: [[{ felt: "strepa", er: "positiv" }]],
@@ -269,11 +290,12 @@ export const hals: Region = {
       navn: "Viral faryngitis",
       kendetegn: [
         "Ca. 70 % af halsbetændelser skyldes virus.",
-        "Hoste, snue eller hæshed taler imod streptokokker: hverken test eller antibiotika."
+        "Hoste, snue eller hæshed taler for virus (hvor mange symptomer der skal til: se konflikten under Centor 0–1).",
+        "Under 3 år: næsten altid viral; symptomerne kan være atypiske (nedsat appetit, feber, mavesmerter, kvalme/opkastning)."
       ],
       notat: "Viral faryngitis.",
       foreneligHvis: [[{ felt: "hoste", er: "ja" }], [{ felt: "strepa", er: "negativ" }]],
-      kilder: ["dsam-luftveje", "rh-antibiotika"],
+      kilder: ["dsam-luftveje", "rh-antibiotika", "lh-streptokokhals"],
       status: "UDKAST"
     },
     {
@@ -327,11 +349,17 @@ export const hals: Region = {
   behandling: [
     {
       id: "beh-centor-lav",
-      tekst: "Centor 0–1, eller hoste, snue eller hæshed: hverken strep A-test eller antibiotika.",
+      tekst:
+        "Centor 0–1: hverken strep A-test eller antibiotika. Tydelige virale symptomer (hoste, snue, hæshed) taler også imod test og antibiotika.",
       notat: "Centor 0–1: ingen test eller antibiotika.",
       gaelderFor: ["diff-viral"],
       kilder: ["dsam-luftveje", "rh-antibiotika", "lh-streptokokhals"],
-      status: "UDKAST"
+      status: "UDKAST",
+      konflikt: {
+        beskrivelse:
+          "Virale symptomer: Region Hovedstaden 2025 – ingen test og ingen antibiotika, hvis blot ét af hoste, snue eller hæshed er til stede. Lægehåndbogen 2026 – viral årsag sandsynlig ved mindst 2 af hoste/hæshed, løbende næse, muskel- og ledsmerter. DSAM 2024 – fravær af hoste er ét Centor-point; hoste og snue nævnes som tegn på virus.",
+        kilder: ["rh-antibiotika", "lh-streptokokhals", "dsam-luftveje"]
+      }
     },
     {
       id: "beh-centor-test",
@@ -353,14 +381,38 @@ export const hals: Region = {
         kilder: ["dsam-luftveje", "lh-streptokokhals"]
       }
     },
+    // Antibiotikaforslagene afhænger af alder, allergi og episode: kun det punkt, der passer med
+    // lægens svar, foreslås (foreslaaHvis). Er et af felterne ubesvaret, foreslås intet antibiotikum.
     {
       id: "beh-penicillin",
-      tekst:
-        "Penicillin V 1 mio. IE (660 mg) × 4 i 5 dage; 800 mg (1,2 mio. IE) × 4 er ligeværdigt. Børn: 50 mg/kg/døgn i 5 dage.",
+      tekst: "Voksne: penicillin V 1 mio. IE (660 mg) × 4 i 5 dage; 800 mg × 4 kan også bruges.",
       notat: "Penicillin V 1 mio. IE × 4 i 5 dage.",
       gaelderFor: ["diff-gas"],
       forslagVed: ["diff-gas"],
+      foreslaaHvis: [
+        [
+          { felt: "alder", er: "voksen" },
+          { felt: "allergi", er: "nej" },
+          { felt: "tidligere", er: "foerste" }
+        ]
+      ],
       kilder: ["dsam-luftveje", "rh-antibiotika", "lh-streptokokhals"],
+      status: "UDKAST"
+    },
+    {
+      id: "beh-penicillin-barn",
+      tekst: "Børn: penicillin V 50 mg/kg/døgn fordelt på 3 doser i 5 dage.",
+      notat: "Penicillin V 50 mg/kg/døgn fordelt på 3 doser i 5 dage.",
+      gaelderFor: ["diff-gas"],
+      forslagVed: ["diff-gas"],
+      foreslaaHvis: [
+        [
+          { felt: "alder", er: "barn" },
+          { felt: "allergi", er: "nej" },
+          { felt: "tidligere", er: "foerste" }
+        ]
+      ],
+      kilder: ["dsam-luftveje", "lh-streptokokhals", "rh-antibiotika"],
       status: "UDKAST",
       konflikt: {
         beskrivelse: "Børn: fordelt på 3 doser (DSAM 2024, Lægehåndbogen 2026) mod 4 doser (Region Hovedstaden 2025).",
@@ -370,35 +422,78 @@ export const hals: Region = {
     {
       id: "beh-allergi",
       tekst:
-        "Penicillinallergi: roxithromycin 150 mg × 2 i 5 dage. Børn: clarithromycin 15 mg/kg/døgn fordelt på 2 doser i 5 dage.",
+        "Voksne med penicillinallergi: roxithromycin 150 mg × 2 i 5 dage. Lægehåndbogen nævner også clarithromycin 500 mg × 2 i 5 dage.",
       notat: "Penicillinallergi: roxithromycin 150 mg × 2 i 5 dage.",
       gaelderFor: ["diff-gas"],
+      forslagVed: ["diff-gas"],
+      foreslaaHvis: [
+        [
+          { felt: "alder", er: "voksen" },
+          { felt: "allergi", er: "ja" }
+        ]
+      ],
+      kilder: ["dsam-luftveje", "rh-antibiotika", "lh-streptokokhals"],
+      status: "UDKAST"
+    },
+    {
+      id: "beh-allergi-barn",
+      tekst:
+        "Børn med penicillinallergi: clarithromycin oral suspension 15 mg/kg/døgn fordelt på 2 doser i 5 dage. Fra 40 kg kan roxithromycin 150 mg × 2 i 5 dage bruges (Region Hovedstaden).",
+      notat: "Penicillinallergi: clarithromycin 15 mg/kg/døgn fordelt på 2 doser i 5 dage.",
+      gaelderFor: ["diff-gas"],
+      forslagVed: ["diff-gas"],
+      foreslaaHvis: [
+        [
+          { felt: "alder", er: "barn" },
+          { felt: "allergi", er: "ja" }
+        ]
+      ],
       kilder: ["dsam-luftveje", "rh-antibiotika", "lh-streptokokhals"],
       status: "UDKAST"
     },
     {
       id: "beh-recidiv",
-      tekst:
-        "Første recidiv eller behandlingssvigt: penicillin V i 10 dage. Gentagne recidiver: amoxicillin/clavulansyre 500/125 mg × 3 i 7 dage eller clindamycin 600 mg × 2 i 7 dage. Ved recidiv kan husstand podes.",
+      tekst: "Første recidiv: penicillin V i samme dosis som ovenfor, men i 10 dage.",
       notat: "Recidiv: penicillin V i 10 dage.",
+      gaelderFor: ["diff-gas"],
+      forslagVed: ["diff-gas"],
+      foreslaaHvis: [
+        [
+          { felt: "tidligere", er: "recidiv" },
+          { felt: "allergi", er: "nej" }
+        ]
+      ],
+      kilder: ["dsam-luftveje", "lh-streptokokhals", "rh-antibiotika"],
+      status: "UDKAST"
+    },
+    {
+      id: "beh-gentagne",
+      tekst:
+        "Behandlingssvigt eller gentagne recidiver: amoxicillin/clavulansyre 500/125 mg × 3 i 7 dage eller clindamycin 600 mg × 2 i 7 dage. Børn: amoxicillin/clavulansyre 50/12,5 mg/kg/døgn fordelt på 3 doser i 7 dage. Overvej podning af husstanden.",
+      notat: "Behandlingssvigt/gentagne recidiver: amoxicillin/clavulansyre 500/125 mg × 3 i 7 dage.",
       gaelderFor: ["diff-gas"],
       kilder: ["dsam-luftveje", "lh-streptokokhals", "rh-antibiotika"],
       status: "UDKAST",
       konflikt: {
         beskrivelse:
-          "Gentagne recidiver: DSAM 2024 og Lægehåndbogen 2026 angiver amoxicillin/clavulansyre eller clindamycin; Region Hovedstaden 2025 angiver behandling efter podesvar eller efter konference med klinisk mikrobiologi.",
+          "Behandlingssvigt: DSAM 2024 og Lægehåndbogen 2026 – amoxicillin/clavulansyre eller clindamycin; Region Hovedstaden 2025 – penicillin V i 10 dage. Gentagne recidiver: DSAM og Lægehåndbogen som ovenfor; Region Hovedstaden – behandling efter podesvar eller konference med klinisk mikrobiologi.",
         kilder: ["dsam-luftveje", "lh-streptokokhals", "rh-antibiotika"]
       }
     },
     {
       id: "beh-dyrkning",
       tekst:
-        "Negativ strep A, men mistanke om bakteriel årsag: dyrkning for streptokokker gr. C/G og Fusobacterium; angiv mistanke om Fusobacterium på rekvisitionen. Evt. konference med klinisk mikrobiologi.",
+        "Negativ strep A, men fortsat mistanke om bakteriel årsag: svælgpodning til dyrkning; angiv mistanke om Fusobacterium necrophorum på rekvisitionen. Evt. konference med klinisk mikrobiologi. Man kan vente op til 4–5 dage fra symptomdebut på svar uden øget risiko for immunologiske komplikationer.",
       notat: "Svælgpodning til dyrkning.",
       gaelderFor: ["diff-cg-fuso"],
       forslagVed: ["diff-cg-fuso"],
-      kilder: ["rh-antibiotika", "dsam-luftveje"],
-      status: "UDKAST"
+      kilder: ["rh-antibiotika", "dsam-luftveje", "lh-streptokokhals"],
+      status: "UDKAST",
+      konflikt: {
+        beskrivelse:
+          "Gruppe C/G: Region Hovedstaden 2025 – overvej dyrkning for S. dysgalactiae (gr. C/G) eller Fusobacterium. DSAM 2024 – gr. C/G skal ikke undersøges rutinemæssigt; dyrkning kun i særlige tilfælde (mistanke om Fusobacterium, uafklarede recidiver).",
+        kilder: ["rh-antibiotika", "dsam-luftveje"]
+      }
     },
     {
       id: "beh-mono",
@@ -431,9 +526,10 @@ export const hals: Region = {
     },
     {
       id: "beh-institution",
-      tekst: "Børn kan komme i institution 2 døgn efter start af antibiotika, hvis almentilstanden er god.",
-      notat: "Institution 2 døgn efter start af antibiotika ved god almentilstand.",
+      tekst: "Børn kan komme i institution 2 døgn efter start af antibiotika, hvis almentilstanden er god og barnet er feberfrit.",
+      notat: "Institution 2 døgn efter start af antibiotika, når feberfri og i god almentilstand.",
       gaelderFor: ["diff-gas"],
+      foreslaaHvis: [[{ felt: "alder", er: "barn" }]], // foreslås aldrig (intet forslagVed); folder punktet sammen hos voksne
       kilder: ["lh-streptokokhals"],
       status: "UDKAST"
     }
@@ -457,7 +553,7 @@ export const hals: Region = {
       id: "hen-oenh-recidiv",
       til: "Privatpraktiserende øre-næse-halslæge",
       kriterier:
-        "Recidiverende tonsillitis (tonsillektomi overvejes ved ≥ 5 episoder på 1 år eller ≥ 3 om året i 2 år) eller gentagne behandlingssvigt. Sikringsgruppe 1 kræver ikke henvisning.",
+        "Recidiverende tonsillitis (tonsillektomi overvejes ved ≥ 5 episoder på 1 år eller ≥ 3 om året i 2 år; børn under 15 år kun efter nøje overvejelse), tidligere peritonsillær absces eller gentagne behandlingssvigt. Sikringsgruppe 1 kræver ikke henvisning.",
       hast: "elektiv",
       gyldighed: "national",
       gaelderFor: ["diff-gas"],

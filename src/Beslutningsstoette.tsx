@@ -25,7 +25,7 @@ export function Beslutningsstoette({ region, svar, valgte, onVaelg, onTagForslag
   // Progressive disclosure: skærmen tager udgangspunkt i lægens valg. Uden valgt diagnose vises
   // røde flag og diagnoser; behandling og henvisning ligger sammenfoldet. Med valgt diagnose vises
   // det, der hører til den – resten ligger sammenfoldet. Intet skjules helt (se lib/visning.ts).
-  const visning = planVisning(region, valgte);
+  const visning = planVisning(region, valgte, svar);
   const valgteDiagnoser = visning.diagnoser;
   const harDiagnose = valgteDiagnoser.length > 0;
 

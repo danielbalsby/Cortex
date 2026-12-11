@@ -41,7 +41,7 @@ export type Felt = {
   valg?: Valg[]; // for "enkelt" og "flere"
   pladsholder?: string; // for "tekst"
   visHvis?: Betingelse[]; // feltet vises kun, når betingelserne passer
-  kunTilFlag?: true; // feltet bruges kun til røde flag og skrives ikke i notatet (fx alder)
+  kunTilFlag?: true; // feltet bruges kun til røde flag eller forslag og skrives ikke i notatet (fx alder)
 };
 
 export type FeltGruppe = { id: string; titel: string; felter: Felt[] };
@@ -91,6 +91,9 @@ export type Behandling = Kildebelagt & {
   // Diagnoser, hvor punktet er med i "Forslag til plan" (ét tryk tager forslagene med i P).
   // Smallere end gaelderFor: kun det, kilden angiver som første tiltag.
   forslagVed?: string[];
+  // Valgfri: punktet foreslås kun, når betingelserne passer med lægens fund (fx alder, allergi).
+  // Udeladt = foreslås ved forslagVed som hidtil. Skjuler aldrig punktet; det står stadig på listen.
+  foreslaaHvis?: Betingelse[][];
   notat: string; // sætning til P, hvis lægen krydser den af
 };
 
