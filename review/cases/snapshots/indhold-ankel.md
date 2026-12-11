@@ -242,7 +242,7 @@
 
 ## Kilder
 
-- lh-ankelsmerter: Lægehåndbogen 2026, Ankelsmerter (symptomer og tegn), tjekket 2026-11-14
+- lh-ankelsmerter: Lægehåndbogen 2026, Ankelsmerter (symptomer og tegn), tjekket 2026-12-11
 - lh-ankelskade-akut: Lægehåndbogen 2025, Ankelskade, akut, tjekket 2026-11-24
 - lh-ankelfraktur: Lægehåndbogen 2026, Ankel, frakturer, tjekket 2026-11-14
 - lh-akillesseneruptur: Lægehåndbogen 2025, Akillesseneruptur, tjekket 2026-11-14

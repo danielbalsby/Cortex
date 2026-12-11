@@ -268,7 +268,7 @@
 
 - lh-laendesmerter: Lægehåndbogen 2024, Lændesmerter – lave rygsmerter, tjekket 2026-11-24
 - lh-rygsmerter: Lægehåndbogen 2025, Rygsmerter, tjekket 2026-11-15
-- lh-rodaffektion: Lægehåndbogen 2026, Lumbal rodaffektion, tjekket 2026-11-14
+- lh-rodaffektion: Lægehåndbogen 2026, Lumbal rodaffektion, tjekket 2026-12-11
 - lh-spinalstenose: Lægehåndbogen 2026, Spinalstenose, tjekket 2026-11-14
 - rh-uden-udstraaling: Region Hovedstaden 2025, Forløbsbeskrivelse: Nakke- og lænderygsmerter uden radikulære symptomer, tjekket 2026-11-14
 - rh-cauda: Region Hovedstaden 2025, Forløbsbeskrivelse: Cauda equina og nyopstået parese, tjekket 2026-11-14
