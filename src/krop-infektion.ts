@@ -16,7 +16,7 @@ const PLACERING: Record<string, Pick<KropPunkt, "navn" | "punkter" | "etiket">> 
 /** Punkterne til kroppen. Kun infektioner med indholdsfil kan vælges; resten er nedtonet. */
 export function infektionPunkter(harIndhold: (id: string) => boolean): KropPunkt[] {
   return Object.entries(PLACERING).map(([id, p]) => {
-    const region = INFEKTIONER.find((r) => r.id === id);
-    return { id, ...p, tast: region?.tast, uden: !region || !harIndhold(id) };
+    const nr = INFEKTIONER.findIndex((r) => r.id === id);
+    return { id, ...p, tast: nr === -1 ? undefined : String(nr + 1), uden: nr === -1 || !harIndhold(id) };
   });
 }

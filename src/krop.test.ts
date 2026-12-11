@@ -42,7 +42,7 @@ describe("kropsoversigt (infektion)", () => {
   const punkter = infektionPunkter(() => true);
 
   it("kun regioner med tast kan vælges, og tasten åbner samme region", () => {
-    for (const p of punkter.filter((item) => !item.uden)) expect(regionFraTast(p.tast!)).toBe(p.id);
+    for (const p of punkter.filter((item) => !item.uden)) expect(regionFraTast(p.tast!, "infektion")).toBe(p.id);
     expect(punkter.find((p) => p.id === "hals")?.uden).toBe(false);
     expect(punkter.find((p) => p.id === "lunger")?.uden).toBe(true);
   });
