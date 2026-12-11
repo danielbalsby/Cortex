@@ -111,6 +111,33 @@ export type Henvisning = Kildebelagt & {
   notat: string; // sætning til P, hvis lægen krydser den af
 };
 
+/**
+ * En kildebelagt klinisk score (fx Centor), som Cortex tæller ud fra lægens svar. Kriterier og
+ * handlingstrin er kildens egne; Cortex lægger kun point sammen. Kilder, der definerer et
+ * kriterium forskelligt (fx feber-tærsklen), er hver sin variant, og alle varianter vises.
+ */
+export type ScoreKriterium = {
+  label: string;
+  // Point gives, hvis mindst én gruppe passer. Kriteriet er vurderet, når feltet er besvaret.
+  hvis: Betingelse[][];
+  felt: string; // feltet, der afgør, om kriteriet er vurderet
+};
+
+export type ScoreVariant = {
+  id: string;
+  navn: string; // kort, fx "DSAM ≥ 38 °C"
+  kilder: string[];
+  kriterier: ScoreKriterium[];
+};
+
+export type Score = Kildebelagt & {
+  navn: string; // fx "Centor"
+  notatAfsnit: string; // overskriften i notatet, scoren skrives under (fx "O"), når alle kriterier er vurderet
+  varianter: ScoreVariant[];
+  // Kildens handling ved hvert pointinterval (begge grænser med).
+  trin: { fra: number; til: number; tekst: string }[];
+};
+
 export type Region = {
   id: string;
   navn: string;
@@ -121,6 +148,7 @@ export type Region = {
   differentialdiagnoser: Differentialdiagnose[];
   behandling: Behandling[];
   henvisning: Henvisning[];
+  score?: Score; // valgfri kildebelagt score (fx Centor i hals)
 };
 
 /** Lægens valg i den aktuelle konsultation. Findes kun i hukommelsen. */

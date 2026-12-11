@@ -64,12 +64,14 @@ export const hals: Region = {
           ]
         },
         {
+          // Hoste er adskilt fra snue/hæshed, fordi kun fravær af hoste er et Centor-point (DSAM 2024).
           id: "hoste",
           label: "Hoste/snue",
           type: "enkelt",
           valg: [
-            { id: "nej", label: "Nej", notat: "Ingen hoste eller snue." },
-            { id: "ja", label: "Ja", notat: "Hoste, snue eller hæshed." }
+            { id: "nej", label: "Nej", notat: "Ingen hoste, snue eller hæshed." },
+            { id: "snue", label: "Kun snue/hæshed", notat: "Snue eller hæshed, ingen hoste." },
+            { id: "ja", label: "Hoste", notat: "Hoste." }
           ]
         },
         {
@@ -224,6 +226,50 @@ export const hals: Region = {
     }
   ],
 
+  // Centor tælles af Cortex (Daniels valg 2026-12-11): ren sammenlægning af kildernes egne kriterier.
+  // Feber-tærsklen er forskellig, så scoren tælles efter begge, og begge vises, når de giver forskellige tal.
+  // Scoren skrives i O:, når alle fire kriterier er vurderet.
+  score: {
+    navn: "Centor",
+    notatAfsnit: "O",
+    varianter: [
+      {
+        id: "dsam",
+        navn: "DSAM ≥ 38 °C",
+        kilder: ["dsam-luftveje"],
+        kriterier: [
+          { label: "Feber", felt: "feber", hvis: [[{ felt: "feber", er: "lav" }], [{ felt: "feber", er: "hoej" }]] },
+          { label: "Tonsilbelægninger", felt: "tonsiller", hvis: [[{ felt: "tonsiller", er: "belaegninger" }]] },
+          { label: "Ømme, forstørrede lymfeknuder", felt: "lymfeknuder", hvis: [[{ felt: "lymfeknuder", er: "ja" }]] },
+          { label: "Ingen hoste", felt: "hoste", hvis: [[{ felt: "hoste", er: "nej" }], [{ felt: "hoste", er: "snue" }]] }
+        ]
+      },
+      {
+        id: "lh-rh",
+        navn: "LH/Region H ≥ 38,5 °C",
+        kilder: ["lh-streptokokhals", "rh-antibiotika"],
+        kriterier: [
+          { label: "Feber", felt: "feber", hvis: [[{ felt: "feber", er: "hoej" }]] },
+          { label: "Tonsilbelægninger", felt: "tonsiller", hvis: [[{ felt: "tonsiller", er: "belaegninger" }]] },
+          { label: "Ømme, forstørrede lymfeknuder", felt: "lymfeknuder", hvis: [[{ felt: "lymfeknuder", er: "ja" }]] },
+          { label: "Ingen hoste", felt: "hoste", hvis: [[{ felt: "hoste", er: "nej" }], [{ felt: "hoste", er: "snue" }]] }
+        ]
+      }
+    ],
+    trin: [
+      { fra: 0, til: 1, tekst: "0–1: hverken strep A-test eller antibiotika." },
+      { fra: 2, til: 3, tekst: "2–3: strep A-test. Positiv: antibiotika. Negativ: ingen antibiotika." },
+      { fra: 4, til: 4, tekst: "4: antibiotika kan overvejes uden test (LH: ved almen påvirkning, ellers test)." }
+    ],
+    kilder: ["dsam-luftveje", "lh-streptokokhals", "rh-antibiotika"],
+    status: "UDKAST",
+    konflikt: {
+      beskrivelse:
+        "Feber: DSAM 2024 ≥ 38 °C; Lægehåndbogen 2026 > 38,5 °C; Region Hovedstaden 2025 ≥ 38,5 °C. Lægehåndbogen bruger aldersmodificeret Centor (under 3 år −1, 3–14 år +1, ≥ 45 år −1), som Cortex ikke tæller med; DSAM fraråder aldersmodifikation. Region Hovedstaden: ingen test ved hoste, snue eller hæshed uanset point.",
+      kilder: ["dsam-luftveje", "lh-streptokokhals", "rh-antibiotika"]
+    }
+  },
+
   roedeFlag: [
     {
       id: "flag-epiglottitis",
@@ -294,7 +340,7 @@ export const hals: Region = {
         "Under 3 år: næsten altid viral; symptomerne kan være atypiske (nedsat appetit, feber, mavesmerter, kvalme/opkastning)."
       ],
       notat: "Viral faryngitis.",
-      foreneligHvis: [[{ felt: "hoste", er: "ja" }], [{ felt: "strepa", er: "negativ" }]],
+      foreneligHvis: [[{ felt: "hoste", er: "ja" }], [{ felt: "hoste", er: "snue" }], [{ felt: "strepa", er: "negativ" }]],
       kilder: ["dsam-luftveje", "rh-antibiotika", "lh-streptokokhals"],
       status: "UDKAST"
     },

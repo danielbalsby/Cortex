@@ -337,3 +337,11 @@ kbd {
 .blokke-valg .blok:first-child { border-radius: 8px 0 0 8px; }
 .blokke-valg .blok:last-child { border-radius: 0 8px 8px 0; border-left: none; }
 .blokke-valg .blok.aktiv { background: var(--tekst); border-color: var(--tekst); color: var(--flade); }
+
+/* Kildebelagt score (fx Centor) øverst i beslutningsstøtten */
+.scoreSektion { margin-bottom: 14px; }
+.scoreSektion h2 { display: flex; align-items: baseline; gap: 6px; text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--tekst); }
+.scoreSektion .scoreMangler { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--daempet, #888); }
+.scoreSektion .udkast { margin-left: auto; }
+.scoreSektion p { margin: 4px 0 0; }
+.scoreSektion .lille { font-size: 12px; color: var(--daempet, #888); }

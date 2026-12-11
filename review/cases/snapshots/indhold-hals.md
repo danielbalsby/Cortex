@@ -13,8 +13,9 @@
   - 38–38,4 → "Feber 38–38,4 °C."
   - ≥ 38,5 → "Feber ≥ 38,5 °C."
 - **Hoste/snue** (hoste, enkelt)
-  - Nej → "Ingen hoste eller snue."
-  - Ja → "Hoste, snue eller hæshed."
+  - Nej → "Ingen hoste, snue eller hæshed."
+  - Kun snue/hæshed → "Snue eller hæshed, ingen hoste."
+  - Hoste → "Hoste."
 - **Tidligere** (tidligere, enkelt)
   - Første episode → "Første episode."
   - Recidiv → "Recidiv efter nylig behandlet halsbetændelse."

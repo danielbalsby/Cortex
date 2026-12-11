@@ -4,6 +4,7 @@ import type { Kilde, Kildebelagt, Region, Svar } from "../indhold/typer";
 import { sorterFlag, type FlagStatus } from "../lib/flag";
 import { foreneligeDiagnoser, planForslag } from "../lib/forslag";
 import { lrTekst, rangering, type Bidrag, type Rangeret } from "../lib/rangering";
+import { scoreTekst, taelScore } from "../lib/score";
 import { kortTitel, planVisning } from "../lib/visning";
 
 // Viser regionens kliniske punkter præcis som de står i indholdsfilen.
@@ -155,6 +156,7 @@ export function Beslutningsstoette({ region, svar, valgte, onVaelg, onTagForslag
 
   return (
     <div className="stoette" key={region.id}>
+      {region.score && <ScoreLinje region={region} svar={svar} kilder={kilder} />}
       <section className="flagSektion">
         <h2>
           Røde flag <span className="antal">{region.roedeFlag.length}</span>
@@ -251,6 +253,41 @@ function Fold({ titel, antal, children }: { titel: string; antal: number; childr
 }
 
 /** Ét neutralt signal pr. sektion i stedet for et mærke på hver linje. Pr. punkt ses status ved udfoldning. */
+// Kildebelagt score (fx Centor): Cortex lægger kildens egne kriterier sammen. Vises, når mindst ét
+// kriterium er vurderet. Kildens handling vises først, når alle kriterier er vurderet.
+function ScoreLinje({ region, svar, kilder }: { region: Region; svar: Svar; kilder: Map<string, Kilde> }) {
+  const score = region.score!;
+  const resultater = taelScore(score, svar);
+  const vurderet = score.varianter.some((v) => v.kriterier.some((k) => svar[k.felt] !== undefined));
+  if (!vurderet) return null;
+  const mangler = [
+    ...new Set(score.varianter.flatMap((v) => v.kriterier.filter((k) => svar[k.felt] === undefined).map((k) => k.label)))
+  ];
+  const trin = [...new Set(resultater.map((r) => r.trin).filter((t): t is string => Boolean(t)))];
+  const kildeTekst = score.kilder.map((id) => {
+    const k = kilder.get(id);
+    return k ? `${k.udgiver} ${k.aar}` : "KILDE MANGLER";
+  });
+  return (
+    <section className="scoreSektion" aria-label={score.navn}>
+      <h2>
+        {scoreTekst(score, resultater)}
+        {mangler.length > 0 && <span className="scoreMangler"> · ikke vurderet: {mangler.join(", ").toLowerCase()}</span>}
+        <UdkastMaerke punkter={[score]} />
+      </h2>
+      {trin.map((t) => (
+        <p key={t} className="handling">
+          → {score.navn} {t}
+        </p>
+      ))}
+      <p className="lille" title={score.konflikt?.beskrivelse}>
+        {kildeTekst.join(" · ")}
+        {score.konflikt && " · kilderne er uenige (hold musen her)"}
+      </p>
+    </section>
+  );
+}
+
 function UdkastMaerke({ punkter }: { punkter: { status: string }[] }) {
   const udkast = punkter.filter((p) => p.status === "UDKAST").length;
   if (udkast === 0) return null;
