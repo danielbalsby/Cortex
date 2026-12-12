@@ -372,8 +372,8 @@
 - decary-2018-menisk: PM&R 2018, Décary S m.fl. Diagnostic validity of combining history elements and physical examination tests for traumatic and degenerative symptomatic meniscal tears (kun resumé læst), tjekket 2026-11-24 (ikke-dansk)
 - lh-knaesmerter: Lægehåndbogen 2026, Knæsmerter (symptomer og tegn), tjekket 2026-11-24
 - lh-artrit-bakteriel: Lægehåndbogen 2024, Artrit, bakteriel, tjekket 2026-11-14
-- lh-meniskskade: Lægehåndbogen 2026, Meniskskade i knæet, tjekket 2026-11-24
-- lh-korsbaand-forreste: Lægehåndbogen 2026, Korsbåndskade, forreste, tjekket 2026-11-14
+- lh-meniskskade: Lægehåndbogen 2026, Meniskskade i knæet, tjekket 2026-12-11
+- lh-korsbaand-forreste: Lægehåndbogen 2026, Korsbåndskade, forreste, tjekket 2026-12-11
 - lh-mcl: Lægehåndbogen 2026, Kollateralligamentskade, medial, tjekket 2026-11-14
 - lh-artrose-knae: Lægehåndbogen 2025, Artrose, knæ, tjekket 2026-11-24
 - lh-patellofemoralt: Lægehåndbogen 2026, Patellofemoralt syndrom, tjekket 2026-11-14

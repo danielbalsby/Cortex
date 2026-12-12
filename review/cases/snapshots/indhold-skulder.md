@@ -287,7 +287,7 @@
 
 - lh-skuldersmerter: Lægehåndbogen 2019, Skuldersmerter (symptomer og tegn), tjekket 2026-11-14
 - lh-subacromielt: Lægehåndbogen 2021, Subacromielt smertesyndrom (impingement), tjekket 2026-11-24
-- lh-rotatorcuff: Lægehåndbogen 2025, Rotatorcuff-skade, tjekket 2026-11-14
+- lh-rotatorcuff: Lægehåndbogen 2025, Rotatorcuff-skade, tjekket 2026-12-11
 - lh-skulderluksation: Lægehåndbogen 2025, Skulderluksation, tjekket 2026-11-14
 - lh-kapsulit: Lægehåndbogen 2024, Kapsulit, skulder (frossen skulder), tjekket 2026-11-14
 - lh-pmr: Lægehåndbogen 2026, Polymyalgia reumatica, tjekket 2026-11-16

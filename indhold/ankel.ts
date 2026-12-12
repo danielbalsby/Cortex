@@ -167,6 +167,7 @@ export const ankel: Region = {
         {
           id: "malleol",
           label: "Knogleømhed malleol",
+          hjaelp: "Ottawa, ankel: røntgen ved malleolsmerter og knogleømhed på nederste 6 cm af bagkant/spids af en malleol, eller kan ikke gå 4 skridt både straks og nu. Fra 5 år; ikke ved overbelastning eller neuropati (Lægehåndbogen 2026: Ankelsmerter)",
           type: "enkelt",
           valg: [
             { id: "ingen", label: "Ingen", notat: "Ingen knogleømhed over malleolerne." },
@@ -178,6 +179,7 @@ export const ankel: Region = {
         {
           id: "mellemfod",
           label: "Knogleømhed fod",
+          hjaelp: "Ottawa, fod: røntgen ved mellemfodssmerter og knogleømhed over os naviculare eller basis af 5. metatars, eller kan ikke gå 4 skridt både straks og nu (Lægehåndbogen 2026: Ankelsmerter)",
           type: "enkelt",
           valg: [
             { id: "ingen", label: "Ingen (navic. + 5. mt.)", notat: "Ingen knogleømhed over os naviculare eller basis af 5. metatars." },
@@ -277,7 +279,7 @@ export const ankel: Region = {
       titel: "Ankelsmerter (symptomer og tegn)",
       aar: 2026,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/ortopaedi/symptomer-og-tegn/ankelsmerter/",
-      sidstTjekket: "2026-11-14"
+      sidstTjekket: "2026-12-11"
     },
     {
       id: "lh-ankelskade-akut",
