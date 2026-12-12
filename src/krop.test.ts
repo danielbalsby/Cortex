@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { KROP_BREDDE, KROP_HOEJDE } from "./Krop";
+import { infektionPunkter } from "./krop-infektion";
 import { mskPunkter } from "./krop-msk";
 import { REGIONER, regionFraTast } from "./regioner";
 
@@ -34,5 +35,28 @@ describe("kropsoversigt (bevægeapparatet)", () => {
   it("regioner uden indhold markeres nedtonet", () => {
     const uden = mskPunkter((id) => id !== "ankel");
     expect(uden.filter((p) => p.uden).map((p) => p.id)).toEqual(["ankel"]);
+  });
+});
+
+describe("kropsoversigt (infektion)", () => {
+  const punkter = infektionPunkter(() => true);
+
+  it("kun regioner med tast kan vælges, og tasten åbner samme region", () => {
+    for (const p of punkter.filter((item) => !item.uden)) expect(regionFraTast(p.tast!, "infektion")).toBe(p.id);
+    expect(punkter.find((p) => p.id === "hals")?.uden).toBe(false);
+    expect(punkter.find((p) => p.id === "lunger")?.uden).toBe(true);
+  });
+
+  it("alle prikker ligger inden for tegningen, og etiketter står ikke oven i hinanden", () => {
+    for (const q of punkter.flatMap((p) => p.punkter)) {
+      expect(q.x).toBeGreaterThan(0);
+      expect(q.x).toBeLessThan(KROP_BREDDE);
+      expect(q.y).toBeGreaterThan(0);
+      expect(q.y).toBeLessThan(KROP_HOEJDE);
+    }
+    for (const side of ["venstre", "hoejre"] as const) {
+      const ys = punkter.filter((p) => p.etiket.side === side).map((p) => p.etiket.y).sort((a, b) => a - b);
+      ys.slice(1).forEach((y, i) => expect(y - ys[i]).toBeGreaterThanOrEqual(30));
+    }
   });
 });

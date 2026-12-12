@@ -1,4 +1,4 @@
-import { regionFraTast } from "./regioner";
+import { blokFraTast, regionFraTast, type BlokId } from "./regioner";
 
 // Afgør, hvad et tastetryk skal gøre. Ren funktion uden DOM, så hele
 // tastaturbetjeningen kan testes automatisk. App.tsx oversætter selve
@@ -17,6 +17,7 @@ export type Handling =
   | { type: "kopier" }
   | { type: "esc" }
   | { type: "aabn"; maal: string }
+  | { type: "blok"; blok: BlokId }
   | { type: "flyt"; retning: 1 | -1 }
   | { type: "tal"; tal: number }
   | { type: "normal" }
@@ -27,7 +28,7 @@ export type Handling =
 
 const INGEN: Handling = { type: "ingen" };
 
-export function tolkTast(tast: Tast, fokus: Fokus, skaerm: Skaerm): Handling {
+export function tolkTast(tast: Tast, fokus: Fokus, skaerm: Skaerm, blok: BlokId = "msk"): Handling {
   // En holdt tast gentages ikke – kun piletasterne må gentage (bladre). Ellers kan en
   // holdt Esc nulstille, og et holdt tal vælge og rykke videre i flere felter.
   if (tast.repeat && tast.key !== "ArrowDown" && tast.key !== "ArrowUp") return INGEN;
@@ -45,7 +46,10 @@ export function tolkTast(tast: Tast, fokus: Fokus, skaerm: Skaerm): Handling {
     if (fokus === "tekst") return INGEN;
     if (tast.key === "0") return { type: "aabn", maal: "eksempel" };
     if (tast.key === "g" || tast.key === "G") return { type: "aabn", maal: "gennemgang" };
-    const region = regionFraTast(tast.key);
+    // B/I skifter blok (bevægeapparat/infektion); tallene vælger region i den valgte blok.
+    const nyBlok = blokFraTast(tast.key);
+    if (nyBlok) return { type: "blok", blok: nyBlok };
+    const region = regionFraTast(tast.key, blok);
     return region ? { type: "aabn", maal: region } : INGEN;
   }
 

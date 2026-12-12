@@ -3,13 +3,13 @@ import type { Kilde, Kildebelagt, Region } from "../indhold/typer";
 import { fremhaevTekst, konflikter } from "../lib/gennemgang";
 import { optael } from "../lib/status";
 import { KildeLink } from "./Beslutningsstoette";
-import { REGIONER } from "./regioner";
+import { ALLE_REGIONER } from "./regioner";
 
 // Samlet oversigt til lægens gennemgang: alle røde flag og alle konflikter på
 // tværs af regionerne. Viser kun indholdsfilernes tekst; tilføjer intet klinisk.
 
 export function Gennemgang() {
-  const regioner = REGIONER.map((item) => INDHOLD[item.id]).filter((region): region is Region => Boolean(region));
+  const regioner = ALLE_REGIONER.map((item) => INDHOLD[item.id]).filter((region): region is Region => Boolean(region));
   const total = regioner.map(optael).reduce(
     (sum, t) => ({ punkter: sum.punkter + t.punkter, udkast: sum.udkast + t.udkast, konflikter: sum.konflikter + t.konflikter }),
     { punkter: 0, udkast: 0, konflikter: 0 }

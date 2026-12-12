@@ -9,6 +9,15 @@ describe("tolkTast – startskærm", () => {
     expect(tolkTast({ key: "g" }, "felt", "start")).toEqual({ type: "aabn", maal: "gennemgang" });
     expect(tolkTast({ key: "9" }, "felt", "start")).toEqual({ type: "ingen" });
   });
+
+  it("B/I skifter blok; tallene vælger i den valgte blok – men ikke fra et tekstfelt eller i en åben region", () => {
+    expect(tolkTast({ key: "i" }, "felt", "start")).toEqual({ type: "blok", blok: "infektion" });
+    expect(tolkTast({ key: "B" }, "felt", "start")).toEqual({ type: "blok", blok: "msk" });
+    expect(tolkTast({ key: "1" }, "felt", "start", "infektion")).toEqual({ type: "aabn", maal: "hals" });
+    expect(tolkTast({ key: "4" }, "felt", "start", "infektion")).toEqual({ type: "ingen" });
+    expect(tolkTast({ key: "i" }, "tekst", "start")).toEqual({ type: "ingen" });
+    expect(tolkTast({ key: "i" }, "felt", "region")).toEqual({ type: "ingen" });
+  });
 });
 
 describe("tolkTast – region åben", () => {

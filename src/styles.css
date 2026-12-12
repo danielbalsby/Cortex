@@ -330,3 +330,18 @@ kbd {
 }
 .kropEtiket.over { border-color: var(--accent); color: var(--accent); }
 .kropEtiket.uden { color: var(--daempet); border-style: dashed; }
+
+/* Blokvalg øverst: bevægeapparat eller infektion. Regionerne til højre hører til den valgte blok. */
+.blokke-valg { display: flex; gap: 0; margin-right: 18px; }
+.blokke-valg .blok { border: 1px solid var(--kant); background: var(--flade); color: var(--daempet); padding: 8px 14px; font: inherit; cursor: pointer; }
+.blokke-valg .blok:first-child { border-radius: 8px 0 0 8px; }
+.blokke-valg .blok:last-child { border-radius: 0 8px 8px 0; border-left: none; }
+.blokke-valg .blok.aktiv { background: var(--tekst); border-color: var(--tekst); color: var(--flade); }
+
+/* Kildebelagt score (fx Centor) øverst i beslutningsstøtten */
+.scoreSektion { margin-bottom: 14px; }
+.scoreSektion h2 { display: flex; align-items: baseline; gap: 6px; text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--tekst); }
+.scoreSektion .scoreMangler { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--daempet, #888); }
+.scoreSektion .udkast { margin-left: auto; }
+.scoreSektion p { margin: 4px 0 0; }
+.scoreSektion .lille { font-size: 12px; color: var(--daempet, #888); }

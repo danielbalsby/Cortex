@@ -23,5 +23,6 @@ export function konflikter(region: Region): KonfliktLinje[] {
   for (const diff of region.differentialdiagnoser) if (diff.konflikt) linjer.push({ id: diff.id, type: "Differentialdiagnose", titel: diff.navn, punkt: diff });
   for (const beh of region.behandling) if (beh.konflikt) linjer.push({ id: beh.id, type: "Behandling", titel: beh.tekst, punkt: beh });
   for (const hen of region.henvisning) if (hen.konflikt) linjer.push({ id: hen.id, type: "Henvisning", titel: hen.til, punkt: hen });
+  if (region.score?.konflikt) linjer.push({ id: "score", type: "Score", titel: region.score.navn, punkt: region.score });
   return linjer;
 }

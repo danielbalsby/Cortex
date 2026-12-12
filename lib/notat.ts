@@ -1,4 +1,5 @@
 import type { Betingelse, Felt, Region, Svar } from "../indhold/typer";
+import { scoreNotat } from "./score";
 
 export function alleFelter(region: Region): Felt[] {
   return region.grupper.flatMap((gruppe) => gruppe.felter);
@@ -98,6 +99,8 @@ export function bygNotat(region: Region, alleSvar: Svar, valgte: readonly string
           const felt = felter.get(id);
           return felt ? feltTekst(felt, svar) : "";
         })
+        .filter(Boolean)
+        .concat(afsnit.overskrift === region.score?.notatAfsnit ? scoreNotat(region.score, svar) : "")
         .filter(Boolean)
         .join(" ");
       return tekst ? `${afsnit.overskrift}: ${tekst}` : "";

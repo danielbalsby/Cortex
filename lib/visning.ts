@@ -1,4 +1,5 @@
-import type { Behandling, Henvisning, Region } from "../indhold/typer";
+import type { Behandling, Henvisning, Region, Svar } from "../indhold/typer";
+import { betingelsesStatus } from "./flag";
 
 // Hvad beslutningsstøtten viser fremme, og hvad der ligger sammenfoldet (progressive disclosure).
 // Ren visning: intet punkt fjernes, ændres eller rangeres – alt kan foldes ud, og
@@ -19,10 +20,12 @@ export type PlanVisning = {
  * - når en diagnose er valgt: behandling og henvisning, der hører til den (gaelderFor/forslagVed),
  *   samt generel behandling (uden gaelderFor).
  * Uden valgt diagnose står kun de valgte punkter fremme. Resten ligger under "øvrige".
+ * Behandling, hvis egen betingelse (foreslaaHvis) modsiges af lægens svar – fx børnedosis hos en
+ * voksen eller penicillin ved allergi – ligger også under "øvrige". Ubesvaret modsiger ikke.
  * Generelle henvisninger (uden gaelderFor) ligger under "øvrige"; de akutte veje følger
  * de røde flag, som altid vises med deres handling.
  */
-export function planVisning(region: Region, valgte: readonly string[]): PlanVisning {
+export function planVisning(region: Region, valgte: readonly string[], svar: Svar = {}): PlanVisning {
   const diagnoser = region.differentialdiagnoser.filter((d) => valgte.includes(d.id)).map((d) => d.id);
   const hoerer = (ids: string[] | undefined) => (ids ?? []).some((id) => diagnoser.includes(id));
   const del = <T extends { id: string }>(punkter: T[], fremme: (p: T) => boolean): Delt<T> => ({
@@ -34,7 +37,10 @@ export function planVisning(region: Region, valgte: readonly string[]): PlanVisn
     diagnoser,
     behandling: del(
       region.behandling,
-      (b) => harDiagnose && (!b.gaelderFor?.length || hoerer(b.gaelderFor) || hoerer(b.forslagVed))
+      (b) =>
+        harDiagnose &&
+        (!b.gaelderFor?.length || hoerer(b.gaelderFor) || hoerer(b.forslagVed)) &&
+        betingelsesStatus(b.foreslaaHvis, svar) !== "ikke-opfyldt"
     ),
     henvisning: del(region.henvisning, (h) => harDiagnose && (hoerer(h.gaelderFor) || hoerer(h.forslagVed)))
   };
