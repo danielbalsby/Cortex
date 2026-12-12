@@ -194,7 +194,7 @@ Udført som beskrevet, med én afvigelse: også `app/`, `next-env.d.ts` og `vite
 |---|---|
 | Backend, database, login, lagring | Løser intet problem her og ville bryde "intet gemmes" |
 | AI/LLM-kald i selve appen | Ville sende data ud og give ræsonnement uden kilde. AI bruges kun til at udkaste indhold i udviklingen |
-| Automatisk diagnoseforslag og score ("2 af 3 fund") | Ukildebelagt ræsonnement. Differentialdiagnoser vises som kildebelagt liste; du vælger. *Ændret 2026-11-24 (§10): rangering efter kildebelagte likelihood ratios – stadig ingen egne vægte og ingen procenter* |
+| Automatisk diagnoseforslag og score ("2 af 3 fund") | Ukildebelagt ræsonnement. Differentialdiagnoser vises som kildebelagt liste; du vælger. *Ændret 2026-11-24 (§10): rangering efter kildebelagte likelihood ratios – stadig ingen egne vægte og ingen procenter. Ændret 2026-12-11: kildebelagte scorer, som kilden selv definerer (Centor i hals), tælles af Cortex (`Region.score`, `lib/score.ts`); egne scorer er stadig udelukket* |
 | "Ingen røde flag"-melding | Falsk tryghed. Betingelser må kun fremhæve |
 | Generering af henvisningstekster (fys, røntgen, ortopædkirurgi) | Uden for de to mål. Kan tilføjes senere som ekstra notatskabelon, hvis du savner det efter brug af knæ |
 | Den generiske workflow-motor, registry og kørselsvalidering | Erstattes af typer + én test |

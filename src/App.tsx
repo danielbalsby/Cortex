@@ -10,8 +10,11 @@ import { naboFelt, udfyldNormale, vaelgMedTal } from "../lib/tastatur";
 import { Beslutningsstoette, FlagStribe } from "./Beslutningsstoette";
 import { Felter } from "./Felter";
 import { Gennemgang } from "./Gennemgang";
+import { Krop } from "./Krop";
+import { infektionPunkter } from "./krop-infektion";
+import { mskPunkter } from "./krop-msk";
 import { Notat, type KopiStatus } from "./Notat";
-import { REGIONER, type RegionId } from "./regioner";
+import { ALLE_REGIONER, BLOKKE, blokFor, regionerI, type BlokId, type RegionId } from "./regioner";
 import { tolkTast, type Fokus, type Skaerm } from "./tast";
 
 const NULSTIL_VINDUE_MS = 1000;
@@ -29,6 +32,8 @@ function hentIndhold(id: Aaben | undefined) {
 
 export function App() {
   const [region, setRegion] = useState<Aaben>();
+  // Bevægeapparat eller infektion (fanerne øverst). Hver blok viser kun sine egne regioner.
+  const [blok, setBlok] = useState<BlokId>("msk");
   const [svar, setSvar] = useState<Svar>({});
   const [valgte, setValgte] = useState<string[]>([]); // diagnoser → V, behandling/henvisning → P
   const [aktivFelt, setAktivFelt] = useState<string>();
@@ -42,7 +47,7 @@ export function App() {
   const ryddet = useRef<(Tilstand & { region: Aaben; historik: Tilstand[] }) | null>(null);
 
   const indhold = hentIndhold(region);
-  const aktiv = region === "eksempel" ? eksempel : REGIONER.find((item) => item.id === region);
+  const aktiv = region === "eksempel" ? eksempel : ALLE_REGIONER.find((item) => item.id === region);
   const notat = indhold ? bygNotat(indhold, svar, valgte) : "";
   const synlige = indhold ? synligeSvar(indhold, svar) : svar;
   const skjulte = indhold ? skjulteSvar(indhold, svar) : [];
@@ -52,12 +57,21 @@ export function App() {
     const nyt = hentIndhold(id);
     if (region && (Object.keys(svar).length > 0 || valgte.length > 0)) ryddet.current = { region, svar, valgte, nSat, historik };
     setRegion(id);
+    const nyBlok = id ? blokFor(id) : undefined;
+    if (nyBlok) setBlok(nyBlok);
     setSvar({});
     setValgte([]);
     setNSat([]);
     setHistorik([]);
     setKopiStatus("");
     setAktivFelt(nyt ? naboFelt(nyt, {}, undefined, 1) : undefined);
+  }
+
+  // Skift til den anden blok: viser blokkens startskærm. En åben konsultation ryddes (Ctrl+Z henter den).
+  function skiftBlok(ny: BlokId) {
+    if (ny === blok && !region) return;
+    if (ny !== blok || region) vaelgRegion(undefined);
+    setBlok(ny);
   }
 
   function husk() {
@@ -71,6 +85,8 @@ export function App() {
       if (!gammel) return;
       ryddet.current = null;
       setRegion(gammel.region);
+      const gammelBlok = gammel.region ? blokFor(gammel.region) : undefined;
+      if (gammelBlok) setBlok(gammelBlok);
       setSvar(gammel.svar);
       setValgte(gammel.valgte);
       setNSat(gammel.nSat);
@@ -134,7 +150,8 @@ export function App() {
       const handling = tolkTast(
         { key: event.key, ctrl: event.ctrlKey, meta: event.metaKey, alt: event.altKey, repeat: event.repeat },
         fokus,
-        skaerm
+        skaerm,
+        blok
       );
       if (handling.type === "ingen") return;
       if (handling.type !== "esc") event.preventDefault();
@@ -154,6 +171,9 @@ export function App() {
           }
           return;
         }
+        case "blok":
+          skiftBlok(handling.blok);
+          return;
         case "aabn":
           vaelgRegion(handling.maal as Aaben);
           return;
@@ -196,8 +216,22 @@ export function App() {
     <div className="skal">
       <header className="top">
         <strong className="logo">Cortex</strong>
+        <nav className="blokke-valg" aria-label="Blok">
+          {BLOKKE.map((item) => (
+            <button
+              key={item.id}
+              className={item.id === blok ? "blok aktiv" : "blok"}
+              aria-pressed={item.id === blok}
+              onClick={() => {
+                if (item.id !== blok) skiftBlok(item.id);
+              }}
+            >
+              {!region && <kbd>{item.tast}</kbd>} {item.navn}
+            </button>
+          ))}
+        </nav>
         <nav className="regioner" aria-label="Region">
-          {REGIONER.map((item, index) => (
+          {regionerI(blok).map((item, index) => (
             <button
               key={item.id}
               className={item.id === region ? "region aktiv" : "region"}
@@ -256,8 +290,21 @@ export function App() {
         </main>
       ) : (
         <main className="start">
-          <h1>Vælg region</h1>
-          <p>Tryk 1–5, eller klik på en region ovenfor.</p>
+          <h1>{blok === "msk" ? "Bevægeapparat" : "Infektion"}</h1>
+          <p>
+            Tryk {regionerI(blok).length > 1 ? `1–${regionerI(blok).length}` : "1"}, eller klik på kroppen. <kbd>{blok === "msk" ? "I" : "B"}</kbd> skifter til{" "}
+            {blok === "msk" ? "infektion" : "bevægeapparat"}.
+          </p>
+          {blok === "msk" ? (
+            <Krop punkter={mskPunkter((id) => Boolean(INDHOLD[id]))} onVaelg={(id) => vaelgRegion(id as RegionId)} />
+          ) : (
+            <Krop
+              punkter={infektionPunkter((id) => Boolean(INDHOLD[id]))}
+              onVaelg={(id) => {
+                if (blokFor(id) === "infektion" && INDHOLD[id]) vaelgRegion(id as RegionId);
+              }}
+            />
+          )}
           <p className="lille">
             <kbd>G</kbd> gennemgang af røde flag og konflikter · <kbd>0</kbd> eksempel på beslutningsstøtten (ikke
             klinisk indhold)

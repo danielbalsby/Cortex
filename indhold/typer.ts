@@ -41,7 +41,7 @@ export type Felt = {
   valg?: Valg[]; // for "enkelt" og "flere"
   pladsholder?: string; // for "tekst"
   visHvis?: Betingelse[]; // feltet vises kun, når betingelserne passer
-  kunTilFlag?: true; // feltet bruges kun til røde flag og skrives ikke i notatet (fx alder)
+  kunTilFlag?: true; // feltet bruges kun til røde flag eller forslag og skrives ikke i notatet (fx alder)
 };
 
 export type FeltGruppe = { id: string; titel: string; felter: Felt[] };
@@ -91,6 +91,9 @@ export type Behandling = Kildebelagt & {
   // Diagnoser, hvor punktet er med i "Forslag til plan" (ét tryk tager forslagene med i P).
   // Smallere end gaelderFor: kun det, kilden angiver som første tiltag.
   forslagVed?: string[];
+  // Valgfri: punktet foreslås kun, når betingelserne passer med lægens fund (fx alder, allergi).
+  // Udeladt = foreslås ved forslagVed som hidtil. Skjuler aldrig punktet; det står stadig på listen.
+  foreslaaHvis?: Betingelse[][];
   notat: string; // sætning til P, hvis lægen krydser den af
 };
 
@@ -108,6 +111,33 @@ export type Henvisning = Kildebelagt & {
   notat: string; // sætning til P, hvis lægen krydser den af
 };
 
+/**
+ * En kildebelagt klinisk score (fx Centor), som Cortex tæller ud fra lægens svar. Kriterier og
+ * handlingstrin er kildens egne; Cortex lægger kun point sammen. Kilder, der definerer et
+ * kriterium forskelligt (fx feber-tærsklen), er hver sin variant, og alle varianter vises.
+ */
+export type ScoreKriterium = {
+  label: string;
+  // Point gives, hvis mindst én gruppe passer. Kriteriet er vurderet, når feltet er besvaret.
+  hvis: Betingelse[][];
+  felt: string; // feltet, der afgør, om kriteriet er vurderet
+};
+
+export type ScoreVariant = {
+  id: string;
+  navn: string; // kort, fx "DSAM ≥ 38 °C"
+  kilder: string[];
+  kriterier: ScoreKriterium[];
+};
+
+export type Score = Kildebelagt & {
+  navn: string; // fx "Centor"
+  notatAfsnit: string; // overskriften i notatet, scoren skrives under (fx "O"), når alle kriterier er vurderet
+  varianter: ScoreVariant[];
+  // Kildens handling ved hvert pointinterval (begge grænser med).
+  trin: { fra: number; til: number; tekst: string }[];
+};
+
 export type Region = {
   id: string;
   navn: string;
@@ -118,6 +148,7 @@ export type Region = {
   differentialdiagnoser: Differentialdiagnose[];
   behandling: Behandling[];
   henvisning: Henvisning[];
+  score?: Score; // valgfri kildebelagt score (fx Centor i hals)
 };
 
 /** Lægens valg i den aktuelle konsultation. Findes kun i hukommelsen. */
