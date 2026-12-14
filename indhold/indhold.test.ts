@@ -19,6 +19,7 @@ const N_FUND: Record<string, string[]> = {
   ankel: ["haevelse", "ledbaand"],
   hals: [],
   lunger: [],
+  oere: [],
 };
 const DATO = /^\d{4}-\d{2}-\d{2}$/;
 

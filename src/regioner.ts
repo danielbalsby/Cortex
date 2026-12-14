@@ -13,7 +13,8 @@ export const REGIONER = [
 // Infektionsblokken.
 export const INFEKTIONER = [
   { id: "hals", navn: "Hals/tonsiller" },
-  { id: "lunger", navn: "Lunger" }
+  { id: "lunger", navn: "Lunger" },
+  { id: "oere", navn: "Ører" }
 ] as const;
 
 export type MskId = (typeof REGIONER)[number]["id"];
