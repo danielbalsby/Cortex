@@ -319,10 +319,11 @@ export const ankel: Region = {
       handling:
         "Straks til akut vurdering. Ved åbent brud dækkes såret sterilt, og patienten indlægges akut. Røntgen må ikke forsinke reponering, hvis hud eller kredsløb er truet.",
       // 2026-12-14: kun feltnavnet i betingelsen er ændret (fejlstilling er nu et valg i "Inspektion"); tekst og
-      // handling er uændrede. Betingelse ændret → UDKAST, til lægen godkender punktet igen.
+      // handling er uændrede. Godkendt igen af lægen 2026-12-14 (beslutningskort, der nævner flaget).
       fremhaevHvis: [[{ felt: "inspektion", er: "fejlstilling" }], [{ felt: "neurovaskulaer", er: "paavirket" }]],
       kilder: ["lh-ankelsmerter", "lh-ankelfraktur"],
-      status: "UDKAST"
+      status: "GODKENDT",
+      godkendtDato: "2026-12-14"
     },
     {
       id: "flag-fraktur",
@@ -331,7 +332,7 @@ export const ankel: Region = {
       handling:
         "Samme dag til røntgen eller akutmodtagelse. Ved anden klinisk frakturmistanke målrettet røntgen uanset Ottawa-reglerne. Reglerne udelukker ikke alle bagfodsfrakturer, syndesmose- eller seneskader.",
       // 2026-12-14: de fire Ottawa-punkter er nu ét flervalgsfelt; samme punkter fremhæver som før (test i
-      // lib/ankel-felter.test.ts). Tekst og handling er uændrede. Betingelse ændret → UDKAST, til lægen godkender igen.
+      // lib/ankel-felter.test.ts). Tekst og handling er uændrede. Godkendt igen af lægen 2026-12-14 (beslutningskort).
       fremhaevHvis: [
         [{ felt: "knogleoemhed", er: "lat-malleol" }],
         [{ felt: "knogleoemhed", er: "med-malleol" }],
@@ -343,7 +344,8 @@ export const ankel: Region = {
         ]
       ],
       kilder: ["lh-ankelsmerter", "lh-ankelfraktur"],
-      status: "UDKAST",
+      status: "GODKENDT",
+      godkendtDato: "2026-12-14",
       konflikt: {
         beskrivelse:
           "Ordlyden af Ottawa-reglerne er forskellig i to sider i Lægehåndbogen. \"Ankelsmerter\" (2026): knogleømhed over de nederste 6 cm af bagkanten eller spidsen af malleolen, og manglende evne til at gå fire vægtbærende skridt både umiddelbart og ved undersøgelsen. \"Ankelskade, akut\" (2025): knogleømhed ved palpation af malleol, og patienten kan ikke støtte på foden hverken umiddelbart eller ved senere undersøgelse. Teksten her følger den nyeste side.",
@@ -382,11 +384,12 @@ export const ankel: Region = {
         "Akut artrit, herunder infektion: rødme, varme og udtalt bevægeømhed uden en passende skademekanisme. Region Hovedstaden: mistanke om septisk artrit bestyrkes ved varmt, rødt, betydeligt hævet led eller ved feber og medtaget almentilstand.",
       handling: "Samme dag ved mistanke om ledinfektion (Region Hovedstaden: akut indlæggelse i ortopædkirurgisk regi via CVI).",
       // 2026-11-16 (lægens afgørelse 3): feber er en ekstra mulighed (ELLER), aldrig et krav.
-      // 2026-12-14: rødme og varme er nu valg i "Inspektion"; tekst og handling er uændrede. Betingelse ændret → UDKAST.
+      // 2026-12-14: rødme og varme er nu valg i "Inspektion"; tekst og handling er uændrede. Godkendt igen af lægen 2026-12-14.
       fremhaevHvis: [[{ felt: "inspektion", er: "roedme" }], [{ felt: "inspektion", er: "varme" }], [{ felt: "feber", er: "ja" }]],
       kilder: ["lh-ankelsmerter", "rh-monoartrit"],
       // 2026-11-16: betingelsen blev ændret på generel tilladelse → UDKAST. Godkendt af lægen enkeltvis 2026-11-16.
-      status: "UDKAST"
+      status: "GODKENDT",
+      godkendtDato: "2026-12-14"
     },
     {
       id: "flag-neuropati",

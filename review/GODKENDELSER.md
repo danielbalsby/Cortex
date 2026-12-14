@@ -87,4 +87,4 @@ Efter dit ønske (2026-12-14) er fejlstilling, rødme og varme slået sammen til
 | ankel | `flag-fraktur` | malleol=lateral/medial/begge, mellemfod=naviculare/mt5/begge | knogleoemhed=lat-malleol/med-malleol/naviculare/mt5 | UDKAST, fjernet fra fingeraftrykket |
 | ankel | `flag-artrit` | roedme=ja, varme=ja | inspektion=roedme, inspektion=varme | UDKAST, fjernet fra fingeraftrykket |
 
-Godkend dem igen ved at nævne dem, fx "godkend ankel straks-, fraktur- og artrit-flag".
+**Godkendt igen 2026-12-14:** du valgte "Godkend alle tre igen" på et beslutningskort, der nævnte flag straks, fraktur og artrit. Status GODKENDT med `godkendtDato: "2026-12-14"` og nye fingeraftryk (straks 312453c8, fraktur ceded0c3, artrit 1e86a39f). Intet andet er ændret i samme omgang.

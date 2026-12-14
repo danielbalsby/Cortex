@@ -32,11 +32,11 @@ P: Gradvis beskyttet belastning og bevægelse. Stabiliserende ankelortose.
 
 ## Røde flag (7, alle vises altid)
 
-- [ikke opfyldt af registreret] Truet ben (flag-straks, UDKAST)
-- [ikke opfyldt af registreret] Fraktur (Ottawa-reglerne) (flag-fraktur, UDKAST)
+- [ikke opfyldt af registreret] Truet ben (flag-straks, GODKENDT)
+- [ikke opfyldt af registreret] Fraktur (Ottawa-reglerne) (flag-fraktur, GODKENDT)
 - [ikke opfyldt af registreret] Akillesseneruptur (flag-akilles, GODKENDT)
 - [ikke opfyldt af registreret] Syndesmose- eller Maisonneuve-skade (flag-syndesmose, GODKENDT)
-- [ikke vurderet] Akut artrit, herunder infektion (flag-artrit, UDKAST)
+- [ikke vurderet] Akut artrit, herunder infektion (flag-artrit, GODKENDT)
 - [ikke vurderet] Diabetes eller nedsat følesans (flag-neuropati, GODKENDT)
 - [ikke opfyldt af registreret] Stressfraktur (flag-stressfraktur, GODKENDT)
 

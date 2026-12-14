@@ -37,4 +37,8 @@ export const GODKENDT_AFTRYK: Record<string, { dato: string; aftryk: string }> =
   "knae/flag-aflaast-knae": { dato: "2026-11-16", aftryk: "bda2a64d" },
   "albue/flag-septisk": { dato: "2026-11-16", aftryk: "9ee870e8" },
   "albue/flag-septisk-bursit": { dato: "2026-11-16", aftryk: "832a618f" },
+  // Godkendt igen af lægen 2026-12-14 (beslutningskort, der nævner de tre flag) efter sammenlægning af felter:
+  "ankel/flag-straks": { dato: "2026-12-14", aftryk: "312453c8" },
+  "ankel/flag-fraktur": { dato: "2026-12-14", aftryk: "ceded0c3" },
+  "ankel/flag-artrit": { dato: "2026-12-14", aftryk: "1e86a39f" }
 };

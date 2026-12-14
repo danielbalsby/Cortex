@@ -22,9 +22,9 @@ P: Henvist akut til CVI mhp. septisk artrit.
 
 ## Røde flag (7, alle vises altid)
 
-- [MATCHER] Akut artrit, herunder infektion (flag-artrit, UDKAST)
-- [ikke vurderet] Truet ben (flag-straks, UDKAST)
-- [ikke vurderet] Fraktur (Ottawa-reglerne) (flag-fraktur, UDKAST)
+- [MATCHER] Akut artrit, herunder infektion (flag-artrit, GODKENDT)
+- [ikke vurderet] Truet ben (flag-straks, GODKENDT)
+- [ikke vurderet] Fraktur (Ottawa-reglerne) (flag-fraktur, GODKENDT)
 - [ikke vurderet] Akillesseneruptur (flag-akilles, GODKENDT)
 - [ikke vurderet] Syndesmose- eller Maisonneuve-skade (flag-syndesmose, GODKENDT)
 - [ikke vurderet] Diabetes eller nedsat følesans (flag-neuropati, GODKENDT)

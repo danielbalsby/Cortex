@@ -86,7 +86,7 @@ describe("ankel: sammenlagte felter fremhæver de røde flag som før", () => {
   it("flagenes tekst og handling er uændrede (kun betingelsen er ændret)", () => {
     const fraktur = ankel.roedeFlag.find((f) => f.id === "flag-fraktur")!;
     expect(fraktur.tekst).toContain("Ottawa-reglerne");
-    expect(fraktur.status).toBe("UDKAST");
+    expect(fraktur.handling).toContain("Samme dag til røntgen");
   });
 
   it("'Ingen' i begge linjer fremhæver intet flag og skriver én sætning pr. linje", () => {

@@ -74,11 +74,11 @@
 
 ## Røde flag
 
-- **flag-straks** [UDKAST] kilder: lh-ankelsmerter, lh-ankelfraktur
+- **flag-straks** [GODKENDT 2026-12-14] kilder: lh-ankelsmerter, lh-ankelfraktur
   - Tekst: Truet ben: åben skade med mistanke om dyb skade, fejlstilling med truet hud, kredsløbs- eller nervepåvirkning, eller hurtigt tiltagende, uforholdsmæssigt stærke smerter (mistanke om kompartmentsyndrom).
   - Handling: Straks til akut vurdering. Ved åbent brud dækkes såret sterilt, og patienten indlægges akut. Røntgen må ikke forsinke reponering, hvis hud eller kredsløb er truet.
   - Fremhæves hvis: inspektion=fejlstilling ELLER neurovaskulaer=paavirket
-- **flag-fraktur** [UDKAST] kilder: lh-ankelsmerter, lh-ankelfraktur
+- **flag-fraktur** [GODKENDT 2026-12-14] kilder: lh-ankelsmerter, lh-ankelfraktur
   - Konflikt: Ordlyden af Ottawa-reglerne er forskellig i to sider i Lægehåndbogen. "Ankelsmerter" (2026): knogleømhed over de nederste 6 cm af bagkanten eller spidsen af malleolen, og manglende evne til at gå fire vægtbærende skridt både umiddelbart og ved undersøgelsen. "Ankelskade, akut" (2025): knogleømhed ved palpation af malleol, og patienten kan ikke støtte på foden hverken umiddelbart eller ved senere undersøgelse. Teksten her følger den nyeste side.
   - Tekst: Fraktur (Ottawa-reglerne): røntgen af anklen ved smerter i malleolområdet og knogleømhed over de nederste 6 cm af bagkanten eller spidsen af en malleol, eller manglende evne til at gå fire vægtbærende skridt både umiddelbart efter skaden og ved undersøgelsen. Røntgen af foden ved smerter i mellemfoden og knogleømhed over os naviculare eller basis af 5. metatars, eller samme manglende gangevne. Reglerne gælder voksne og børn fra 5 år, som var normalt gående før skaden og kan undersøges pålideligt.
   - Handling: Samme dag til røntgen eller akutmodtagelse. Ved anden klinisk frakturmistanke målrettet røntgen uanset Ottawa-reglerne. Reglerne udelukker ikke alle bagfodsfrakturer, syndesmose- eller seneskader.
@@ -91,7 +91,7 @@
   - Tekst: Syndesmose- eller Maisonneuve-skade: smerter mellem distale tibia og fibula, ofte efter udadrotation. Samtidig medial ankelømhed eller ømhed over proksimale fibula skærper mistanken om en ustabil skade. Negative tests udelukker ikke skaden.
   - Handling: Samme dag ved mistanke om Maisonneuve-skade eller syndesmoseskade med udtalte belastningsproblemer eller samtidig medial skade. Ved mistanke om Maisonneuve-skade røntgen af hele underbenet.
   - Fremhæves hvis: syndesmose=oem ELLER fibula=oem ELLER mekanisme=udadrotation
-- **flag-artrit** [UDKAST] kilder: lh-ankelsmerter, rh-monoartrit
+- **flag-artrit** [GODKENDT 2026-12-14] kilder: lh-ankelsmerter, rh-monoartrit
   - Tekst: Akut artrit, herunder infektion: rødme, varme og udtalt bevægeømhed uden en passende skademekanisme. Region Hovedstaden: mistanke om septisk artrit bestyrkes ved varmt, rødt, betydeligt hævet led eller ved feber og medtaget almentilstand.
   - Handling: Samme dag ved mistanke om ledinfektion (Region Hovedstaden: akut indlæggelse i ortopædkirurgisk regi via CVI).
   - Fremhæves hvis: inspektion=roedme ELLER inspektion=varme ELLER feber=ja
