@@ -52,6 +52,8 @@ describe("kropsoversigt (infektion)", () => {
     expect(punkter.find((p) => p.id === "oere")?.tast).toBe("4");
     expect(punkter.find((p) => p.id === "bihuler")?.uden).toBe(false);
     expect(punkter.find((p) => p.id === "bihuler")?.tast).toBe("5");
+    expect(punkter.find((p) => p.id === "hud")?.uden).toBe(false);
+    expect(punkter.find((p) => p.id === "hud")?.tast).toBe("6");
   });
 
   it("alle prikker ligger inden for tegningen, og etiketter står ikke oven i hinanden", () => {

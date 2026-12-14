@@ -1,0 +1,310 @@
+# Indhold: Hud
+
+## Felter og notatsætninger
+
+- **Patient** (patient, enkelt)
+  - Voksen → "Voksen."
+  - Barn ≥ 20 kg → "Barn ≥ 20 kg."
+  - Barn < 20 kg → "Barn < 20 kg."
+- **Alder** (alder, enkelt, vises hvis patient=voksen)
+  - < 50 → "Under 50 år."
+  - ≥ 50 → "50 år eller derover."
+- **Udløser** (udloeser, flere)
+  - Ingen kendt → "Ingen kendt udløser."
+  - Flåtbid → "Flåtbid."
+  - Bid → "Bid."
+  - Sår/rift → "Sår eller rift."
+  - Fodsvamp/eksem → "Fodsvamp eller eksem som mulig indgangsport."
+- **Bid** (bid, flere, vises hvis udloeser=bid)
+  - Dyr → "Dyrebid."
+  - Menneske → "Menneskebid."
+  - Hånd → "Bid på hånden."
+  - Dybt → "Dybt bid."
+  - Led/sene/knogle → "Mulig involvering af led, sene eller knogle."
+- **Bid inficeret** (bidinfektion, enkelt, vises hvis udloeser=bid)
+  - Nej → "Ingen tegn på infektion i bidsåret."
+  - Ja → "Inficeret bidsår."
+- **Varighed** (varighed, enkelt)
+  - < 72 t → "Debut for under 72 timer siden."
+  - 3–14 dage → "Varighed 3–14 dage."
+  - > 2 uger → "Varighed over 2 uger."
+- **Baggrund** (baggrund, flere)
+  - Ingen → "Ikke diabetes, ikke immunsvækket."
+  - Diabetes → "Diabetes."
+  - Immunsvækket → "Immunsvækket."
+  - Tidl. episoder → "Tidligere episoder."
+- **Feber** (feber, enkelt)
+  - Nej → "Ingen feber."
+  - Ja → "Feber."
+- **Penicillinallergi** (allergi, enkelt)
+  - Nej → "Ingen kendt penicillinallergi."
+  - Ja → "Penicillinallergi."
+- **Supplerende** (anamnese-tekst, tekst)
+- **Almentilstand** (almen, enkelt)
+  - Upåvirket → "Upåvirket almentilstand."
+  - Påvirket → "Påvirket almentilstand."
+- **Lokalisation** (lokalisation, enkelt)
+  - Ben/fod → "Lokaliseret til ben/fod."
+  - Arm/hånd → "Lokaliseret til arm/hånd."
+  - Ansigt → "Lokaliseret til ansigtet."
+  - Krop → "Lokaliseret til truncus."
+- **Hudfund** (hudfund, flere)
+  - Skarp afgrænsning → "Skarpt afgrænset rødme."
+  - Diffus rødme → "Diffust afgrænset rødme og hævelse."
+  - Gule skorper → "Honninggule skorper."
+  - Slappe blærer → "Slappe blærer."
+  - Fluktuation → "Fluktuation."
+  - Ring > 5 cm → "Ringformet rødme over 5 cm."
+  - Vesikler i dermatom → "Grupperede vesikler svarende til et dermatom."
+  - Lymfangit → "Lymfangit."
+  - Udbredt → "Udbredte læsioner."
+- **Alarm** (roedeflag, flere)
+  - Ingen → "Ingen uforholdsmæssige smerter, hurtig progression, misfarvning, krepitation, øjen- eller facialisinvolvering."
+  - Smerter ude af proportion → "Smerter ude af proportion til fundene."
+  - Hurtig progression → "Hurtig progression over timer."
+  - Blå-sort hud/blærer → "Blå-sort misfarvning eller hæmoragiske blærer."
+  - Krepitation → "Krepitation i bløddele."
+  - Næsespids/øje → "Læsion på næsespids eller ved øjet."
+  - Facialisparese → "Facialisparese."
+- **Supplerende** (objektivt-tekst, tekst)
+
+## Røde flag
+
+- **flag-nsti** [UDKAST] kilder: lh-nsti, lh-cellulit, lh-bakterielle
+  - Tekst: Mulig nekrotiserende bløddelsinfektion: smerter ude af proportion, hurtig progression over timer, blå-sort misfarvning, hæmoragiske blærer, krepitation, ødem ud over rødmen. Feber kun hos ca. 60 %; lav CRP udelukker ikke.
+  - Handling: Indlæg øjeblikkeligt – på mistanken alene.
+  - Fremhæves hvis: roedeflag=smerter ELLER roedeflag=hurtig ELLER roedeflag=nekrose ELLER roedeflag=krepitation
+- **flag-sepsis** [UDKAST] kilder: lh-erysipelas, lh-cellulit, lh-bakterielle
+  - Tekst: Erysipelas/cellulitis med påvirket almentilstand, tegn på sepsis eller manglende respons på behandling.
+  - Handling: Indlæggelse til i.v. antibiotika.
+  - Fremhæves hvis: almen=paavirket
+- **flag-ansigt** [UDKAST] kilder: lh-cellulit, lh-bakterielle, lh-erysipelas
+  - Konflikt: Lægehåndbogen, Cellulit 2024: akut henvisning ved cellulitis i ansigtet. Lægehåndbogen, Bakterielle hudinfektioner 2025: erysipelas eller flegmone i ansigtet skal indlægges. Lægehåndbogen, Erysipelas 2024: erysipelas i ansigtet er ofte indlæggelseskrævende.
+  - Tekst: Erysipelas eller cellulitis i ansigtet.
+  - Handling: Indlæggelse (se konflikten).
+  - Fremhæves hvis: lokalisation=ansigt
+- **flag-bid** [UDKAST] kilder: lh-bid, rh-antibiotika-hud
+  - Tekst: Alvorligt bidsår: led-, sene- eller knogleinvolvering, svær infektion, multiple bid, sepsis eller sår i ansigtet.
+  - Handling: Skadestue/hospital, lav tærskel. Led/knogle: røntgen. Ansigtssår: plastikkirurg.
+  - Fremhæves hvis: bid=led ELLER udloeser=bid og lokalisation=ansigt ELLER udloeser=bid og almen=paavirket
+- **flag-zoster** [UDKAST] kilder: lh-zoster
+  - Tekst: Zoster ved øje, øre eller immunsvækkelse: læsioner på næsespidsen (ophthalmicus), facialisparese (oticus, Ramsay Hunt), generaliseret zoster hos immunsvækket.
+  - Handling: Ophthalmicus: øjenlæge. Oticus: øre-næse-halslæge. Generaliseret eller påvirket almentilstand: ofte indlæggelse.
+  - Fremhæves hvis: roedeflag=naesespids ELLER hudfund=dermatom og roedeflag=neuro
+- **flag-neuroborreliose** [UDKAST] kilder: lh-borreliose
+  - Tekst: Mulig neuroborreliose eller borrelia-carditis: smertefuld radikulitis, perifer facialisparese, subakut lymfocytær meningitis; hjertesymptomer.
+  - Handling: Neuroborreliose: infektionsmedicinsk afdeling (lumbalpunktur). Carditis: kardiologisk afdeling.
+  - Fremhæves hvis: roedeflag=neuro
+
+## Differentialdiagnoser
+
+- **Erysipelas** (diff-erysipelas) [UDKAST] kilder: lh-erysipelas, rh-antibiotika-hud
+  - Gruppe A-streptokokker. Akut debut, feber, skarp afgrænsning, ensidig; hyppigst underben og ansigt.
+  - Indgangsport: fodsvamp, eksem, sår. Hver fjerde får ny episode inden for 3 år.
+  - V: "Erysipelas."
+- **Cellulitis** (diff-cellulitis) [UDKAST] kilder: lh-cellulit
+  - Dybere og diffust afgrænset. Streptokokker (ca. 60 %), S. aureus (ca. 30 %).
+  - CRP kan være lav tidligt. Bedring forventes 12–24 timer efter start.
+  - V: "Cellulitis."
+- **Impetigo (børnesår)** (diff-impetigo) [UDKAST] kilder: lh-impetigo, rh-antibiotika-hud
+  - Honninggule skorper ved næse og mund, eller slappe blærer. Oftest S. aureus.
+  - Smitsom, så længe der er sår eller skorper.
+  - V: "Impetigo."
+- **Absces/furunkel** (diff-absces) [UDKAST] kilder: lh-abscesser, lh-bakterielle, rh-antibiotika-hud
+  - Fluktuation. Oftest S. aureus. Furunkel udgår fra en hårsæk.
+  - Recidiv: bærertilstand, diabetes, hidradenitis?
+  - V: "Absces."
+- **Erythema migrans (borrelia)** (diff-em) [UDKAST] kilder: lh-borreliose, rh-antibiotika-hud
+  - Rødme > 5 cm, der breder sig over uger, 3–30 dage efter flåtbid. Kun halvdelen husker biddet.
+  - Klinisk diagnose: ingen serologi. Profylakse efter flåtbid anbefales ikke (risiko < 2 %).
+  - V: "Erythema migrans."
+- **Bidsår (dyr/menneske)** (diff-bid) [UDKAST] kilder: lh-bid, rh-antibiotika-hud
+  - Infektionsrisiko: kattebid op til 80 %, hundebid 5–25 %, menneskebid 15–25 %.
+  - Rabiesprofylakse i Danmark kun efter flagermusbid.
+  - V: "Bidsår."
+- **Inficeret sår** (diff-saar) [UDKAST] kilder: rh-antibiotika-hud
+  - Rens, fjern dødt væv, D+R. Overvej tetanus.
+  - V: "Inficeret sår."
+- **Paronychion** (diff-paronychion) [UDKAST] kilder: rh-antibiotika-hud
+  - Neglevoldsbetændelse. Klinisk diagnose, evt. D+R; behandling rettes mod stafylokokker.
+  - V: "Paronychion."
+- **Herpes zoster** (diff-zoster) [UDKAST] kilder: lh-zoster
+  - Halvsidigt i et dermatom; 75 % har prodromale smerter.
+  - Smitter: undgå immunsvækkede uden tidligere skoldkopper.
+  - V: "Herpes zoster."
+- **Dyb venetrombose** (diff-dvt) [UDKAST] kilder: lh-erysipelas, lh-cellulit
+  - Hævet ben uden infektionstegn, højst let temperaturforhøjelse, CRP ikke forhøjet som ved erysipelas.
+  - V: "Obs dyb venetrombose."
+- **Nekrotiserende bløddelsinfektion** (diff-nsti) [UDKAST] kilder: lh-nsti, lh-cellulit
+  - Udvikler sig over timer: takykardi, lavt BT, påvirket sensorium. Se Obs diagnoser.
+  - V: "Obs nekrotiserende bløddelsinfektion."
+
+## Behandling
+
+- **beh-erys-penicillin** [UDKAST] kilder: rh-antibiotika-hud, lh-erysipelas
+  - Voksne: penicillin V 1 mio. IE (800 mg) × 4 i 5–7 dage.
+  - Gælder: diff-erysipelas
+  - P: "Penicillin V 1 mio. IE × 4 i 5–7 dage."
+- **beh-erys-penicillin-barn** [UDKAST] kilder: rh-antibiotika-hud
+  - Børn: penicillin V 50 mg/kg/døgn fordelt på 4 doser i 5–7 dage.
+  - Gælder: diff-erysipelas
+  - P: "Penicillin V 50 mg/kg/døgn fordelt på 4 doser i 5–7 dage."
+- **beh-erys-diclox** [UDKAST] kilder: rh-antibiotika-hud, lh-erysipelas
+  - Mistænkt stafylokokinfektion (diabetes, svigt på penicillin, blærer): tillæg dicloxacillin 1 g × 4. Børn: 50 mg/kg/døgn ÷ 4 (< 20 kg flucloxacillin mikstur).
+  - Gælder: diff-erysipelas
+  - P: "Tillæg dicloxacillin 1 g × 4 i 5–7 dage."
+- **beh-erys-allergi** [UDKAST] kilder: rh-antibiotika-hud, lh-erysipelas
+  - Voksne med penicillinallergi: roxithromycin 150 mg × 2 i 5–7 dage. LH: alternativt clindamycin.
+  - Gælder: diff-erysipelas
+  - P: "Penicillinallergi: roxithromycin 150 mg × 2 i 5–7 dage."
+- **beh-erys-allergi-barn** [UDKAST] kilder: rh-antibiotika-hud
+  - Børn med penicillinallergi: clarithromycin 15 mg/kg/døgn ÷ 2 i 5–7 dage. Fra 40 kg: roxithromycin 150 mg × 2.
+  - Gælder: diff-erysipelas
+  - P: "Penicillinallergi: clarithromycin 15 mg/kg/døgn fordelt på 2 doser i 5–7 dage."
+- **beh-erys-pleje** [UDKAST] kilder: lh-erysipelas, rh-antibiotika-hud
+  - Optegn omridset. Elevation. Pod og behandl indgangsport (fodsvamp, eksem). Underben: støttebind.
+  - Gælder: diff-erysipelas, diff-cellulitis
+  - P: "Omrids optegnet. Elevation. Indgangsport behandles."
+- **beh-cellulitis** [UDKAST] kilder: lh-cellulit
+  - Konflikt: Lægehåndbogen, Cellulit 2024: penicillin 2 mio. × 4 + dicloxacillin 1000 mg × 3–4 i op til 3 uger. Region Hovedstadens antibiotikavejledning 2025 har ikke cellulitis som selvstændigt afsnit; erysipelas behandles med penicillin V 1 mio. IE × 4 i 5–7 dage, dicloxacillin tillægges ved mistænkt stafylokokinfektion.
+  - Voksne, ukompliceret: penicillin V 2 mio. IE × 4 + dicloxacillin 1 g × 3–4 p.o. Varighed efter respons (LH: op til 3 uger). Paracetamol.
+  - Gælder: diff-cellulitis
+  - P: "Penicillin V 2 mio. IE × 4 + dicloxacillin 1 g × 4."
+- **beh-cellulitis-allergi** [UDKAST] kilder: lh-cellulit
+  - Voksne med penicillinallergi: roxithromycin 150 mg × 2 eller clindamycin 600 mg × 2–3.
+  - Gælder: diff-cellulitis
+  - P: "Penicillinallergi: roxithromycin 150 mg × 2."
+- **beh-impetigo-lokal** [UDKAST] kilder: rh-antibiotika-hud, lh-impetigo
+  - Klorhexidinsæbe/-creme dagligt; fusidin kun ved svigt. Pod første gang. Vask ved 60°. Børnehave, når skorperne er faldet af.
+  - Gælder: diff-impetigo
+  - P: "Klorhexidinvask dagligt. Podet. Hygiejneråd."
+- **beh-impetigo-diclox** [UDKAST] kilder: rh-antibiotika-hud, lh-impetigo
+  - Udbredte læsioner, voksne: dicloxacillin 1 g × 4 i 5–7 dage.
+  - Gælder: diff-impetigo
+  - P: "Dicloxacillin 1 g × 4 i 5–7 dage."
+- **beh-impetigo-diclox-barn** [UDKAST] kilder: rh-antibiotika-hud
+  - Udbredte læsioner, børn ≥ 20 kg: dicloxacillin-kapsler 50 mg/kg/døgn ÷ 4 i 5–7 dage.
+  - Gælder: diff-impetigo
+  - P: "Dicloxacillin 50 mg/kg/døgn fordelt på 4 doser i 5–7 dage."
+- **beh-impetigo-fluclox-barn** [UDKAST] kilder: rh-antibiotika-hud
+  - Udbredte læsioner, børn < 20 kg: flucloxacillin mikstur 50 mg/kg/døgn ÷ 4 i 5–7 dage.
+  - Gælder: diff-impetigo
+  - P: "Flucloxacillin mikstur 50 mg/kg/døgn fordelt på 4 doser i 5–7 dage."
+- **beh-impetigo-allergi** [UDKAST] kilder: rh-antibiotika-hud
+  - Udbredte læsioner og penicillinallergi: voksne roxithromycin 150 mg × 2 i 5–7 dage.
+  - Gælder: diff-impetigo
+  - P: "Penicillinallergi: roxithromycin 150 mg × 2 i 5–7 dage."
+- **beh-impetigo-allergi-barn** [UDKAST] kilder: rh-antibiotika-hud
+  - Udbredte læsioner og penicillinallergi, børn: clarithromycin 15 mg/kg/døgn ÷ 2 i 5–7 dage. Fra 40 kg: roxithromycin 150 mg × 2.
+  - Gælder: diff-impetigo
+  - P: "Penicillinallergi: clarithromycin 15 mg/kg/døgn fordelt på 2 doser i 5–7 dage."
+- **beh-absces** [UDKAST] kilder: lh-abscesser
+  - Incision og drænage, D+R. Skyl med saltvand dagligt første uge. Antibiotika oftest ikke indiceret.
+  - Gælder: diff-absces
+  - P: "Incision og drænage. D+R. Ingen antibiotika."
+- **beh-furunkulose** [UDKAST] kilder: rh-antibiotika-hud, lh-abscesser, lh-bakterielle
+  - Recidiv: pod næse, svælg, aksiller, perineum (også husstand). Klorhexidinvask dagligt 7–10 dage. Blodsukker. Antibiotika kun efter podesvar.
+  - Gælder: diff-absces
+  - P: "Recidiverende furunkulose: podning for bærertilstand, klorhexidinvask 7–10 dage, blodsukker."
+- **beh-em** [UDKAST] kilder: rh-antibiotika-hud, lh-borreliose
+  - Konflikt: Gravide: Region Hovedstaden 2025 – konferer med klinisk mikrobiolog. Lægehåndbogen 2025 – penicillin 1,5 mio. IE i 10 dage (anført under multiple EM).
+  - Voksne: penicillin V 1,5 mio. IE × 3 i 10 dage. Ingen serologi. Gravide: se konflikten.
+  - Gælder: diff-em
+  - P: "Penicillin V 1,5 mio. IE × 3 i 10 dage."
+- **beh-em-barn** [UDKAST] kilder: rh-antibiotika-hud, lh-borreliose
+  - Konflikt: Region Hovedstaden 2025: 100 mg/kg/døgn, maks. 3 g, fordelt på 4 doser i 10 dage. Lægehåndbogen 2025: 0,15 mio. IE/kg/døgn, maks. 4,5 mio. IE, fordelt på 3 doser i 10 dage.
+  - Børn: penicillin V 100 mg/kg/døgn (maks. 3 g) i 10 dage. Antal doser: se konflikten.
+  - Gælder: diff-em
+  - P: "Penicillin V 100 mg/kg/døgn (maks. 3 g) fordelt på 4 doser i 10 dage."
+- **beh-em-allergi** [UDKAST] kilder: rh-antibiotika-hud, lh-borreliose
+  - Konflikt: Region Hovedstaden 2025: doxycyclin 100 mg × 2 i 10 dage (voksne og børn over 12 år). Lægehåndbogen 2025: 200 mg × 1 første dag, derefter 100 mg × 2, i alt 10 dage.
+  - Voksne med penicillinallergi: doxycyclin 100 mg × 2 i 10 dage (startdosis: se konflikten). LH: alternativt cefuroximaxetil 500 mg × 2.
+  - Gælder: diff-em
+  - P: "Penicillinallergi: doxycyclin 100 mg × 2 i 10 dage."
+- **beh-em-allergi-barn** [UDKAST] kilder: rh-antibiotika-hud, lh-borreliose
+  - Konflikt: Doxycyclin 8–12 år: Region Hovedstaden 2025 – 4 mg/kg/døgn fordelt på 2 doser (maks. 100 mg pr. dosis); Lægehåndbogen 2025 – 4 mg/kg (maks. 200 mg) første dag, derefter 2 mg/kg (maks. 100 mg). Azithromycin under 8 år: Region Hovedstaden – 10 mg/kg × 1 i 3 dage, eller 10 mg/kg første døgn og 5 mg/kg i 4 døgn; Lægehåndbogen – 20 mg/kg (maks. 1 g) første døgn, derefter 10 mg/kg (maks. 500 mg) dag 2–5.
+  - Børn med penicillinallergi: 8–12 år doxycyclin; under 8 år azithromycin. Doser: se konflikten.
+  - Gælder: diff-em
+  - P: "Penicillinallergi: doxycyclin (8–12 år) eller azithromycin (under 8 år) efter vægt."
+- **beh-bid-saar** [UDKAST] kilder: lh-bid, rh-antibiotika-hud
+  - Rens og revider; D+R ved infektion. Hånd sutureres ikke primært; ellers sutur kun < 6 t uden risikofaktorer. Tetanus: booster ved > 10 år (fuldt vacc.) / > 5 år (grundvacc.).
+  - Gælder: diff-bid
+  - P: "Bidsår renset og revideret. Tetanusstatus vurderet."
+- **beh-bid-profylakse** [UDKAST] kilder: rh-antibiotika-hud, lh-bid
+  - Konflikt: Indikation: Region Hovedstaden 2025 – alle håndlæsioner, dybe skarpe bid, immunsvækkede. Lægehåndbogen 2024 – desuden knogle-, led- og senelæsioner, knusningslæsioner, alvorlige bidsår, diabetes, leversygdom, alkoholisme, ledimplantater/hjerteklapper; start inden 8 timer.
+  - Profylakse, voksne: penicillin V 1 mio. IE (800 mg) × 4 i 3 dage. Indikationer: se konflikten.
+  - Gælder: diff-bid
+  - P: "Antibiotikaprofylakse: penicillin V 1 mio. IE × 4 i 3 dage."
+- **beh-bid-profylakse-barn** [UDKAST] kilder: rh-antibiotika-hud, lh-bid
+  - Profylakse, børn: penicillin V 50 mg/kg/døgn ÷ 4 i 3 dage. Menneskebid: + dicloxacillin/flucloxacillin 50 mg/kg/døgn ÷ 4.
+  - Gælder: diff-bid
+  - P: "Antibiotikaprofylakse: penicillin V 50 mg/kg/døgn fordelt på 4 doser i 3 dage."
+- **beh-bid-menneske** [UDKAST] kilder: rh-antibiotika-hud, lh-bid
+  - Menneskebid, voksne: tillæg dicloxacillin 1 g × 4 (profylakse 3 dage). Etableret infektion: også metronidazol 500 mg × 3.
+  - Gælder: diff-bid
+  - P: "Menneskebid: tillæg dicloxacillin 1 g × 4."
+- **beh-bid-infektion** [UDKAST] kilder: rh-antibiotika-hud, lh-bid
+  - Etableret infektion, voksne: penicillin V 1 mio. IE (800 mg) × 4 i 10 dage. Børn: 50 mg/kg/døgn ÷ 4. Juster efter D+R.
+  - Gælder: diff-bid
+  - P: "Inficeret bidsår: penicillin V 1 mio. IE × 4 i 10 dage."
+- **beh-bid-allergi** [UDKAST] kilder: rh-antibiotika-hud, lh-bid
+  - Konflikt: Profylakse ved penicillinallergi: Region Hovedstaden 2025 – moxifloxacin 400 mg × 1 i 3 dage. Lægehåndbogen 2024 – ceftriaxon 250 mg i.v. som engangsdosis (børn 25 mg/kg). Børn med allergi: Region Hovedstaden – konferer med klinisk mikrobiolog; Lægehåndbogen – ceftriaxon.
+  - Penicillinallergi, voksne: etableret infektion moxifloxacin 400 mg × 1 i 10 dage (menneskebid: + metronidazol 500 mg × 3). Profylakse og børn: se konflikten.
+  - Gælder: diff-bid
+  - P: "Penicillinallergi: moxifloxacin 400 mg × 1 i 10 dage."
+- **beh-saar** [UDKAST] kilder: rh-antibiotika-hud
+  - Voksne: dicloxacillin 1 g × 4, evt. + penicillin V 1 mio. IE × 4. Varighed individuel; juster efter D+R.
+  - Gælder: diff-saar
+  - P: "Dicloxacillin 1 g × 4; justeres efter D+R."
+- **beh-paronychion** [UDKAST] kilder: rh-antibiotika-hud
+  - Mild: sæbebade × 3 dagligt. Ved indikation for antibiotika: dicloxacillin 1 g × 4 i 5–7 dage (børn 50 mg/kg/døgn ÷ 4; < 20 kg flucloxacillin). Allergi: roxithromycin 150 mg × 2.
+  - Gælder: diff-paronychion
+  - P: "Sæbebade × 3 dagligt."
+- **beh-zoster** [UDKAST] kilder: rh-antibiotika-hud, lh-zoster
+  - Valaciclovir 1 g × 3 i 7 dage (immunkompetente voksne), start inden 72 timer. Indikation: over 50 år, udbredt og smertefuld, øje/øre, immunsvækket.
+  - Gælder: diff-zoster
+  - P: "Valaciclovir 1 g × 3 i 7 dage."
+
+## Henvisning
+
+- **Akut indlæggelse** (hen-indlaeggelse, akut, national) [UDKAST] kilder: lh-nsti, lh-erysipelas, lh-cellulit, lh-bakterielle
+  - Mistanke om nekrotiserende bløddelsinfektion (øjeblikkeligt); påvirket almentilstand eller sepsis (i.v. antibiotika); erysipelas/cellulitis i ansigtet; manglende respons.
+  - P: "Indlagt akut."
+- **Skadestue/hospital (bidsår)** (hen-bid-hospital, akut, national) [UDKAST] kilder: lh-bid, rh-antibiotika-hud
+  - Led-, sene- eller knogleinvolvering, alvorlige eller multiple bid, svær infektion, sepsis, manglende respons; lav tærskel. Ansigtssår: plastikkirurg.
+  - P: "Henvist akut til skadestue mhp. revision af bidsår."
+- **Øjenlæge (zoster ophthalmicus)** (hen-oejenlaege, –, national) [UDKAST] kilder: lh-zoster
+  - Zoster med læsioner på næsespidsen eller ved øjet: fare for skade på cornea.
+  - P: "Henvist til øjenlæge mhp. zoster ophthalmicus."
+- **Øre-næse-halslæge (zoster oticus)** (hen-oenh, –, national) [UDKAST] kilder: lh-zoster
+  - Zoster ved øret, evt. med facialisparese (Ramsay Hunt).
+  - P: "Henvist til øre-næse-halslæge mhp. zoster oticus."
+- **Infektionsmedicinsk afdeling (neuroborreliose)** (hen-infektionsmedicin, –, national) [UDKAST] kilder: lh-borreliose
+  - Mistanke om neuroborreliose (radikulitis, facialisparese, meningitis) eller sjældne manifestationer med tvivl om diagnosen. Carditis: kardiologi.
+  - P: "Henvist til infektionsmedicinsk afdeling mhp. neuroborreliose."
+- **Privatpraktiserende speciallæge i dermatologi** (hen-privat-dermatolog, elektiv, Region Hovedstaden) [UDKAST] kilder: lh-impetigo, lh-bakterielle, rh-dermatologi
+  - Komplicerede eller meget udbredte impetigo; hidradenitis med vedvarende symptomer. Elektive henvisninger til hospitalsdermatologi modtages kun fra speciallægepraksis (Region H).
+  - P: "Henvist til praktiserende dermatolog."
+- **Kirurgisk/ortopædkirurgisk afdeling (absces)** (hen-kirurgi-absces, –, national) [UDKAST] kilder: lh-abscesser
+  - Absces, der kræver omfattende analgesi eller er teknisk vanskelig i almen praksis. Perianal absces: som regel kirurg.
+  - P: "Henvist til kirurgisk vurdering af absces."
+- **Diabetesklinik/sårcenter** (hen-diabetes-saar, –, Region Hovedstaden) [UDKAST] kilder: rh-antibiotika-hud
+  - Inficeret diabetisk sår: lav tærskel for kontakt.
+  - P: "Kontakt til diabetesklinik/sårcenter mhp. diabetisk sår."
+- **MRSA-rådgivning** (hen-mrsa, –, Region Hovedstaden) [UDKAST] kilder: rh-antibiotika-hud
+  - Påvist MRSA: bærerbehandling efter MRSA-teamet Herlev (3868 6712, kl. 9–15) eller MRSA VidenCenter Hvidovre (3862 2429, kl. 8–15.30). Systemisk behandling aftales med klinisk mikrobiologisk afdeling.
+  - P: "MRSA: kontakt til MRSA-rådgivning."
+
+## Kilder
+
+- rh-antibiotika-hud: Region Hovedstaden 2025, Antibiotikavejledning for primærsektoren (opdateret 25.11.2025), Hud og bløddele s. 12–15, Paronychion s. 19, Herpes zoster s. 20, MRSA s. 21, tjekket 2026-12-14
+- lh-erysipelas: Lægehåndbogen 2024, Erysipelas, tjekket 2026-12-14
+- lh-cellulit: Lægehåndbogen 2024, Cellulit, tjekket 2026-12-14
+- lh-impetigo: Lægehåndbogen 2024, Impetigo, tjekket 2026-12-14
+- lh-abscesser: Lægehåndbogen 2024, Abscesser i huden, tjekket 2026-12-14
+- lh-bakterielle: Lægehåndbogen 2025, Bakterielle hudinfektioner, tjekket 2026-12-14
+- lh-borreliose: Lægehåndbogen 2025, Borreliose, tjekket 2026-12-14
+- lh-bid: Lægehåndbogen 2024, Dyre- og menneskebid, tjekket 2026-12-14
+- lh-zoster: Lægehåndbogen 2024, Herpes zoster (helvedesild), tjekket 2026-12-14
+- lh-nsti: Lægehåndbogen 2026, Nekrotiserende bløddelsinfektioner, tjekket 2026-12-14
+- rh-dermatologi: Region Hovedstaden 2018, Visitationsmeddelelse: Dermato-venerologi (gældende fra juli 2018), tjekket 2026-12-14
