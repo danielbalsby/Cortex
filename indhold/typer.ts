@@ -123,6 +123,9 @@ export type ScoreKriterium = {
   label: string;
   // Point gives, hvis mindst én gruppe passer. Kriteriet er vurderet, når feltet er besvaret.
   hvis: Betingelse[][];
+  // Valgfri: intet point, hvis en af grupperne passer – fx "fravær af hoste" i et flervalgsfelt,
+  // hvor hoste kan være valgt sammen med snue.
+  medmindre?: Betingelse[][];
   felt: string; // feltet, der afgør, om kriteriet er vurderet
 };
 

@@ -222,9 +222,8 @@ export function App() {
               key={item.id}
               className={item.id === blok ? "blok aktiv" : "blok"}
               aria-pressed={item.id === blok}
-              onClick={() => {
-                if (item.id !== blok) skiftBlok(item.id);
-              }}
+              // Også den aktive fane fører tilbage til blokkens oversigt, så man kan vælge en anden region.
+              onClick={() => skiftBlok(item.id)}
             >
               {!region && <kbd>{item.tast}</kbd>} {item.navn}
             </button>
