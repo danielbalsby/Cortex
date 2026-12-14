@@ -15,6 +15,18 @@ export function naboFelt(region: Region, svar: Svar, aktivId: string | undefined
 }
 
 /**
+ * Slår ét valg til/fra i et flervalgsfelt. Et valg med `alene` udelukker de andre: vælges det,
+ * fravælges resten; vælges et andet valg, fravælges det. Bruges af både mus og tastatur.
+ */
+export function skiftFlere(felt: Felt, valgte: readonly string[], valgId: string): string[] {
+  if (valgte.includes(valgId)) return valgte.filter((id) => id !== valgId);
+  const valg = felt.valg?.find((v) => v.id === valgId);
+  if (valg?.alene) return [valgId];
+  const alene = new Set((felt.valg ?? []).filter((v) => v.alene).map((v) => v.id));
+  return [...valgte.filter((id) => !alene.has(id)), valgId];
+}
+
+/**
  * Tastetryk 1–9 i et valgfelt. Enkeltvalg: vælger og rykker frem; samme tal
  * igen fravælger og bliver stående. Flervalg: slår til/fra og bliver stående.
  */
@@ -31,8 +43,7 @@ export function vaelgMedTal(
   const nu = svar[feltId];
   if (felt.type === "flere") {
     const valgte = Array.isArray(nu) ? nu : [];
-    const naeste = valgte.includes(valg.id) ? valgte.filter((id) => id !== valg.id) : [...valgte, valg.id];
-    return { svar: saetSvar(region, svar, feltId, naeste), rykFrem: false };
+    return { svar: saetSvar(region, svar, feltId, skiftFlere(felt, valgte, valg.id)), rykFrem: false };
   }
   if (nu === valg.id) return { svar: saetSvar(region, svar, feltId, ""), rykFrem: false };
   return { svar: saetSvar(region, svar, feltId, valg.id), rykFrem: true };
