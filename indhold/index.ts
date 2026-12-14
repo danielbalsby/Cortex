@@ -1,8 +1,10 @@
 import { albue } from "./albue";
 import { ankel } from "./ankel";
+import { bihuler } from "./bihuler";
 import { hals } from "./hals";
 import { knae } from "./knae";
 import { lunger } from "./lunger";
+import { oere } from "./oere";
 import { ryg } from "./ryg";
 import { skulder } from "./skulder";
 import type { Region } from "./typer";
@@ -18,5 +20,7 @@ export const INDHOLD: Record<string, Region | undefined> = {
   // Infektionsblokken
   hals,
   lunger,
-  urinveje
+  urinveje,
+  oere,
+  bihuler
 };
