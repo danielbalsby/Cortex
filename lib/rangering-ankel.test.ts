@@ -10,13 +10,13 @@ import { rangering } from "./rangering";
 // Fraktur, syndesmose og akillesseneruptur rangeres ikke: de dækkes af røde flag (som fraktur i knæ),
 // og de læste kilder giver ingen LR, der passer til de eksisterende (godkendte) felter.
 
-const svar = (trin: [string, string][]): Svar =>
+const svar = (trin: [string, string | string[]][]): Svar =>
   synligeSvar(ankel, trin.reduce<Svar>((s, [felt, v]) => saetSvar(ankel, s, felt, v), {}));
-const raekkefoelge = (trin: [string, string][]) => rangering(ankel, svar(trin)).map((r) => r.id);
+const raekkefoelge = (trin: [string, string | string[]][]) => rangering(ankel, svar(trin)).map((r) => r.id);
 
-const inversion: [string, string][] = [["mekanisme", "inversion"]];
+const inversion: [string, string | string[]][] = [["mekanisme", "inversion"]];
 
-const TABEL: { navn: string; trin: [string, string][]; forventet: string[] }[] = [
+const TABEL: { navn: string; trin: [string, string | string[]][]; forventet: string[] }[] = [
   { navn: "tomt input", trin: [], forventet: [] },
   { navn: "kun indadvrid", trin: inversion, forventet: [] },
   { navn: "positiv forreste skuffe", trin: [...inversion, ["forskuffe", "pos"]], forventet: ["diff-distorsion"] },
@@ -24,7 +24,7 @@ const TABEL: { navn: string; trin: [string, string][]; forventet: string[] }[] =
   { navn: "forreste skuffe vises kun ved indadvrid og tæller ikke uden", trin: [["mekanisme", "udadrotation"], ["forskuffe", "pos"]], forventet: [] },
   {
     navn: "Ottawa-fund rangerer ikke fraktur (rødt flag)",
-    trin: [...inversion, ["malleol", "lateral"], ["skridt-straks", "nej"], ["skridt-nu", "nej"]],
+    trin: [...inversion, ["knogleoemhed", ["lat-malleol"]], ["skridt-straks", "nej"], ["skridt-nu", "nej"]],
     forventet: []
   },
   { navn: "positiv Thompson rangerer ikke (rødt flag)", trin: [["mekanisme", "smaeld"], ["akilles", "positiv"]], forventet: [] }

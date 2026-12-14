@@ -76,3 +76,15 @@ Besked fra dig 2026-11-16, der nævner hvert flag for sig ("Jeg har læst kilden
 | albue | `flag-septisk-bursit` | "godkend albue bursit-flag" | 832a618f |
 
 **Status nu:** alle 37 røde flag er GODKENDT. Ingen er sat til GODKENDT på generel tilladelse.
+
+## Ankel: sammenlagte felter 14.12.2026
+
+Efter dit ønske (2026-12-14) er fejlstilling, rødme og varme slået sammen til flervalgsfeltet "Inspektion", og knogleømhed malleol og fod til flervalgsfeltet "Knogleømhed" (lat./med. malleol, naviculare, basis 5. mt.). Derfor har tre godkendte ankelflag fået nye feltnavne i deres fremhævningsbetingelse. Tekst, handling, kilder og konflikt er uændrede, og `lib/ankel-felter.test.ts` viser, at flagene fremhæves præcis som før i alle kombinationer af de gamle felter. Reglen er alligevel, at en ændret betingelse giver UDKAST:
+
+| Region | Flag | Før | Nu | Status |
+|---|---|---|---|---|
+| ankel | `flag-straks` | fejlstilling=ja | inspektion=fejlstilling | UDKAST, fjernet fra fingeraftrykket |
+| ankel | `flag-fraktur` | malleol=lateral/medial/begge, mellemfod=naviculare/mt5/begge | knogleoemhed=lat-malleol/med-malleol/naviculare/mt5 | UDKAST, fjernet fra fingeraftrykket |
+| ankel | `flag-artrit` | roedme=ja, varme=ja | inspektion=roedme, inspektion=varme | UDKAST, fjernet fra fingeraftrykket |
+
+**Godkendt igen 2026-12-14:** du valgte "Godkend alle tre igen" på et beslutningskort, der nævnte flag straks, fraktur og artrit. Status GODKENDT med `godkendtDato: "2026-12-14"` og nye fingeraftryk (straks 312453c8, fraktur ceded0c3, artrit 1e86a39f). Intet andet er ændret i samme omgang.

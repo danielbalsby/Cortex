@@ -242,8 +242,8 @@ export const CASES: Case[] = [
     type: "ukompliceret",
     trin: [
       ["side", "hoejre"], ["mekanisme", "inversion"], ["varighed", "dage"], ["skridt-straks", "ja"], ["tidligere", "nej"],
-      ["skridt-nu", "ja"], ["fejlstilling", "nej"], ["neurovaskulaer", "normal"], ["haevelse", "lateral"],
-      ["malleol", "ingen"], ["mellemfod", "ingen"], ["fibula", "uoem"], ["ledbaand", "oem"], ["syndesmose", "uoem"],
+      ["skridt-nu", "ja"], ["inspektion", ["ingen"]], ["neurovaskulaer", "normal"], ["haevelse", "lateral"],
+      ["knogleoemhed", ["ingen"]], ["fibula", "uoem"], ["ledbaand", "oem"], ["syndesmose", "uoem"],
       ["akilles", "normal"]
     ],
     valgte: ["diff-distorsion", "beh-distorsion"]
@@ -255,7 +255,7 @@ export const CASES: Case[] = [
     type: "rødt flag",
     trin: [
       ["side", "venstre"], ["mekanisme", "inversion"], ["varighed", "timer"], ["skridt-straks", "nej"],
-      ["skridt-nu", "ja"], ["haevelse", "lateral"], ["malleol", "lateral"]
+      ["skridt-nu", "ja"], ["haevelse", "lateral"], ["knogleoemhed", ["lat-malleol"]]
     ],
     valgte: ["diff-fraktur", "hen-samme-dag"]
   },
@@ -282,7 +282,7 @@ export const CASES: Case[] = [
     region: "ankel",
     titel: "Rød, varm ankel uden traume (nye felter fra C2)",
     type: "rødt flag",
-    trin: [["side", "hoejre"], ["mekanisme", "andet"], ["varighed", "dage"], ["feber", "ja"], ["roedme", "ja"], ["varme", "ja"]],
+    trin: [["side", "hoejre"], ["mekanisme", "andet"], ["varighed", "dage"], ["feber", "ja"], ["inspektion", ["roedme", "varme"]]],
     valgte: ["hen-septisk"]
   }
 ];

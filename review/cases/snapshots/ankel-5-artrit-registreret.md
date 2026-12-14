@@ -8,8 +8,7 @@
 - mekanisme = andet
 - varighed = dage
 - feber = ja
-- roedme = ja
-- varme = ja
+- inspektion = roedme, varme
 
 Afkrydset (V/P): hen-septisk
 

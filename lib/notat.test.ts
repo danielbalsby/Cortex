@@ -108,9 +108,9 @@ describe("bygNotat (ankel)", () => {
     svar = saetSvar(ankel, svar, "side", "venstre");
     svar = saetSvar(ankel, svar, "mekanisme", "inversion");
     svar = saetSvar(ankel, svar, "skridt-straks", "ja");
-    svar = saetSvar(ankel, svar, "malleol", "ingen");
+    svar = saetSvar(ankel, svar, "knogleoemhed", ["ingen"]);
     expect(bygNotat(ankel, svar)).toBe(
-      "S: Venstresidige ankelsmerter. Indadvridningstraume (inversion). Kunne gå fire vægtbærende skridt umiddelbart efter skaden.\nO: Ingen knogleømhed over malleolerne."
+      "S: Venstresidige ankelsmerter. Indadvridningstraume (inversion). Kunne gå fire vægtbærende skridt umiddelbart efter skaden.\nO: Ingen knogleømhed over malleolernes bagkant/spids (nederste 6 cm), os naviculare eller basis af 5. metatars."
     );
   });
 });
