@@ -50,12 +50,11 @@ export const urinveje: Region = {
           label: "Komplicerende",
           type: "flere",
           hjaelp:
-            "Recidiv: ≥ 3 på 12 mdr. eller 2 på 6 mdr. (Lægehåndbogen 2024); ≥ 3 på et år (Region H 2025). Kateter: bakteriuri næsten altid (Region H 2025)",
+            "Komorbiditet: fx diabetes, immundefekt, misdannelser eller sten i urinvejene. Recidiv: se konflikten under kompliceret cystitis (Region H 2025, Lægehåndbogen 2024)",
           valg: [
             { id: "ingen", label: "Ingen", alene: true, notat: "Ingen kendte komplicerende forhold." },
             { id: "recidiv", label: "Recidiv", notat: "Recidiverende UVI." },
-            { id: "komorbiditet", label: "Diabetes/immunsuppr.", notat: "Diabetes, immunsuppression eller anden svær komorbiditet." },
-            { id: "patologi", label: "Urinvejspatologi/sten", notat: "Kendt urinvejspatologi eller sten." },
+            { id: "komorbiditet", label: "Komorbiditet", notat: "Svær komorbiditet eller kendt urinvejspatologi." },
             { id: "kateter", label: "Kateter", notat: "Kateterbærer." },
             { id: "institution", label: "Plejehjem", notat: "Bor på plejehjem/institution." }
           ]
@@ -64,7 +63,7 @@ export const urinveje: Region = {
           id: "symptomer",
           label: "Symptomer",
           type: "flere",
-          hjaelp: "Ca. halvdelen af kvinder med typiske symptomer har ingen bakteriuri (Lægehåndbogen 2024)",
+          hjaelp: "Cystitis: svie sidst i vandladningen, hyppig trang, suprapubisk smerte. Svie i starten: uretritis. Udflåd, kløe: vaginitis eller uretritis (Lægehåndbogen 2024)",
           valg: [
             { id: "ingen", label: "Ingen", alene: true, notat: "Ingen vandladningssymptomer." },
             { id: "svie", label: "Svie", notat: "Svie ved vandladning." },
@@ -97,13 +96,12 @@ export const urinveje: Region = {
           type: "flere",
           valg: [
             // Lægens registrering af de spurgte symptomer. Fremhæver eller skjuler ingen flag: de vises altid.
-            { id: "ingen", label: "Ingen", alene: true, notat: "Ingen flankesmerter, kulderystelser, konfusion, synligt blod eller vandladningsstop." },
+            { id: "ingen", label: "Ingen", alene: true, notat: "Ingen flankesmerter, konfusion, synligt blod eller urinretention." },
             { id: "flanke", label: "Flankesmerter", notat: "Flankesmerter." },
-            { id: "kulderystelser", label: "Kulderystelser", notat: "Kulderystelser." },
             { id: "konfusion", label: "Konfusion", notat: "Konfus." },
             { id: "haematuri", label: "Synligt blod", notat: "Synligt blod i urinen." },
-            { id: "retention", label: "Urinretention", notat: "Urinretention." },
-            { id: "perineum", label: "Perineale smerter", notat: "Smerter i perineum." }
+            { id: "retention", label: "Retention", notat: "Urinretention." },
+            { id: "perineum", label: "Perineum", notat: "Smerter i perineum." }
           ]
         },
         {
@@ -152,7 +150,7 @@ export const urinveje: Region = {
           label: "Urinstix",
           type: "enkelt",
           hjaelp:
-            "Leuk + nitrit begge positive ≈ 90 %, begge negative ≈ 15 % (Region H 2025). Nitrit-positiv ≈ 90 %, leuk + blod ≈ 70 % (Lægehåndbogen 2024). Under 2 år udelukker stix ikke UVI (Lægehåndbogen 2025)",
+            "Begge positive ≈ 90 %, begge negative ≈ 15 % (Region H 2025, LH 2024). Under 2 år udelukker stix ikke UVI (Lægehåndbogen 2025)",
           valg: [
             { id: "negativ", label: "Negativ", notat: "Urinstix: leukocytter og nitrit negative." },
             { id: "begge", label: "Leuk + nitrit +", notat: "Urinstix: leukocytter og nitrit positive." },
@@ -243,6 +241,15 @@ export const urinveje: Region = {
       sidstTjekket: "2026-12-14"
     },
     {
+      id: "lh-dysuri-kvinder",
+      udgiver: "Lægehåndbogen",
+      dansk: true,
+      titel: "Dysuri hos kvinder (differentialdiagnoser og pejlemærker)",
+      aar: 2024,
+      url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/nyrer-og-urinveje/symptomer-og-tegn/dysuri-hos-kvinder",
+      sidstTjekket: "2026-12-14"
+    },
+    {
       id: "lh-uvi-maend",
       udgiver: "Lægehåndbogen",
       dansk: true,
@@ -300,7 +307,7 @@ export const urinveje: Region = {
       id: "eau-uvi",
       udgiver: "EAU",
       dansk: false,
-      titel: "EAU Guidelines on Urological Infections, kapitel The Guideline (UTI hos mænd, prostatainvolvering)",
+      titel: "EAU Guidelines on Urological Infections, kapitel The Guideline (3.3.7 asymptomatisk bakteriuri; UVI hos mænd, prostatainvolvering)",
       aar: 2026,
       url: "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline",
       sidstTjekket: "2026-12-14"
@@ -320,13 +327,11 @@ export const urinveje: Region = {
     {
       id: "flag-pyelonefritis",
       tekst: "Mulig pyelonefritis: feber, kulderystelser, flankesmerter eller -ømhed. Nedre UVI-symptomer kan mangle.",
-      handling:
-        "Børn: akut børneafdeling. Gravide: indlæggelse (hovedregel). Skrøbelige ældre, immunsupprimerede: lav tærskel for indlæggelse. Øvrige: D+R, CRP, antibiotika samme dag.",
+      handling: "Børn, gravide, skrøbelige ældre, immunsupprimerede: indlæggelse. Øvrige: D+R, CRP, antibiotika samme dag; lav tærskel for indlæggelse.",
       kilder: ["lh-pyelonefritis", "rh-antibiotika-uvi", "rh-uvi-boern", "lh-uvi-gravide"],
       status: "UDKAST",
       fremhaevHvis: [
         [{ felt: "roedeflag", er: "flanke" }],
-        [{ felt: "roedeflag", er: "kulderystelser" }],
         [{ felt: "flanke", er: "ja" }],
         [{ felt: "feber", er: "ja" }]
       ]
@@ -354,7 +359,7 @@ export const urinveje: Region = {
     {
       id: "flag-haematuri",
       tekst:
-        "Mulig kræft i urinvejene: synligt blod uden anden åbenbar årsag (fx 1. gangs dyrkningsverificeret cystitis hos kvinde, katetertraume, sten). Over 60 år også usynligt blod med blæresmerter, irritative vandladningsgener, flankesmerter eller udfyldning.",
+        "Mulig kræft i urinvejene: synligt blod uden åbenbar årsag (åbenbar: 1. gangs dyrkningsverificeret cystitis hos kvinde, kateter, sten). Over 60 år også usynligt blod med vandladningsgener, blære- eller flankesmerter.",
       handling: "Pakkeforløb for kræft i urinvejene. Specialistrådgivning hverdage 8–15: 3869 7751.",
       kilder: ["rh-kraeft-urinveje", "rh-haematuri"],
       status: "UDKAST",
@@ -367,9 +372,9 @@ export const urinveje: Region = {
       id: "diff-cystitis",
       navn: "Cystitis, ukompliceret",
       kendetegn: [
-        "Rask, ikke-gravid kvinde uden komplicerende forhold. Svie, hyppig trang, suprapubiske smerter.",
-        "Stix: se feltets hjælpetekst. Begge negative: overvej anden årsag.",
-        "De fleste bedres inden for ca. 1 uge; ingen opfølgning nødvendig."
+        "Rask, ikke-gravid kvinde. Svie sidst i vandladningen, hyppig trang, suprapubiske smerter, uden udflåd. Genkender hun symptomerne, er PPV > 90 %.",
+        "Stix begge negative: cystitis ≈ 15 %; D+R og overvej vaginitis og klamydia.",
+        "De fleste bedres inden for ca. 1 uge."
       ],
       notat: "Ukompliceret cystitis.",
       foreneligHvis: [
@@ -384,16 +389,15 @@ export const urinveje: Region = {
           { felt: "symptomer", er: "trang" }
         ]
       ],
-      kilder: ["rh-antibiotika-uvi", "lh-cystitis"],
+      kilder: ["rh-antibiotika-uvi", "lh-cystitis", "lh-dysuri-kvinder"],
       status: "UDKAST"
     },
     {
       id: "diff-cystitis-kompliceret",
       navn: "Cystitis, kompliceret",
       kendetegn: [
-        "Mænd, gravide, børn, svær komorbiditet (fx diabetes, immundefekt), urinvejspatologi, recidiv, institutionsbeboere.",
-        "Altid D+R før behandling.",
-        "Kateter: bakteriuri næsten altid; behandl kun ved mistanke om pyelonefritis eller urosepsis."
+        "Mænd, gravide, børn, svær komorbiditet (fx diabetes, immundefekt, urinvejspatologi), recidiv, institution.",
+        "Altid D+R før behandling. Kateter: bakteriuri næsten altid."
       ],
       notat: "Kompliceret cystitis.",
       foreneligHvis: [
@@ -407,8 +411,6 @@ export const urinveje: Region = {
         [{ felt: "komplicerende", er: "recidiv" }, { felt: "symptomer", er: "trang" }],
         [{ felt: "komplicerende", er: "komorbiditet" }, { felt: "symptomer", er: "svie" }],
         [{ felt: "komplicerende", er: "komorbiditet" }, { felt: "symptomer", er: "trang" }],
-        [{ felt: "komplicerende", er: "patologi" }, { felt: "symptomer", er: "svie" }],
-        [{ felt: "komplicerende", er: "patologi" }, { felt: "symptomer", er: "trang" }],
         [{ felt: "komplicerende", er: "institution" }, { felt: "symptomer", er: "svie" }],
         [{ felt: "komplicerende", er: "institution" }, { felt: "symptomer", er: "trang" }]
       ],
@@ -424,28 +426,26 @@ export const urinveje: Region = {
       id: "diff-pyelonefritis",
       navn: "Pyelonefritis",
       kendetegn: [
-        "Feber, kulderystelser, flankesmerter, evt. kvalme og opkastning. Nedre UVI-symptomer behøver ikke være til stede.",
-        "Skrøbelige ældre: sepsislignende billede med konfusion og dårlig almentilstand.",
+        "Feber, kulderystelser, flankesmerter; evt. kvalme, opkast. Nedre UVI-symptomer kan mangle.",
+        "Skrøbelige ældre: sepsislignende med konfusion.",
         "CRP ofte markant forhøjet. Billeddiagnostik kun ved mistanke om obstruktion."
       ],
       notat: "Pyelonefritis.",
       foreneligHvis: [
         [{ felt: "flanke", er: "ja" }],
         [{ felt: "roedeflag", er: "flanke" }],
-        [{ felt: "roedeflag", er: "kulderystelser" }],
-        [{ felt: "feber", er: "ja" }, { felt: "symptomer", er: "svie" }],
-        [{ felt: "feber", er: "ja" }, { felt: "symptomer", er: "trang" }]
+        [{ felt: "feber", er: "ja" }]
       ],
-      kilder: ["lh-pyelonefritis", "rh-antibiotika-uvi"],
+      kilder: ["lh-pyelonefritis", "lh-cystitis", "rh-antibiotika-uvi"],
       status: "UDKAST"
     },
     {
       id: "diff-prostatitis",
       navn: "Akut prostatitis",
       kendetegn: [
-        "Akut, stærk smerte i perineum, evt. udstråling til abdomen eller ryg; feber, kulderystelser, påvirket almentilstand; evt. dysuri og retention.",
-        "Rektal: diffust forstørret, øm prostata. Ingen prostatamassage.",
-        "CRP forhøjet. PSA er ofte forhøjet, men ikke indiceret."
+        "Akut, stærk perineal smerte, feber, påvirket almentilstand; evt. dysuri, retention.",
+        "Rektal: forstørret, øm. Ingen prostatamassage.",
+        "PSA er ofte forhøjet, men ikke indiceret."
       ],
       notat: "Akut prostatitis.",
       foreneligHvis: [
@@ -459,33 +459,32 @@ export const urinveje: Region = {
       id: "diff-uretritis",
       navn: "Uretritis (klamydia, gonoré, M. genitalium)",
       kendetegn: [
-        "Svie, evt. udflåd, med negativ eller ukarakteristisk stix.",
-        "Seksuelt aktive piger: altid klamydiatest (Region H)."
+        "Svie værst i starten af vandladningen, evt. udflåd. Hyppigst under 30 år; oftest klamydia.",
+        "Overvej ved negativ stix. Seksuelt aktive piger: altid klamydiatest (Region H)."
       ],
       notat: "Mulig uretritis.",
       foreneligHvis: [
         [{ felt: "symptomer", er: "udfloed" }],
         [{ felt: "symptomer", er: "svie" }, { felt: "stix", er: "negativ" }]
       ],
-      kilder: ["lh-cystitis", "lh-uvi-maend", "rh-cystitis-recidiv", "rh-uvi-boern"],
+      kilder: ["lh-dysuri-kvinder", "lh-uvi-maend", "rh-uvi-boern"],
       status: "UDKAST"
     },
     {
       id: "diff-vaginitis",
       navn: "Vaginitis",
-      kendetegn: ["Fx bakteriel vaginose. Udflåd eller kløe."],
+      kendetegn: ["Udflåd, kløe, gener også mellem vandladningerne. Svamp, bakteriel vaginose, trikomonas, herpes."],
       notat: "Mulig vaginitis.",
       foreneligHvis: [[{ felt: "patient", er: "kvinde" }, { felt: "symptomer", er: "udfloed" }]],
-      kilder: ["lh-cystitis"],
+      kilder: ["lh-dysuri-kvinder", "lh-cystitis"],
       status: "UDKAST"
     },
     {
       id: "diff-asb",
       navn: "Asymptomatisk bakteriuri",
       kendetegn: [
-        "Positiv stix eller dyrkning uden vandladningssymptomer. Hyppig hos ældre og kateterbærere.",
-        "Ældre: anamnesen vægtes højere end urinfundet.",
-        "Gravide: to dyrkninger > 10⁵ CFU/ml af samme bakterie med mindst 24 timers mellemrum."
+        "Positiv stix eller dyrkning uden vandladningssymptomer. Hyppig hos ældre og kateterbærere; her vægtes anamnesen over urinfundet.",
+        "Gravide: to dyrkninger > 10⁵ CFU/ml af samme bakterie, mindst 24 timer imellem."
       ],
       notat: "Asymptomatisk bakteriuri.",
       foreneligHvis: [
@@ -500,8 +499,7 @@ export const urinveje: Region = {
       id: "diff-kraeft",
       navn: "Kræft i urinvejene",
       kendetegn: [
-        "Synligt blod uden anden åbenbar årsag; over 60 år også usynligt blod med symptomer (se Obs diagnoser).",
-        "Langvarigt tobaksforbrug øger risikoen."
+        "Synligt blod uden åbenbar årsag; over 60 år også usynligt blod med symptomer. Langvarigt tobaksforbrug øger risikoen."
       ],
       notat: "Obs kræft i urinvejene.",
       foreneligHvis: [[{ felt: "roedeflag", er: "haematuri" }]],
@@ -515,18 +513,17 @@ export const urinveje: Region = {
     // passer, foreslås. Er et af felterne ubesvaret, foreslås intet antibiotikum.
     {
       id: "beh-stix",
-      tekst:
-        "Leuk + nitrit begge positive: behandl uden D+R. Andre stixsvar: D+R og vent med behandling, hvis muligt. Begge negative: overvej anden årsag.",
+      tekst: "Stix begge positive: behandl uden D+R. Andre svar: D+R, og vent med behandling, hvis muligt.",
       notat: "Urin sendt til D+R; behandling afventer svar, hvis muligt.",
       gaelderFor: ["diff-cystitis"],
       forslagVed: ["diff-cystitis"],
       foreslaaHvis: [[{ felt: "stix", er: "leuk" }], [{ felt: "stix", er: "nitrit" }], [{ felt: "stix", er: "negativ" }]],
-      kilder: ["rh-antibiotika-uvi", "lh-cystitis"],
+      kilder: ["rh-antibiotika-uvi", "lh-dysuri-kvinder", "lh-cystitis"],
       status: "UDKAST",
       konflikt: {
         beskrivelse:
-          "Region Hovedstaden 2025: begge felter (leukocytter og nitrit) positive giver ca. 90 % sandsynlighed og gør D+R unødvendig. Lægehåndbogen 2024: nitrit-positiv alene giver ca. 90 %; leukocytter og blod positive ca. 70 %.",
-        kilder: ["rh-antibiotika-uvi", "lh-cystitis"]
+          "Begge felter positive ≈ 90 % (Region Hovedstaden 2025; Lægehåndbogen, Dysuri hos kvinder 2024). Nitrit positiv alene ≈ 90 %, leukocytter + blod ≈ 70 % (Lægehåndbogen, Cystitis 2024).",
+        kilder: ["rh-antibiotika-uvi", "lh-dysuri-kvinder", "lh-cystitis"]
       }
     },
     {
@@ -547,7 +544,7 @@ export const urinveje: Region = {
     {
       // Trimethoprim foreslås, fordi kilderne er enige om dosis; nitrofurantoin-dosis er uenig.
       id: "beh-allergi-3",
-      tekst: "Penicillinallergi: trimethoprim 200 mg × 2 i 3 dage, eller nitrofurantoin × 4 i 3 dage (dosis: se konflikten).",
+      tekst: "Penicillinallergi: trimethoprim 200 mg × 2 i 3 dage. Nitrofurantoin: se konflikten.",
       notat: "Penicillinallergi: trimethoprim 200 mg × 2 i 3 dage.",
       gaelderFor: ["diff-cystitis"],
       forslagVed: ["diff-cystitis"],
@@ -567,7 +564,7 @@ export const urinveje: Region = {
     },
     {
       id: "beh-sikkerhedsnet",
-      tekst: "Kontakt ved feber eller flankesmerter, og ved symptomer 1 uge efter endt behandling. Ingen kontroldyrkning uden symptomer.",
+      tekst: "Kontakt ved feber, flankesmerter eller symptomer 1 uge efter endt kur. Ingen kontroldyrkning uden symptomer.",
       notat: "Kontakt ved feber, flankesmerter eller symptomer 1 uge efter endt behandling.",
       gaelderFor: ["diff-cystitis", "diff-cystitis-kompliceret"],
       forslagVed: ["diff-cystitis", "diff-cystitis-kompliceret"],
@@ -577,7 +574,7 @@ export const urinveje: Region = {
     // Kompliceret cystitis (mænd, gravide, børn, komorbiditet, recidiv, institution).
     {
       id: "beh-komp-dr",
-      tekst: "D+R før behandling. Gravide: også ved positiv stix uden symptomer. Kateter > 7 dage: skift det før prøven.",
+      tekst: "D+R før behandling. Gravide: også ved positiv stix uden symptomer.",
       notat: "Urin sendt til D+R før behandling.",
       gaelderFor: ["diff-cystitis-kompliceret"],
       forslagVed: ["diff-cystitis-kompliceret"],
@@ -596,7 +593,6 @@ export const urinveje: Region = {
         [{ felt: "patient", er: "gravid" }, { felt: "allergi", er: "nej" }],
         [{ felt: "patient", er: "kvinde" }, { felt: "komplicerende", er: "recidiv" }, { felt: "allergi", er: "nej" }],
         [{ felt: "patient", er: "kvinde" }, { felt: "komplicerende", er: "komorbiditet" }, { felt: "allergi", er: "nej" }],
-        [{ felt: "patient", er: "kvinde" }, { felt: "komplicerende", er: "patologi" }, { felt: "allergi", er: "nej" }],
         [{ felt: "patient", er: "kvinde" }, { felt: "komplicerende", er: "institution" }, { felt: "allergi", er: "nej" }]
       ],
       kilder: ["rh-antibiotika-uvi", "lh-cystitis", "lh-uvi-maend", "lh-uvi-gravide"],
@@ -605,8 +601,7 @@ export const urinveje: Region = {
     {
       // Foreslås ikke automatisk: kilderne er uenige om nitrofurantoin-dosis.
       id: "beh-komp-allergi",
-      tekst:
-        "Penicillinallergi (ikke gravid): nitrofurantoin × 4 i 5 dage, hvis eGFR ≥ 45 (dosis: se konflikten). eGFR < 45: se konflikten.",
+      tekst: "Penicillinallergi (ikke gravid): nitrofurantoin × 4 i 5 dage, hvis eGFR ≥ 45. Dosis og eGFR < 45: se konflikten.",
       notat: "Penicillinallergi: nitrofurantoin × 4 i 5 dage.",
       gaelderFor: ["diff-cystitis-kompliceret"],
       kilder: ["rh-antibiotika-uvi", "lh-cystitis", "lh-uvi-maend"],
@@ -619,7 +614,7 @@ export const urinveje: Region = {
     },
     {
       id: "beh-barn",
-      tekst: "Børn ≥ 2 år: pivmecillinam 20 mg/kg/døgn fordelt på 3 doser i 5 dage. LH: 7 dage ved misdannelser eller andre risikofaktorer.",
+      tekst: "Børn ≥ 2 år: pivmecillinam 20 mg/kg/døgn ÷ 3 i 5 dage (LH: 7 dage ved misdannelser).",
       notat: "Pivmecillinam 20 mg/kg/døgn fordelt på 3 doser i 5 dage.",
       gaelderFor: ["diff-cystitis-kompliceret"],
       forslagVed: ["diff-cystitis-kompliceret"],
@@ -634,8 +629,7 @@ export const urinveje: Region = {
     },
     {
       id: "beh-barn-allergi",
-      tekst:
-        "Børn ≥ 2 år med penicillinallergi eller behov for mikstur: trimethoprim 6 mg/kg/døgn fordelt på 2 doser i 5 dage. Region H: også nitrofurantoin 5 mg/kg/døgn ÷ 3.",
+      tekst: "Børn ≥ 2 år, allergi eller mikstur: trimethoprim 6 mg/kg/døgn ÷ 2 i 5 dage (Region H: også nitrofurantoin 5 mg/kg/døgn ÷ 3).",
       notat: "Trimethoprim 6 mg/kg/døgn fordelt på 2 doser i 5 dage.",
       gaelderFor: ["diff-cystitis-kompliceret"],
       forslagVed: ["diff-cystitis-kompliceret"],
@@ -651,7 +645,7 @@ export const urinveje: Region = {
     {
       // Foreslås ikke automatisk: kilderne er uenige.
       id: "beh-gravid-allergi",
-      tekst: "Gravid med penicillinallergi: se konflikten. Trimethoprim og ciprofloxacin må ikke bruges i graviditeten (LH).",
+      tekst: "Gravid med penicillinallergi: se konflikten. Ikke trimethoprim eller ciprofloxacin (LH).",
       notat: "Gravid med penicillinallergi: behandling efter D+R.",
       gaelderFor: ["diff-cystitis-kompliceret"],
       kilder: ["rh-antibiotika-uvi", "lh-uvi-gravide"],
@@ -664,7 +658,7 @@ export const urinveje: Region = {
     },
     {
       id: "beh-gbs",
-      tekst: "GBS i urinen hos gravid: penicillin V (dosis og varighed: se konflikten). Notér i vandrejournalen; fødestedet skal vide det.",
+      tekst: "GBS hos gravid: penicillin V (dosis: se konflikten). Notér i vandrejournalen; fødestedet skal vide det.",
       notat: "GBS i urinen: penicillin V; noteret i vandrejournalen.",
       gaelderFor: ["diff-cystitis-kompliceret", "diff-asb"],
       kilder: ["rh-antibiotika-uvi", "lh-uvi-gravide"],
@@ -677,7 +671,7 @@ export const urinveje: Region = {
     },
     {
       id: "beh-kateter",
-      tekst: "Kateterbærer: behandl kun ved mistanke om pyelonefritis eller urosepsis. Kateter > 7 dage skiftes før urinprøve og behandling.",
+      tekst: "Kateter: antibiotika kun ved mistanke om pyelonefritis/urosepsis. Har det siddet > 7 dage, skiftes det før prøve og behandling.",
       notat: "Kateterbærer: antibiotika kun ved tegn på pyelonefritis eller urosepsis.",
       gaelderFor: ["diff-cystitis-kompliceret", "diff-asb"],
       forslagVed: ["diff-cystitis-kompliceret", "diff-asb"],
@@ -688,7 +682,7 @@ export const urinveje: Region = {
     {
       id: "beh-recidiv",
       tekst:
-        "Recidiv: forebyg først uden antibiotika (vaginalt østrogen efter menopausen, methenamin, tranebær). Antibiotisk profylakse kun ved hyppige, svært generende recidiver: se konflikten. Samlejeudløst: enkeltdosis pivmecillinam. Evt. antibiotika til selvbehandling.",
+        "Først uden antibiotika: vaginalt østrogen efter menopausen, methenamin, tranebær. Profylakse kun ved hyppige, generende recidiver (se konflikten). Samlejeudløst: enkeltdosis pivmecillinam. Evt. selvbehandling.",
       notat: "Recidiverende cystitis: forebyggelse uden antibiotika drøftet.",
       gaelderFor: ["diff-cystitis", "diff-cystitis-kompliceret"],
       forslagVed: ["diff-cystitis-kompliceret"],
@@ -713,7 +707,7 @@ export const urinveje: Region = {
     },
     {
       id: "beh-pyelo-pivm",
-      tekst: "Voksne (ikke gravide): pivmecillinam 400 mg × 3 (varighed: se konflikten). Paracetamol, rigeligt væske.",
+      tekst: "Voksne (ikke gravide): pivmecillinam 400 mg × 3 i 7 dage (LH: 7–10).",
       notat: "Pivmecillinam 400 mg × 3 i 7 dage.",
       gaelderFor: ["diff-pyelonefritis"],
       forslagVed: ["diff-pyelonefritis"],
@@ -730,7 +724,7 @@ export const urinveje: Region = {
     },
     {
       id: "beh-pyelo-cipro",
-      tekst: "Penicillinallergi: ciprofloxacin 500 mg × 2 (varighed som ovenfor). Ikke til gravide.",
+      tekst: "Penicillinallergi: ciprofloxacin 500 mg × 2 i 7 dage (LH: 7–10). Ikke til gravide.",
       notat: "Penicillinallergi: ciprofloxacin 500 mg × 2 i 7 dage.",
       gaelderFor: ["diff-pyelonefritis"],
       forslagVed: ["diff-pyelonefritis"],
@@ -743,18 +737,17 @@ export const urinveje: Region = {
     },
     {
       id: "beh-pyelo-kontrol",
-      tekst:
-        "Klinisk kontrol efter 3–4 dage; forværring trods antibiotika: indlæggelse. Ingen kontroldyrkning uden symptomer. Gravide: kontroldyrkning ca. 1 uge efter endt behandling.",
+      tekst: "Kontrol efter 3–4 dage; forværring trods antibiotika: indlæggelse.",
       notat: "Kontrol om 3–4 dage; kontakt straks ved forværring.",
       gaelderFor: ["diff-pyelonefritis"],
       forslagVed: ["diff-pyelonefritis"],
-      kilder: ["lh-pyelonefritis", "lh-uvi-gravide"],
+      kilder: ["lh-pyelonefritis"],
       status: "UDKAST"
     },
     // Akut prostatitis, uretritis og asymptomatisk bakteriuri.
     {
       id: "beh-prostatitis-prover",
-      tekst: "CRP, stix, D+R og test for klamydia (evt. gonoré). Smertestillende. Ingen prostatamassage.",
+      tekst: "CRP, D+R og test for klamydia (evt. gonoré). Smertestillende.",
       notat: "CRP, urin til D+R og test for klamydia/gonoré.",
       gaelderFor: ["diff-prostatitis"],
       forslagVed: ["diff-prostatitis"],
@@ -764,7 +757,7 @@ export const urinveje: Region = {
     {
       // Foreslås ikke automatisk: varigheden er uenig mellem kilderne.
       id: "beh-prostatitis-ab",
-      tekst: "Ikke medtaget: antibiotika ambulant (præparat og varighed: se konflikten).",
+      tekst: "Ikke medtaget: antibiotika ambulant; præparat og varighed: se konflikten.",
       notat: "Akut prostatitis: antibiotika ambulant.",
       gaelderFor: ["diff-prostatitis"],
       kilder: ["lh-prostatitis", "eau-uvi"],
@@ -781,17 +774,18 @@ export const urinveje: Region = {
       notat: "Urin-PCR for klamydia og gonoré.",
       gaelderFor: ["diff-uretritis"],
       forslagVed: ["diff-uretritis"],
-      kilder: ["rh-cystitis-recidiv", "lh-prostatitis"],
+      kilder: ["rh-cystitis-recidiv", "rh-uvi-boern"],
       status: "UDKAST"
     },
     {
       id: "beh-asb",
-      tekst:
-        "Ældre: anamnesen vægtes højere end urinfundet. Kateterbærere: antibiotika kun ved pyelonefritis/urosepsis. Børn: behandles ikke. Gravide: behandles som cystitis efter dyrkningssvar.",
+      tekst: "Ingen antibiotika (børn: Region H; kateter: Region H; voksne, ældre, plejehjem, diabetes, recidiv: EAU). Gravide: behandles efter dyrkningssvar (LH).",
       notat: "Asymptomatisk bakteriuri: ingen antibiotika.",
       gaelderFor: ["diff-asb"],
       forslagVed: ["diff-asb"],
-      kilder: ["lh-cystitis", "rh-antibiotika-uvi", "rh-uvi-boern", "lh-uvi-gravide"],
+      // Aldrig for gravide: de skal behandles.
+      foreslaaHvis: [[{ felt: "patient", er: "kvinde" }], [{ felt: "patient", er: "mand" }], [{ felt: "patient", er: "barn" }]],
+      kilder: ["rh-uvi-boern", "rh-antibiotika-uvi", "eau-uvi", "lh-uvi-gravide"],
       status: "UDKAST"
     }
   ],
@@ -800,8 +794,7 @@ export const urinveje: Region = {
     {
       id: "hen-indlaeggelse",
       til: "Akut indlæggelse",
-      kriterier:
-        "Påvirket almentilstand ud over feberreaktion; mistanke om urosepsis; pyelonefritis hos gravid (hovedregel), skrøbelig ældre eller immunsupprimeret; forværring trods antibiotika.",
+      kriterier: "Påvirket almentilstand, urosepsis; pyelonefritis hos gravid, skrøbelig ældre eller immunsupprimeret; forværring trods antibiotika.",
       hast: "akut",
       gyldighed: "national",
       gaelderFor: ["diff-pyelonefritis"],
@@ -814,7 +807,7 @@ export const urinveje: Region = {
     {
       id: "hen-boern-akut",
       til: "Børneafdeling (akut)",
-      kriterier: "Barn under 2 år med kliniske tegn på UVI; barn med tegn på øvre UVI (feber, mavesmerter, påvirket almentilstand).",
+      kriterier: "Barn under 2 år med tegn på UVI; barn med feber, mavesmerter eller påvirket almentilstand.",
       hast: "akut",
       gyldighed: "Region Hovedstaden",
       gaelderFor: ["diff-cystitis-kompliceret", "diff-pyelonefritis"],
@@ -831,7 +824,7 @@ export const urinveje: Region = {
     {
       id: "hen-prostatitis",
       til: "Akut indlæggelse (prostatitis)",
-      kriterier: "Urinretention, påvirket almentilstand, mistanke om sepsis eller udeblivende effekt af behandling.",
+      kriterier: "Urinretention, påvirket almentilstand, mistanke om sepsis, manglende effekt.",
       hast: "akut",
       gyldighed: "national",
       gaelderFor: ["diff-prostatitis"],
@@ -844,8 +837,7 @@ export const urinveje: Region = {
     {
       id: "hen-pakkeforloeb",
       til: "Pakkeforløb kræft i urinvejene",
-      kriterier:
-        "Synligt blod uden anden åbenbar årsag; over 60 år usynligt blod med symptomer (se Obs diagnoser). Herlev (planlægningsområde Nord, Midt, Syd) eller Rigshospitalet (Byen, Amager, Tårnby, Dragør, Bornholm). Rådgivning 3869 7751.",
+      kriterier: "Se Obs diagnoser. Herlev (Nord, Midt, Syd) eller Rigshospitalet (Byen, Amager, Tårnby, Dragør, Bornholm). Rådgivning 3869 7751.",
       hast: "subakut",
       gyldighed: "Region Hovedstaden",
       gaelderFor: ["diff-kraeft"],
@@ -861,7 +853,7 @@ export const urinveje: Region = {
     {
       id: "hen-boern-ambulant",
       til: "Pædiatrisk ambulatorium",
-      kriterier: "Udredning efter UVI: se konflikten. Alle børn med dyrkningsverificeret øvre UVI får ultralyd af urinvejene.",
+      kriterier: "Efter UVI: se konflikten. Alle med dyrkningsverificeret øvre UVI får UL af urinvejene.",
       hast: "elektiv",
       gyldighed: "Region Hovedstaden",
       gaelderFor: ["diff-cystitis-kompliceret", "diff-pyelonefritis"],
@@ -878,7 +870,7 @@ export const urinveje: Region = {
       id: "hen-urologi",
       til: "Urologisk afdeling",
       kriterier:
-        "Recidiv uden åbenbar årsag; atypisk forløb (mistanke om anatomiske eller funktionelle forhold); påvirket nyrefunktion; sten, multiresistente eller urease-dannende bakterier. Unge mænd; yngre mænd efter pyelonefritis. Gravide efter 2 pyelonefritter (helst efter fødslen). Henvisning til CVI.",
+        "Recidiv uden åbenbar årsag, atypisk forløb, nedsat nyrefunktion, sten, multiresistente eller urease-dannende bakterier. Unge mænd, også efter pyelonefritis. Gravide efter 2 pyelonefritter. Via CVI.",
       hast: "elektiv",
       gyldighed: "Region Hovedstaden",
       gaelderFor: ["diff-cystitis-kompliceret", "diff-pyelonefritis"],
@@ -889,8 +881,7 @@ export const urinveje: Region = {
     {
       id: "hen-privat-urolog",
       til: "Privatpraktiserende speciallæge i urologi",
-      kriterier:
-        "Primær diagnostik af hæmaturi og vandladningsforstyrrelser, fx usynligt blod med symptomer under 60 år (uden for pakkeforløb).",
+      kriterier: "Hæmaturi og vandladningsforstyrrelser uden for pakkeforløb, fx usynligt blod med symptomer under 60 år.",
       hast: "elektiv",
       gyldighed: "national",
       gaelderFor: ["diff-cystitis-kompliceret", "diff-kraeft"],

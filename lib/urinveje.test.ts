@@ -60,6 +60,11 @@ describe("urinveje: henvisningsforslag", () => {
     expect(forslag({ patient: "barn", feber: "nej" }, "diff-cystitis-kompliceret")).not.toContain("hen-boern-akut");
   });
 
+  it("asymptomatisk bakteriuri: \"ingen antibiotika\" foreslås aldrig for gravide", () => {
+    expect(forslag({ patient: "kvinde" }, "diff-asb")).toContain("beh-asb");
+    expect(forslag({ patient: "gravid" }, "diff-asb")).not.toContain("beh-asb");
+  });
+
   it("urinretention ved prostatitis foreslås indlagt", () => {
     expect(forslag({ patient: "mand", roedeflag: ["retention"] }, "diff-prostatitis")).toContain("hen-prostatitis");
   });
