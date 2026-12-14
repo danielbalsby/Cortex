@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import type { Felt, Region, Svar } from "../indhold/typer";
 import { lignerCpr } from "../lib/cpr";
 import { erSynligt } from "../lib/notat";
+import { skiftFlere } from "../lib/tastatur";
 
 type Props = {
   region: Region;
@@ -106,7 +107,7 @@ function FeltRaekke({
     onAktiv(felt.id);
     const valgt = valgte.includes(valgId);
     if (felt.type === "flere") {
-      onSvar(felt.id, valgt ? valgte.filter((id) => id !== valgId) : [...valgte, valgId]);
+      onSvar(felt.id, skiftFlere(felt, valgte, valgId));
     } else {
       // Klik på det valgte igen fravælger det.
       onSvar(felt.id, valgt ? "" : valgId);

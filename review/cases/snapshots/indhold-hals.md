@@ -12,10 +12,11 @@
   - Nej → "Ingen feber."
   - 38–38,4 → "Feber 38–38,4 °C."
   - ≥ 38,5 → "Feber ≥ 38,5 °C."
-- **Hoste/snue** (hoste, enkelt)
+- **Hoste/snue** (hoste, flere)
   - Nej → "Ingen hoste, snue eller hæshed."
-  - Kun snue/hæshed → "Snue eller hæshed, ingen hoste."
   - Hoste → "Hoste."
+  - Snue → "Snue."
+  - Hæshed → "Hæshed."
 - **Tidligere** (tidligere, enkelt)
   - Første episode → "Første episode."
   - Recidiv → "Recidiv efter nylig behandlet halsbetændelse."
@@ -24,16 +25,18 @@
   - Nej → "Ingen kendt penicillinallergi."
   - Ja → "Penicillinallergi."
 - **Alarm** (roedeflag, flere)
+  - Ingen → "Ingen savlen, stridor/åndenød, trismus, sløvhed eller udslæt."
   - Savler/kan ikke synke spyt → "Savler og kan ikke synke spyt."
   - Stridor/åndenød → "Stridor eller åndenød."
   - Trismus → "Trismus."
   - Sløv/forvirret → "Sløv eller forvirret."
   - Udslæt → "Hududslæt."
 - **Supplerende** (anamnese-tekst, tekst)
-- **Tonsiller** (tonsiller, enkelt)
+- **Tonsiller** (tonsiller, flere)
   - Upåfaldende → "Tonsiller upåfaldende."
-  - Røde → "Røde tonsiller uden belægninger."
+  - Rødme → "Røde tonsiller."
   - Belægninger → "Tonsilbelægninger."
+  - Hævede → "Hævede tonsiller."
 - **Asymmetri** (peritonsillaert, enkelt)
   - Nej → "Symmetrisk svælg, uvula midtstillet."
   - Ja → "Ensidig peritonsillær hævelse, uvula forskudt."
@@ -166,9 +169,9 @@
 
 ## Kilder
 
-- dsam-luftveje: DSAM 2024, Akutte luftvejsinfektioner – diagnostik og behandling (2. udgave), afsnit Akut faryngo-tonsillit s. 18–23, tjekket 2026-12-11
-- lh-streptokokhals: Lægehåndbogen 2026, Streptokokhalsinfektion, tjekket 2026-12-11
+- dsam-luftveje: DSAM 2024, Akutte luftvejsinfektioner – diagnostik og behandling (2. udgave), afsnit Akut faryngo-tonsillit s. 18–23, tjekket 2026-12-14
+- lh-streptokokhals: Lægehåndbogen 2026, Streptokokhalsinfektion, tjekket 2026-12-14
 - lh-peritonsillaer-absces: Lægehåndbogen 2026, Peritonsillær absces, tjekket 2026-12-11
 - lh-epiglottitis: Lægehåndbogen 2024, Epiglottitis, akut, tjekket 2026-12-11
-- rh-antibiotika: Region Hovedstaden 2025, Antibiotikavejledning for primærsektoren (opdateret 25.11.2025), Akut faryngo-tonsillitis s. 6, tjekket 2026-12-11
+- rh-antibiotika: Region Hovedstaden 2025, Antibiotikavejledning for primærsektoren (opdateret 25.11.2025), Akut faryngo-tonsillitis s. 6, tjekket 2026-12-14
 - sundhed-sikringsgrupper: sundhed.dk 2026, Sundhedskort og sikringsgrupper (gruppe 1: ingen henvisning til øre-næse-halslæge), tjekket 2026-12-11

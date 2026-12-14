@@ -123,10 +123,17 @@ describe.each(regioner)("indhold: $navn", (region) => {
     const fremhaevende = new Set(
       region.roedeFlag.flatMap((flag) => (flag.fremhaevHvis ?? []).flat().map((b) => `${b.felt}=${b.er}`))
     );
+    // Undtagelse: et "Ingen"-valg (alene) registrerer kun lægens svar og må aldrig indgå i et flags betingelse.
     for (const felt of felter.filter((item) => item.id === "roedeflag")) {
       for (const valg of felt.valg ?? []) {
-        expect(fremhaevende.has(`${felt.id}=${valg.id}`), `"${valg.label}" fremhæver intet rødt flag`).toBe(true);
+        const tekst = `${felt.id}=${valg.id}`;
+        if (valg.alene) expect(fremhaevende.has(tekst), `"${valg.label}" må ikke indgå i et rødt flag`).toBe(false);
+        else expect(fremhaevende.has(tekst), `"${valg.label}" fremhæver intet rødt flag`).toBe(true);
       }
+    }
+    // "alene" giver kun mening i flervalgsfelter.
+    for (const felt of felter) {
+      if ((felt.valg ?? []).some((valg) => valg.alene)) expect(felt.type, `"${felt.label}": alene kræver flervalg`).toBe("flere");
     }
     // Fast rækkefølge: "Nej" (eller "Ingen") står altid før "Ja" – samme tast betyder det samme i alle felter.
     for (const felt of felter) {

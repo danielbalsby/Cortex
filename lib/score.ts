@@ -15,7 +15,11 @@ export type ScoreResultat = {
 export function taelScore(score: Score, svar: Svar): ScoreResultat[] {
   return score.varianter.map((variant) => {
     const vurderede = variant.kriterier.filter((k) => svar[k.felt] !== undefined);
-    const point = vurderede.filter((k) => k.hvis.some((gruppe) => gruppe.length > 0 && passer(gruppe, svar))).length;
+    const point = vurderede.filter(
+      (k) =>
+        k.hvis.some((gruppe) => gruppe.length > 0 && passer(gruppe, svar)) &&
+        !(k.medmindre ?? []).some((gruppe) => gruppe.length > 0 && passer(gruppe, svar))
+    ).length;
     const ikkeVurderet = variant.kriterier.length - vurderede.length;
     const trin = ikkeVurderet === 0 ? score.trin.find((t) => point >= t.fra && point <= t.til)?.tekst : undefined;
     return { id: variant.id, navn: variant.navn, point, ikkeVurderet, trin };
