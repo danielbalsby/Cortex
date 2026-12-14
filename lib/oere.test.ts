@@ -92,7 +92,7 @@ describe("ører: henvisning og kontrol", () => {
   });
 
   it("hævelse bag øret foreslår akut henvisning", () => {
-    expect(planForslag(oere, { bagoeret: "ja" }, ["diff-aom"]).forslag).toContain("hen-mastoiditis");
+    expect(planForslag(oere, { palpation: ["mastoid"] }, ["diff-aom"]).forslag).toContain("hen-mastoiditis");
   });
 });
 
@@ -105,7 +105,7 @@ describe("ører: Obs diagnoser", () => {
   });
 
   it("hævelse bag øret fremhæver mastoiditis; natlige smerter fremhæver NOE", () => {
-    expect(matcher({ bagoeret: "ja" })).toEqual(["flag-mastoiditis"]);
+    expect(matcher({ palpation: ["mastoid"] })).toEqual(["flag-mastoiditis"]);
     expect(matcher({ roedeflag: ["natsmerter"] })).toEqual(["flag-noe"]);
   });
 
@@ -125,8 +125,13 @@ describe("ører: forenelige diagnoser og notat", () => {
   });
 
   it("tragusømhed er forenelig med ekstern otit; normal otoskopi med refererede smerter", () => {
-    expect(ider({ tragus: "ja" })).toEqual(["diff-ekstern"]);
+    expect(ider({ palpation: ["tragus"] })).toEqual(["diff-ekstern"]);
     expect(ider({ trommehinde: ["upaafaldende"], oeregang: ["upaafaldende"] })).toEqual(["diff-refereret"]);
+  });
+
+  it("ørevoks er forenelig med ørevoksprop og foreslår opblødning og skylning", () => {
+    expect(ider({ oeregang: ["voks"] })).toEqual(["diff-oerevoks"]);
+    expect(planForslag(oere, {}, ["diff-oerevoks"]).forslag).toEqual(["beh-oerevoks"]);
   });
 
   it("tomt input giver tomt notat; alder skrives ikke i notatet", () => {

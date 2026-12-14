@@ -22,6 +22,9 @@ import type { Region } from "./typer";
 // - definitionen af recidiverende AOM (DSAM > 3 på 6 mdr; Lægehåndbogen ≥ 3 på 6 mdr).
 // Konflikterne er navngivet i de berørte punkter.
 //
+// Revision 2026-12-14 (Daniels "revider og optimer"): tragusømhed og fund bag øret samlet i ét
+// felt (Palpation), ørevoks tilføjet (hyppigt, LH Ørevoks 2024), tekster forkortet.
+//
 // DSAM's afsnit om AOM omhandler kun børn ("viden om voksne er sparsom"). Region H's
 // antibiotikavejledning har intet afsnit om ekstern otit; den bygger her alene på Lægehåndbogen.
 
@@ -194,6 +197,7 @@ export const oere: Region = {
           type: "flere",
           valg: [
             { id: "upaafaldende", label: "Upåfaldende", alene: true, notat: "Øregang upåfaldende." },
+            { id: "voks", label: "Ørevoks", notat: "Ørevoksprop." },
             { id: "roedhaevet", label: "Rød/hævet", notat: "Rød, hævet øregang." },
             { id: "sekret", label: "Sekret", notat: "Sekret i øregangen." },
             { id: "lukket", label: "Lukket af hævelse", notat: "Øregangen lukket af hævelse." },
@@ -202,21 +206,14 @@ export const oere: Region = {
           ]
         },
         {
-          id: "tragus",
-          label: "Tragusømhed",
-          type: "enkelt",
+          id: "palpation",
+          label: "Palpation",
+          type: "flere",
+          hjaelp: "Ekstern otit: ømhed ved tragus og auricula (LH 2024). Mastoiditis: ømhed, rødme og hævelse bag øret (LH 2024)",
           valg: [
-            { id: "nej", label: "Nej", notat: "Ingen ømhed ved tragus." },
-            { id: "ja", label: "Ja", notat: "Ømhed ved tragus/auricula." }
-          ]
-        },
-        {
-          id: "bagoeret",
-          label: "Bag øret",
-          type: "enkelt",
-          valg: [
-            { id: "nej", label: "Upåfaldende", notat: "Upåfaldende bag øret." },
-            { id: "ja", label: "Ømt, rødt, hævet", notat: "Ømhed, rødme og hævelse over processus mastoideus." }
+            { id: "upaafaldende", label: "Upåfaldende", alene: true, notat: "Ingen ømhed ved tragus eller bag øret." },
+            { id: "tragus", label: "Tragusømhed", notat: "Ømhed ved tragus/auricula." },
+            { id: "mastoid", label: "Ømt/rødt/hævet bag øret", notat: "Ømhed, rødme og hævelse over processus mastoideus." }
           ]
         },
         {
@@ -234,7 +231,7 @@ export const oere: Region = {
       overskrift: "S",
       felter: ["side", "symptomer", "oereflaad", "varighed", "tidligere", "risiko", "allergi", "roedeflag", "anamnese-tekst"]
     },
-    { overskrift: "O", felter: ["trommehinde", "tympanometri", "oeregang", "tragus", "bagoeret", "objektivt-tekst"] }
+    { overskrift: "O", felter: ["trommehinde", "tympanometri", "oeregang", "palpation", "objektivt-tekst"] }
   ],
 
   kilder: [
@@ -311,6 +308,15 @@ export const oere: Region = {
       sidstTjekket: "2026-12-14"
     },
     {
+      id: "lh-oerevoks",
+      udgiver: "Lægehåndbogen",
+      dansk: true,
+      titel: "Ørevoks",
+      aar: 2024,
+      url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/oere-naese-hals/tilstande-og-sygdomme/ydre-oere-og-oeregang/oerevoks/",
+      sidstTjekket: "2026-12-14"
+    },
+    {
       id: "lh-oeresmerter",
       udgiver: "Lægehåndbogen",
       dansk: true,
@@ -334,18 +340,17 @@ export const oere: Region = {
     {
       id: "flag-mastoiditis",
       tekst:
-        "Mulig mastoiditis: ømhed, rødme og hævelse bag øret, evt. fluktuation og stritøre; feber, evt. øreflåd. Halvdelen af tilfældene er under 15 mdr. Antibiotika kan maskere forløbet.",
+        "Mulig mastoiditis: ømhed, rødme og hævelse bag øret, evt. fluktuation og stritøre; feber, evt. øreflåd. Halvdelen er under 15 mdr. Antibiotika kan maskere forløbet.",
       handling: "Akut henvisning til sygehus mhp. vurdering ved øre-næse-halslæge.",
       kilder: ["lh-mastoiditis", "lh-aom"],
       status: "UDKAST",
-      fremhaevHvis: [[{ felt: "bagoeret", er: "ja" }]]
+      fremhaevHvis: [[{ felt: "palpation", er: "mastoid" }]]
     },
     {
       id: "flag-komplikation",
       tekst:
-        "Mulig komplikation til otitis media: labyrintitis (intens svimmelhed, nystagmus, kvalme, opkastning), facialisparese eller intrakraniel komplikation (feber, hovedpine, kvalme, meningeale tegn, ændret bevidsthed). Klart påvirket almentilstand: vurder alvorligere sygdom.",
-      handling:
-        "Labyrintitis: indlæggelse på ØNH-afdeling. Øvrige: henvisning ved mistanke om komplikation – Lægehåndbogen angiver ikke hastegrad.",
+        "Mulig komplikation til otitis media: labyrintitis (intens svimmelhed, nystagmus, opkastning), facialisparese, intrakraniel (hovedpine, meningeale tegn, ændret bevidsthed). Klart påvirket almentilstand: tænk alvorligere sygdom.",
+      handling: "Labyrintitis: indlæggelse på ØNH-afdeling. Øvrige: henvis ved mistanke – kilden angiver ikke hastegrad.",
       kilder: ["lh-aom", "lh-oeresmerter"],
       status: "UDKAST",
       fremhaevHvis: [
@@ -358,7 +363,7 @@ export const oere: Region = {
     {
       id: "flag-noe",
       tekst:
-        "Mulig nekrotiserende ekstern otit: stærke, dybe, ofte natlige smerter, evt. udstråling til kæbeled og tinding, granulationsvæv i øregangen, manglende effekt af behandling. Især ældre med diabetes eller immunsvækkelse.",
+        "Mulig nekrotiserende ekstern otit: dybe, ofte natlige smerter (evt. til kæbeled og tinding), granulationsvæv i øregangen, ingen effekt af behandling. Især ældre med diabetes eller immunsvækkelse.",
       handling: "Akut henvisning til øre-næse-halslæge.",
       kilder: ["lh-ekstern-otit", "lh-noe", "lh-oeresmerter"],
       status: "UDKAST",
@@ -367,8 +372,8 @@ export const oere: Region = {
     {
       id: "flag-tumor",
       tekst:
-        "Mulig tumor i hoved-hals: øresmerter med dysfagi, synkesmerter, vægttab eller hæshed (især høj alder, stort tobaks- og/eller alkoholforbrug). Voksen med ensidig sekretorisk otitis: tumor i rhinopharynx skal udelukkes.",
-      handling: "Henvis til øre-næse-halslæge (MR af hoved-hals via ØNH-læge; nasal endoskopi ved ensidig SOM).",
+        "Mulig tumor i hoved-hals: øresmerter med dysfagi, synkesmerter, vægttab eller hæshed (høj alder, tobak, alkohol). Voksen med ensidig SOM: tumor i rhinopharynx skal udelukkes.",
+      handling: "Henvis til øre-næse-halslæge (MR via ØNH-læge; nasal endoskopi ved ensidig SOM).",
       kilder: ["lh-oeresmerter", "lh-som"],
       status: "UDKAST",
       fremhaevHvis: [
@@ -392,10 +397,10 @@ export const oere: Region = {
       id: "diff-aom",
       navn: "Akut otitis media",
       kendetegn: [
-        "Pludselige øresmerter, ofte med øvre luftvejsinfektion; feber ≥ 38,0 °C.",
-        "Fremhvælvet trommehinde; øreflåd tyder på perforation. Rød trommehinde uden fremhvælvning (gråd, feber, virus) er ikke AOM.",
-        "Tympanometri: B-kurve; normal bevægelighed gør AOM usandsynlig. CRP anbefales ikke.",
-        "Ca. 60 % er bedre inden for 1. døgn; antibiotika mindsker smerter dag 2–3 hos 1 af 20 (NNT 20)."
+        "Pludselige øresmerter, ofte med forkølelse; feber ≥ 38,0 °C.",
+        "Fremhvælvet trommehinde; øreflåd = perforation. Rød uden fremhvælvning (gråd, feber, virus) er ikke AOM.",
+        "Normal tympanometri gør AOM usandsynlig. CRP anbefales ikke.",
+        "60 % er bedre efter 1 døgn; antibiotika: NNT 20 for smerter dag 2–3."
       ],
       notat: "Akut otitis media.",
       foreneligHvis: [[{ felt: "trommehinde", er: "fremhvaelvet" }], [{ felt: "trommehinde", er: "perforation" }]],
@@ -406,9 +411,9 @@ export const oere: Region = {
       id: "diff-som",
       navn: "Sekretorisk otitis media",
       kendetegn: [
-        "Væske i mellemøret uden akut infektion; ca. 20 % af AOM efterfølges af SOM.",
-        "Trommehinde retraheret og mat, gullig eller lysegrå; tympanometri oftest flad B-kurve.",
-        "Spontan remission hos ca. 80 %, hos de fleste inden for ca. 3 mdr."
+        "Væske i mellemøret uden akut infektion; følger ca. 20 % af AOM.",
+        "Mat, retraheret, gullig/lysegrå trommehinde; oftest B-kurve.",
+        "Svinder spontant hos ca. 80 %, de fleste inden for 3 mdr."
       ],
       notat: "Sekretorisk otitis media.",
       foreneligHvis: [[{ felt: "trommehinde", er: "mat" }]],
@@ -419,9 +424,9 @@ export const oere: Region = {
       id: "diff-myringitis",
       navn: "Myringitis",
       kendetegn: [
-        "Injiceret, men normalstillet og bevægelig trommehinde; evt. væskefyldte blærer, indimellem med blodigt sekret.",
-        "Tympanometri normal – adskiller den fra AOM. Mildere symptomer, ingen væsentlig hørenedsættelse.",
-        "Mildt forløb; de fleste bliver raske spontant."
+        "Injiceret, men normalstillet og bevægelig trommehinde; evt. blærer, evt. blodigt sekret.",
+        "Normal tympanometri adskiller den fra AOM.",
+        "Mildt forløb; oftest spontan bedring."
       ],
       notat: "Myringitis.",
       foreneligHvis: [
@@ -438,12 +443,12 @@ export const oere: Region = {
       id: "diff-ekstern",
       navn: "Ekstern otit",
       kendetegn: [
-        "Øresmerter, ofte intense; kløe, fugtighed, evt. otoré; ømhed ved tragus og auricula.",
-        "Rød, hævet øregang, evt. serøst sekret; ømme lymfeknuder foran/bag øret.",
-        "Ofte forudgået af øregangseksem; vatpinde, fugt og ørepropper disponerer."
+        "Intense øresmerter, kløe, fugtighed, evt. otoré; ømhed ved tragus.",
+        "Rød, hævet øregang, evt. serøst sekret.",
+        "Disponeres af eksem, vatpinde, fugt og ørepropper."
       ],
       notat: "Ekstern otit.",
-      foreneligHvis: [[{ felt: "oeregang", er: "roedhaevet" }], [{ felt: "tragus", er: "ja" }]],
+      foreneligHvis: [[{ felt: "oeregang", er: "roedhaevet" }], [{ felt: "palpation", er: "tragus" }]],
       kilder: ["lh-ekstern-otit"],
       status: "UDKAST"
     },
@@ -451,19 +456,30 @@ export const oere: Region = {
       id: "diff-otomykose",
       navn: "Otomykose",
       kendetegn: [
-        "Svampeinfektion i øregangen; risikoen øges ved antibiotika/steroid-dråber ud over 7–10 døgn.",
-        "Behandles med antimykotisk creme i mindst 3 uger, helst under ØNH-lægens ledelse."
+        "Svampeinfektion i øregangen; risikoen øges ved øredråber ud over 7–10 døgn."
       ],
       notat: "Otomykose.",
       kilder: ["lh-ekstern-otit"],
       status: "UDKAST"
     },
     {
+      id: "diff-oerevoks",
+      navn: "Ørevoksprop",
+      kendetegn: [
+        "Pludselig hørenedsættelse (fx efter bad/svømning), propfornemmelse, evt. øresusen.",
+        "Vatpinde skubber vokset ind og danner prop."
+      ],
+      notat: "Ørevoksprop.",
+      foreneligHvis: [[{ felt: "oeregang", er: "voks" }]],
+      kilder: ["lh-oerevoks"],
+      status: "UDKAST"
+    },
+    {
       id: "diff-refereret",
       navn: "Refererede øresmerter",
       kendetegn: [
-        "Normal otoskopi: tænk kæbeled (smerter/krepitation ved tale og tygning), tænder (især molarer i undermunden), svælg (faryngitis, tonsillitis).",
-        "Tumor ved tungebasis, tonsilleje eller hypofarynx: se Obs diagnoser."
+        "Normal øreundersøgelse: undersøg kæbeled, tænder, bihuler, svælg og strube.",
+        "Faryngitis kan give øresmerter som hovedgene, selvom øret er normalt."
       ],
       notat: "Refererede øresmerter.",
       foreneligHvis: [
@@ -483,7 +499,7 @@ export const oere: Region = {
     {
       id: "beh-afvent",
       tekst:
-        "Børn ≥ 6 mdr uden kriterier for antibiotika: afvent op til 3 døgn med smertebehandling. Ny kontakt, hvis symptomerne varer ud over 3 dage. En recept til senere brug kan mindske forbruget.",
+        "Børn ≥ 6 mdr uden antibiotikakriterier: afvent op til 3 døgn med smertebehandling; ny kontakt, hvis ikke bedre. Evt. recept til senere brug.",
       notat: "Afventende strategi med smertebehandling; ny kontakt, hvis ikke bedre efter 3 døgn.",
       gaelderFor: ["diff-aom"],
       forslagVed: ["diff-aom"],
@@ -574,7 +590,7 @@ export const oere: Region = {
     {
       id: "beh-aom-allergi-barn",
       tekst:
-        "Børn med penicillinallergi: clarithromycin oral suspension 15 mg/kg/døgn fordelt på 2 doser i 5 dage. Fra 40 kg kan roxithromycin 150 mg × 2 i 5 dage bruges (Region H).",
+        "Børn med penicillinallergi: clarithromycin 15 mg/kg/døgn fordelt på 2 doser i 5 dage. Fra 40 kg: roxithromycin 150 mg × 2 i 5 dage (Region H).",
       notat: "Penicillinallergi: clarithromycin 15 mg/kg/døgn fordelt på 2 doser i 5 dage.",
       gaelderFor: ["diff-aom"],
       forslagVed: ["diff-aom"],
@@ -721,7 +737,7 @@ export const oere: Region = {
     {
       id: "beh-draen",
       tekst:
-        "Børn > 6 mdr med dræn og øreflåd i over 3 dage, upåvirkede: øredråber frem for systemisk antibiotika, efter rensning af øregangen. Ciprofloxacin + fluocinolonacetonid 6–8 dråber × 2 dagligt i 7 dage eller ciprofloxacin + dexamethason 4 dråber × 2 dagligt i 7 dage.",
+        "Dræn og øreflåd > 3 dage, upåvirket barn > 6 mdr: rens øregangen, derefter ciprofloxacin + fluocinolon 6–8 dråber × 2 eller ciprofloxacin + dexamethason 4 dråber × 2, i 7 dage. Ikke systemisk antibiotika.",
       notat: "Ciprofloxacin/steroid-øredråber × 2 dagligt i 7 dage efter rensning af øregangen.",
       gaelderFor: ["diff-aom"],
       forslagVed: ["diff-aom"],
@@ -752,7 +768,7 @@ export const oere: Region = {
     {
       id: "beh-smerte",
       tekst:
-        "Smertebehandling: paracetamol (børn 50 mg/kg/døgn fordelt på 3–4 doser), evt. NSAID ved stærke smerter. Næsespray og næsedråber har ingen effekt på mellemøret.",
+        "Paracetamol (børn 50 mg/kg/døgn fordelt på 3–4 doser), evt. NSAID ved stærke smerter. Næsespray/-dråber virker ikke på mellemøret.",
       notat: "Smertebehandling med paracetamol, evt. NSAID.",
       gaelderFor: ["diff-aom", "diff-myringitis", "diff-ekstern"],
       forslagVed: ["diff-aom", "diff-myringitis", "diff-ekstern"],
@@ -762,7 +778,7 @@ export const oere: Region = {
     {
       id: "beh-sikkerhedsnet",
       tekst:
-        "Sikkerhedsnet: informér om tegn på mastoiditis (rødme og hævelse bag øret, stritøre). Manglende effekt af antibiotika: kontrol inden for 48 timer (børn under 2 år) eller 72 timer (ældre børn).",
+        "Sikkerhedsnet: tegn på mastoiditis (rødme/hævelse bag øret, stritøre). Ingen effekt af antibiotika: kontrol inden 48 t (< 2 år) eller 72 t (ældre børn).",
       notat: "Sikkerhedsnet: kontakt ved rødme/hævelse bag øret eller manglende bedring.",
       gaelderFor: ["diff-aom"],
       forslagVed: ["diff-aom"],
@@ -771,7 +787,7 @@ export const oere: Region = {
     },
     {
       id: "beh-kontrol-8-uger",
-      tekst: "Børn: kontrol med otoskopi og tympanometri efter ca. 8 uger (med eller uden antibiotika) for at udelukke sekretorisk otitis.",
+      tekst: "Børn: otoskopi og tympanometri efter ca. 8 uger (med eller uden antibiotika) for at udelukke SOM.",
       notat: "Kontrol med otoskopi og tympanometri om ca. 8 uger.",
       gaelderFor: ["diff-aom"],
       forslagVed: ["diff-aom"],
@@ -786,7 +802,7 @@ export const oere: Region = {
     {
       id: "beh-som",
       tekst:
-        "Observation i ca. 3 mdr med otoskopi og tympanometri hver 4.–6. uge. Antibiotika har ingen plads; nasal steroid og næsedråber har ingen dokumenteret effekt på SOM. Autoinflation (Valsalva, Otovent) kan forsøges.",
+        "Observation ca. 3 mdr; otoskopi og tympanometri hver 4.–6. uge. Ingen antibiotika; næsesteroid og næsedråber virker ikke på SOM. Autoinflation (Valsalva, Otovent) kan forsøges.",
       notat: "Observation; kontrol med otoskopi og tympanometri om 4–6 uger.",
       gaelderFor: ["diff-som"],
       forslagVed: ["diff-som"],
@@ -796,7 +812,7 @@ export const oere: Region = {
     {
       id: "beh-myringitis",
       tekst:
-        "Smertelindring er oftest nok. Antibiotika kun, hvis tilstanden udvikler sig til AOM; evt. recept med besked om først at starte, hvis symptomerne tiltager eller smerterne varer ud over 2–3 dage.",
+        "Smertelindring. Antibiotika kun ved udvikling til AOM; evt. recept til start, hvis tiltagende eller smerter ud over 2–3 dage.",
       notat: "Ingen antibiotika; ny kontakt, hvis tiltagende eller smerter ud over 2–3 dage.",
       gaelderFor: ["diff-myringitis"],
       forslagVed: ["diff-myringitis"],
@@ -805,7 +821,7 @@ export const oere: Region = {
     },
     {
       id: "beh-ekstern-rens",
-      tekst: "Rensning af øregangen: sug foretrækkes. Alternativt skylning med eddikevand (1:3) – ikke ved trommehindeperforation.",
+      tekst: "Rens øregangen: sug, ellers skylning med eddikevand 1:3 (ikke ved perforation).",
       notat: "Øregangen renset.",
       gaelderFor: ["diff-ekstern"],
       forslagVed: ["diff-ekstern"],
@@ -815,7 +831,7 @@ export const oere: Region = {
     {
       id: "beh-ekstern-draaber",
       tekst:
-        "Øredråber med antibiotika og kortikosteroid × 2 dagligt i 1 uge, højst 7–10 døgn (længere øger risikoen for svamp). Ciprofloxacin-dråber er effektive; undgå Ciflox (efterlader en sej hvid hinde). Perforeret trommehinde: ciprofloxacin/steroid-dråber. Systemisk antibiotika kun i meget svære tilfælde, i samarbejde med ØNH-speciallæge.",
+        "Antibiotika + steroid-øredråber × 2 dagligt i 1 uge (højst 7–10 døgn: svamperisiko). Ciprofloxacin er effektivt; undgå Ciflox (hvid hinde). Perforation: ciprofloxacin/steroid. Systemisk antibiotika kun i svære tilfælde, med ØNH-læge.",
       notat: "Antibiotika/steroid-øredråber × 2 dagligt i 1 uge.",
       gaelderFor: ["diff-ekstern"],
       forslagVed: ["diff-ekstern"],
@@ -825,7 +841,7 @@ export const oere: Region = {
     {
       id: "beh-ekstern-raad",
       tekst:
-        "Råd: undgå vatpinde, ørepropper og langvarig brug af in-ear høretelefoner; hold øret tørt og undgå svømning, til det er i ro. Efter vandkontakt: eddikevand eller sure øredråber (Otinova). Revurdér diagnosen, hvis ikke bedre inden for 7 døgn.",
+        "Undgå vatpinde, ørepropper og in-ear; hold øret tørt, ingen svømning. Efter vandkontakt: eddikevand eller sure dråber (Otinova). Ikke bedre efter 7 døgn: revurdér diagnosen.",
       notat: "Råd om at holde øret tørt og undgå vatpinde; ny vurdering, hvis ikke bedre inden for 7 døgn.",
       gaelderFor: ["diff-ekstern"],
       forslagVed: ["diff-ekstern"],
@@ -833,9 +849,19 @@ export const oere: Region = {
       status: "UDKAST"
     },
     {
+      id: "beh-oerevoks",
+      tekst:
+        "Blødgør med madolie/babyolie et par dage (apotekets dråber er ikke bedre), derefter skylning. Skyl ikke ved mistanke om perforation, tidligere otitis eller opereret øre; ses trommehinden ikke: tympanometri først. Undgå vatpinde.",
+      notat: "Madolie/babyolie i øregangen et par dage, derefter skylning. Råd om at undgå vatpinde.",
+      gaelderFor: ["diff-oerevoks"],
+      forslagVed: ["diff-oerevoks"],
+      kilder: ["lh-oerevoks"],
+      status: "UDKAST"
+    },
+    {
       id: "beh-otomykose",
       tekst:
-        "Antimykotisk creme i mindst 3 uger, helst under ØNH-lægens ledelse (fx meche med clotrimazol- eller miconazolholdig creme).",
+        "Antimykotisk creme (clotrimazol/miconazol) i mindst 3 uger, helst via ØNH-læge.",
       notat: "Antimykotisk creme i øregangen i mindst 3 uger.",
       gaelderFor: ["diff-otomykose"],
       forslagVed: ["diff-otomykose"],
@@ -853,7 +879,7 @@ export const oere: Region = {
       gyldighed: "national",
       gaelderFor: ["diff-aom"],
       forslagVed: ["diff-aom"],
-      foreslaaHvis: [[{ felt: "bagoeret", er: "ja" }]],
+      foreslaaHvis: [[{ felt: "palpation", er: "mastoid" }]],
       notat: "Henvist akut til ØNH-afdeling mhp. mastoiditis.",
       kilder: ["lh-mastoiditis", "lh-aom"],
       status: "UDKAST"
@@ -862,7 +888,7 @@ export const oere: Region = {
       id: "hen-noe",
       til: "Øre-næse-halslæge (akut)",
       kriterier:
-        "Mistanke om nekrotiserende ekstern otit (dybe, natlige smerter, granulationsvæv, manglende effekt; især ældre, diabetes, immunsvækkelse). Lægehåndbogen nævner Hb, CRP, L+D, glukose, kreatinin og dyrkning af øresekret i almen praksis.",
+        "Mistanke om nekrotiserende ekstern otit. LH: Hb, CRP, L+D, glukose, kreatinin og dyrkning af øresekret i almen praksis.",
       hast: "akut",
       gyldighed: "national",
       gaelderFor: ["diff-ekstern"],
@@ -886,7 +912,7 @@ export const oere: Region = {
       id: "hen-oenh-ekstern",
       til: "Privatpraktiserende øre-næse-halslæge",
       kriterier:
-        "Øregangen så hævet, at dråber ikke kan virke (oprensning og meche), ingen effekt efter 2–3 døgn, alment påvirket, otomykose eller perforeret trommehinde. Lavere tærskel ved diabetes og immunsvækkelse. Sikringsgruppe 1 kræver ikke henvisning.",
+        "Øregang for hævet til dråber (meche), ingen effekt efter 2–3 døgn, alment påvirket, otomykose, perforation. Lavere tærskel ved diabetes/immunsvækkelse. Sikringsgruppe 1: ingen henvisning nødvendig.",
       gyldighed: "national",
       gaelderFor: ["diff-ekstern", "diff-otomykose"],
       forslagVed: ["diff-ekstern", "diff-otomykose"],
@@ -899,7 +925,7 @@ export const oere: Region = {
       id: "hen-oenh-aom",
       til: "Privatpraktiserende øre-næse-halslæge",
       kriterier:
-        "Recidiverende AOM, usikker diagnose, øreflåd > 5–7 dage uden respons, manglende bedring efter skift af antibiotikum, udtalte smerter trods analgetika, tidligere komplikationer eller øreopereret, risikobørn. Dræn overvejes ved recidiverende AOM. Sikringsgruppe 1 kræver ikke henvisning.",
+        "Recidiverende AOM (dræn?), usikker diagnose, øreflåd > 5–7 dage trods behandling, svigt efter skift af antibiotikum, udtalte smerter, øreopereret/tidligere komplikation, risikobørn. Sikringsgruppe 1: ingen henvisning nødvendig.",
       hast: "elektiv",
       gyldighed: "national",
       gaelderFor: ["diff-aom"],
@@ -918,7 +944,7 @@ export const oere: Region = {
       id: "hen-oenh-som",
       til: "Privatpraktiserende øre-næse-halslæge",
       kriterier:
-        "Sekretorisk otitis > 3 mdr (tidligere ved trivselsproblemer), ikke-alderssvarende tale- og sprogudvikling, gentagne AOM, voksne med ensidig SOM (rhinopharynx skal undersøges). Dræn overvejes ved persisterende SOM med hørenedsættelse efter ≥ 3 mdr. Sikringsgruppe 1 kræver ikke henvisning.",
+        "SOM > 3 mdr (tidligere ved trivselsproblemer; dræn?), forsinket tale/sprog, gentagne AOM, voksen med ensidig SOM. Sikringsgruppe 1: ingen henvisning nødvendig.",
       hast: "elektiv",
       gyldighed: "national",
       gaelderFor: ["diff-som"],
@@ -943,13 +969,24 @@ export const oere: Region = {
       id: "hen-oenh-smerter",
       til: "Privatpraktiserende øre-næse-halslæge",
       kriterier:
-        "Stærke øresmerter uden forklaring, eller mistanke om tumor (dysfagi, synkesmerter, vægttab, hæshed): MR af hoved-hals via ØNH-læge. Sikringsgruppe 1 kræver ikke henvisning.",
+        "Stærke uforklarede øresmerter eller mistanke om tumor (MR via ØNH-læge). Sikringsgruppe 1: ingen henvisning nødvendig.",
       gyldighed: "national",
       gaelderFor: ["diff-refereret"],
       forslagVed: ["diff-refereret"],
       foreslaaHvis: [[{ felt: "roedeflag", er: "tumor" }]],
       notat: "Henvist til ØNH-speciallæge mhp. uafklarede øresmerter.",
       kilder: ["lh-oeresmerter", "sundhed-sikringsgrupper"],
+      status: "UDKAST"
+    },
+    {
+      id: "hen-oenh-voks",
+      til: "Privatpraktiserende øre-næse-halslæge",
+      kriterier:
+        "Ørevoks: fjernelse lykkes ikke, perforation eller trommehindeatrofi, symptomer trods fjernelse. Akut ved smerter under skylning. Sikringsgruppe 1: ingen henvisning nødvendig.",
+      gyldighed: "national",
+      gaelderFor: ["diff-oerevoks"],
+      notat: "Henvist til ØNH-speciallæge mhp. fjernelse af ørevoks.",
+      kilder: ["lh-oerevoks", "sundhed-sikringsgrupper"],
       status: "UDKAST"
     }
   ]
