@@ -11,7 +11,7 @@ import { scoreNotat, scoreTekst, taelScore } from "./score";
 
 const score = bihuler.score!;
 const tekst = (svar: Svar) => scoreTekst(score, taelScore(score, synligeSvar(bihuler, svar)));
-const intet: Svar = { symptomer: ["stoppet"], forloeb: "nej", feber: "nej", crp: "under50" };
+const intet: Svar = { symptomer: ["stoppet"], feber: "nej", crp: "under50" };
 
 describe("bakterielle kriterier (bihuler)", () => {
   const TABEL: { navn: string; svar: Svar; forventet: string; komplet: boolean }[] = [
@@ -19,7 +19,7 @@ describe("bakterielle kriterier (bihuler)", () => {
     { navn: "alle besvaret, ingen kriterier", svar: intet, forventet: "Bakterielle kriterier 0", komplet: true },
     {
       navn: "flåd, smerte og tofaset",
-      svar: { ...intet, symptomer: ["misfarvet", "smerte"], forloeb: "ja" },
+      svar: { ...intet, symptomer: ["misfarvet", "smerte", "tofaset"] },
       forventet: "Bakterielle kriterier 3",
       komplet: true
     },
@@ -31,12 +31,12 @@ describe("bakterielle kriterier (bihuler)", () => {
     },
     {
       navn: "alle fem",
-      svar: { symptomer: ["misfarvet", "smerte"], forloeb: "ja", feber: "over38", crp: "over50" },
+      svar: { symptomer: ["misfarvet", "smerte", "tofaset"], feber: "over38", crp: "over50" },
       forventet: "Bakterielle kriterier 5",
       komplet: true
     },
     { navn: "CRP ikke målt giver intet point, men er vurderet", svar: { ...intet, crp: "ikke" }, forventet: "Bakterielle kriterier 0", komplet: true },
-    { navn: "CRP mangler: ikke komplet", svar: { symptomer: ["stoppet"], forloeb: "nej", feber: "nej" }, forventet: "Bakterielle kriterier 0", komplet: false }
+    { navn: "CRP mangler: ikke komplet", svar: { symptomer: ["stoppet"], feber: "nej" }, forventet: "Bakterielle kriterier 0", komplet: false }
   ];
   for (const { navn, svar, forventet, komplet } of TABEL) {
     it(navn, () => {
@@ -52,7 +52,7 @@ describe("bakterielle kriterier (bihuler)", () => {
   });
 
   it("står i O:, når alle fem er vurderet", () => {
-    expect(bygNotat(bihuler, { ...intet, forloeb: "ja" })).toMatch(/^O: .*Bakterielle kriterier 1\.$/m);
+    expect(bygNotat(bihuler, { ...intet, symptomer: ["tofaset"] })).toMatch(/^O: .*Bakterielle kriterier 1\.$/m);
   });
 });
 
@@ -76,6 +76,11 @@ describe("bihuler: antibiotikaforslag", () => {
       expect(ab(svar)).toEqual(forventet);
     });
   }
+
+  it("færre felter: tofaset forløb er et symptomvalg, og der er intet separat fundfelt", () => {
+    const felter = bihuler.grupper.flatMap((g) => g.felter).map((f) => f.id);
+    expect(felter).toEqual(["patient", "varighed", "symptomer", "feber", "episode", "allergi", "roedeflag", "anamnese-tekst", "crp", "objektivt-tekst"]);
+  });
 
   it("viral rhinosinuitis: aldrig antibiotika, men symptomatisk og sikkerhedsnet", () => {
     const { forslag } = planForslag(bihuler, { patient: "voksen", allergi: "nej", episode: "foerste" }, ["diff-viral"]);
@@ -112,8 +117,8 @@ describe("bihuler: akut bakteriel fremhæves ved mindst 3 af 5", () => {
   const bakteriel = (svar: Svar) => foreneligeDiagnoser(bihuler, svar).some((d) => d.id === "diff-bakteriel");
   it("to kriterier: ikke fremhævet; tre: fremhævet", () => {
     expect(bakteriel({ symptomer: ["misfarvet", "smerte"] })).toBe(false);
-    expect(bakteriel({ symptomer: ["misfarvet", "smerte"], forloeb: "ja" })).toBe(true);
+    expect(bakteriel({ symptomer: ["misfarvet", "smerte", "tofaset"] })).toBe(true);
     expect(bakteriel({ symptomer: ["misfarvet"], feber: "38", crp: "over50" })).toBe(true);
-    expect(bakteriel({ feber: "over38", crp: "over50", forloeb: "ja" })).toBe(true);
+    expect(bakteriel({ feber: "over38", crp: "over50", symptomer: ["tofaset"] })).toBe(true);
   });
 });

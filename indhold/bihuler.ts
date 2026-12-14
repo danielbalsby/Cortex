@@ -55,28 +55,19 @@ export const bihuler: Region = {
           ]
         },
         {
-          // Flervalg: misfarvet flåd og stærk lokal smerte er to af de fem kriterier for bakteriel infektion.
+          // Flervalg: misfarvet flåd, stærk lokal smerte og tofaset forløb er tre af de fem kriterier for bakteriel infektion.
           id: "symptomer",
           label: "Symptomer",
           type: "flere",
           hjaelp:
-            "Bakteriel infektion ved mindst 3 af: misfarvet flåd (ofte ensidigt), stærk lokal smerte (ofte ensidig), feber, CRP ≥ 50, tofaset forløb (DSAM 2024, Region H 2025, Lægehåndbogen 2026). Dårlig lugt/smag og ensidige symptomer: tænk odontogen årsag (LH 2026)",
+            "Bakteriel ved ≥ 3 af: misfarvet flåd, stærk lokal smerte, tofaset forløb (forværring efter bedring), feber, CRP ≥ 50 (DSAM 2024, Region H 2025, LH 2026). Dårlig lugt/smag: tænk odontogen (LH 2026)",
           valg: [
             { id: "stoppet", label: "Tilstoppet næse", notat: "Tilstoppet næse." },
             { id: "misfarvet", label: "Misfarvet flåd", notat: "Misfarvet næseflåd." },
             { id: "smerte", label: "Stærk lokal smerte", notat: "Stærk lokal smerte over bihule." },
             { id: "lugtesans", label: "Nedsat lugtesans", notat: "Nedsat lugtesans." },
+            { id: "tofaset", label: "Tofaset forløb", notat: "Tofaset forløb med forværring efter bedring." },
             { id: "lugtsmag", label: "Dårlig lugt/smag", notat: "Dårlig lugt eller smag." }
-          ]
-        },
-        {
-          id: "forloeb",
-          label: "Tofaset forløb",
-          type: "enkelt",
-          hjaelp: "Forværring efter initial bedring – et af de fem kriterier (DSAM 2024, Region H 2025, Lægehåndbogen 2026)",
-          valg: [
-            { id: "nej", label: "Nej", notat: "Ikke tofaset forløb." },
-            { id: "ja", label: "Ja", notat: "Tofaset forløb med forværring efter initial bedring." }
           ]
         },
         {
@@ -121,11 +112,11 @@ export const bihuler: Region = {
               alene: true,
               notat: "Ingen synsforstyrrelser, hævelse om øje/ansigt, voldsom hovedpine, neurologiske udfald, ensidig stenose eller blodigt sekret."
             },
-            { id: "oeje", label: "Hævelse/rødme om øje/ansigt", notat: "Rødme eller hævelse omkring øje eller i ansigtet." },
-            { id: "syn", label: "Synsforstyrrelse/dobbeltsyn", notat: "Synsforstyrrelser eller dobbeltsyn." },
-            { id: "hovedpine", label: "Voldsom frontal hovedpine", notat: "Voldsom frontal hovedpine." },
-            { id: "neuro", label: "Sløv/neurologisk udfald", notat: "Nedsat bevidsthed eller neurologiske udfald." },
-            { id: "ensidig", label: "Ensidig stenose/blodigt sekret", notat: "Ensidig næsestenose eller blodigt sekret." }
+            { id: "oeje", label: "Hævelse om øje/ansigt", notat: "Rødme eller hævelse omkring øje eller i ansigtet." },
+            { id: "syn", label: "Synsforstyrrelse", notat: "Synsforstyrrelser eller dobbeltsyn." },
+            { id: "hovedpine", label: "Voldsom hovedpine", notat: "Voldsom frontal hovedpine." },
+            { id: "neuro", label: "Sløv/neuro-udfald", notat: "Nedsat bevidsthed eller neurologiske udfald." },
+            { id: "ensidig", label: "Ensidig stenose/blod", notat: "Ensidig næsestenose eller blodigt sekret." }
           ]
         },
         {
@@ -140,17 +131,6 @@ export const bihuler: Region = {
       id: "objektivt",
       titel: "Objektivt",
       felter: [
-        {
-          id: "fund",
-          label: "Fund",
-          type: "flere",
-          valg: [
-            { id: "upaafaldende", label: "Upåfaldende", alene: true, notat: "Upåfaldende næse og ansigt." },
-            { id: "pus", label: "Pus i næsen", notat: "Purulent sekret i næsen." },
-            { id: "oemhed", label: "Ømhed over bihule", notat: "Ømhed over bihule." },
-            { id: "tand", label: "Tandfokus", notat: "Mistanke om tandfokus." }
-          ]
-        },
         {
           id: "crp",
           label: "CRP",
@@ -174,8 +154,8 @@ export const bihuler: Region = {
   ],
 
   notat: [
-    { overskrift: "S", felter: ["varighed", "symptomer", "forloeb", "feber", "episode", "allergi", "roedeflag", "anamnese-tekst"] },
-    { overskrift: "O", felter: ["fund", "crp", "objektivt-tekst"] }
+    { overskrift: "S", felter: ["varighed", "symptomer", "feber", "episode", "allergi", "roedeflag", "anamnese-tekst"] },
+    { overskrift: "O", felter: ["crp", "objektivt-tekst"] }
   ],
 
   kilder: [
@@ -260,7 +240,7 @@ export const bihuler: Region = {
           { label: "Stærk lokal smerte", felt: "symptomer", hvis: [[{ felt: "symptomer", er: "smerte" }]] },
           { label: "Feber", felt: "feber", hvis: [[{ felt: "feber", er: "38" }], [{ felt: "feber", er: "over38" }]] },
           { label: "CRP ≥ 50", felt: "crp", hvis: [[{ felt: "crp", er: "over50" }]] },
-          { label: "Tofaset forløb", felt: "forloeb", hvis: [[{ felt: "forloeb", er: "ja" }]] }
+          { label: "Tofaset forløb", felt: "symptomer", hvis: [[{ felt: "symptomer", er: "tofaset" }]] }
         ]
       },
       {
@@ -272,16 +252,16 @@ export const bihuler: Region = {
           { label: "Stærk lokal smerte", felt: "symptomer", hvis: [[{ felt: "symptomer", er: "smerte" }]] },
           { label: "Feber", felt: "feber", hvis: [[{ felt: "feber", er: "over38" }]] },
           { label: "CRP ≥ 50", felt: "crp", hvis: [[{ felt: "crp", er: "over50" }]] },
-          { label: "Tofaset forløb", felt: "forloeb", hvis: [[{ felt: "forloeb", er: "ja" }]] }
+          { label: "Tofaset forløb", felt: "symptomer", hvis: [[{ felt: "symptomer", er: "tofaset" }]] }
         ]
       }
     ],
     trin: [
-      { fra: 0, til: 2, tekst: "0–2 af 5: under de 3 kriterier, der støtter bakteriel infektion. CRP kan supplere ved tvivl (LH)." },
+      { fra: 0, til: 2, tekst: "0–2: ikke kriterier for bakteriel infektion. CRP kan supplere ved tvivl (LH)." },
       {
         fra: 3,
         til: 5,
-        tekst: "3–5 af 5: støtter bakteriel infektion. Størst gavn af antibiotika ved vedvarende symptomer eller forværring efter 5–10 dage (DSAM)."
+        tekst: "3–5: støtter bakteriel infektion. Antibiotika gavner mest ved vedvarende symptomer eller forværring efter 5–10 dage (DSAM)."
       }
     ],
     kilder: ["dsam-luftveje-bihuler", "rh-antibiotika-bihuler", "lh-bihulebetaendelse"],
@@ -297,8 +277,8 @@ export const bihuler: Region = {
     {
       id: "flag-orbital",
       tekst:
-        "Mulig orbital eller ossøs komplikation (orbital cellulitis/absces, Pott's puffy tumor): rødme eller hævelse omkring øje eller i ansigt/pande, synsforstyrrelser, dobbeltsyn. Kan give blindhed.",
-      handling: "Akut henvisning til ØNH-afdeling: kræver øjeblikkelig undersøgelse og behandling.",
+        "Mulig orbital eller ossøs komplikation: rødme eller hævelse om øje, ansigt eller pande, synsforstyrrelser, dobbeltsyn. Kan give blindhed.",
+      handling: "Akut til ØNH-afdeling (øjeblikkelig undersøgelse og behandling).",
       kilder: ["dsam-luftveje-bihuler", "lh-bihulebetaendelse", "ugeskr-rhinosinuitis"],
       status: "UDKAST",
       fremhaevHvis: [[{ felt: "roedeflag", er: "oeje" }], [{ felt: "roedeflag", er: "syn" }]]
@@ -306,8 +286,8 @@ export const bihuler: Region = {
     {
       id: "flag-intrakraniel",
       tekst:
-        "Mulig intrakraniel komplikation (meningitis, epidural- eller hjerneabsces): voldsom frontal hovedpine, nedsat bevidsthed, neurologiske udfald. Antibiotika forebygger ikke komplikationer.",
-      handling: "Akut henvisning til ØNH-afdeling.",
+        "Mulig intrakraniel komplikation (meningitis, absces): voldsom frontal hovedpine, nedsat bevidsthed, neurologiske udfald.",
+      handling: "Akut til ØNH-afdeling.",
       kilder: ["dsam-luftveje-bihuler", "lh-bihulebetaendelse", "ugeskr-rhinosinuitis"],
       status: "UDKAST",
       fremhaevHvis: [[{ felt: "roedeflag", er: "hovedpine" }], [{ felt: "roedeflag", er: "neuro" }]]
@@ -315,8 +295,8 @@ export const bihuler: Region = {
     {
       id: "flag-cancer",
       tekst:
-        "Mulig næse-/bihulecancer: ensidig næsestenose, purulent eller blodigt sekret, ansigts- eller orbitasmerter, nedsat sensibilitet i trigeminusområdet, dobbeltsyn, hævelse i kind, gane eller øjenlåg. Træstøv og rygning øger risikoen.",
-      handling: "Akut henvisning til øre-næse-halslæge i kræftpakkeforløb for hoved-halskræft.",
+        "Mulig næse-/bihulecancer: ensidig næsestenose, blodigt eller purulent sekret, ansigts-/orbitasmerter, nedsat trigeminussensibilitet, hævelse i kind eller gane. Risiko: træstøv, rygning.",
+      handling: "Akut til øre-næse-halslæge i kræftpakke for hoved-halskræft.",
       kilder: ["lh-naese-bihulecancer"],
       status: "UDKAST",
       fremhaevHvis: [[{ felt: "roedeflag", er: "ensidig" }]]
@@ -327,7 +307,7 @@ export const bihuler: Region = {
     {
       id: "diff-viral",
       navn: "Viral rhinosinuitis (forkølelse)",
-      kendetegn: ["Symptomer under 10 dage.", "Langt de fleste akutte tilfælde skyldes virus."],
+      kendetegn: ["Under 10 dage. Langt de fleste tilfælde."],
       notat: "Viral rhinosinuitis.",
       foreneligHvis: [[{ felt: "varighed", er: "under10" }]],
       kilder: ["dsam-luftveje-bihuler", "lh-bihulebetaendelse", "rh-antibiotika-bihuler"],
@@ -336,10 +316,7 @@ export const bihuler: Region = {
     {
       id: "diff-postviral",
       navn: "Postviral rhinosinuitis",
-      kendetegn: [
-        "Symptomer over 10 dage og under 12 uger; diagnosticeres normalt ikke før 10 dage, medmindre markant forværring.",
-        "Bakteriel infektion udvikles hos 0,5–2 %."
-      ],
+      kendetegn: ["10 dage–12 uger (før 10 dage kun ved markant forværring).", "Kun 0,5–2 % bliver bakterielle."],
       notat: "Postviral rhinosinuitis.",
       foreneligHvis: [[{ felt: "varighed", er: "mellem" }]],
       kilder: ["dsam-luftveje-bihuler", "lh-bihulebetaendelse"],
@@ -349,8 +326,8 @@ export const bihuler: Region = {
       id: "diff-bakteriel",
       navn: "Akut bakteriel rhinosinuitis",
       kendetegn: [
-        "Mindst 3 af 5: misfarvet flåd (ofte ensidigt), stærk lokal smerte (ofte ensidig), feber, CRP ≥ 50, tofaset forløb.",
-        "Tidligere bihulebetændelse øger ikke sandsynligheden for aktuel bakteriel infektion (DSAM)."
+        "≥ 3 af 5: misfarvet flåd, stærk lokal smerte (ofte ensidig), tofaset forløb, feber, CRP ≥ 50.",
+        "Antibiotika gavner mest ved vedvarende symptomer eller forværring efter 5–10 dage. NNT 19; forebygger ikke komplikationer."
       ],
       notat: "Akut bakteriel rhinosinuitis.",
       // Mindst 3 af de 5 kriterier (samme kriterier som scoren; feber efter begge tærskler). Kun fremhævning.
@@ -358,39 +335,41 @@ export const bihuler: Region = {
         [{ felt: "symptomer", er: "misfarvet" }, { felt: "symptomer", er: "smerte" }, { felt: "feber", er: "38" }],
         [{ felt: "symptomer", er: "misfarvet" }, { felt: "symptomer", er: "smerte" }, { felt: "feber", er: "over38" }],
         [{ felt: "symptomer", er: "misfarvet" }, { felt: "symptomer", er: "smerte" }, { felt: "crp", er: "over50" }],
-        [{ felt: "symptomer", er: "misfarvet" }, { felt: "symptomer", er: "smerte" }, { felt: "forloeb", er: "ja" }],
+        [{ felt: "symptomer", er: "misfarvet" }, { felt: "symptomer", er: "smerte" }, { felt: "symptomer", er: "tofaset" }],
         [{ felt: "symptomer", er: "misfarvet" }, { felt: "feber", er: "38" }, { felt: "crp", er: "over50" }],
         [{ felt: "symptomer", er: "misfarvet" }, { felt: "feber", er: "over38" }, { felt: "crp", er: "over50" }],
-        [{ felt: "symptomer", er: "misfarvet" }, { felt: "feber", er: "38" }, { felt: "forloeb", er: "ja" }],
-        [{ felt: "symptomer", er: "misfarvet" }, { felt: "feber", er: "over38" }, { felt: "forloeb", er: "ja" }],
-        [{ felt: "symptomer", er: "misfarvet" }, { felt: "crp", er: "over50" }, { felt: "forloeb", er: "ja" }],
+        [{ felt: "symptomer", er: "misfarvet" }, { felt: "feber", er: "38" }, { felt: "symptomer", er: "tofaset" }],
+        [{ felt: "symptomer", er: "misfarvet" }, { felt: "feber", er: "over38" }, { felt: "symptomer", er: "tofaset" }],
+        [{ felt: "symptomer", er: "misfarvet" }, { felt: "crp", er: "over50" }, { felt: "symptomer", er: "tofaset" }],
         [{ felt: "symptomer", er: "smerte" }, { felt: "feber", er: "38" }, { felt: "crp", er: "over50" }],
         [{ felt: "symptomer", er: "smerte" }, { felt: "feber", er: "over38" }, { felt: "crp", er: "over50" }],
-        [{ felt: "symptomer", er: "smerte" }, { felt: "feber", er: "38" }, { felt: "forloeb", er: "ja" }],
-        [{ felt: "symptomer", er: "smerte" }, { felt: "feber", er: "over38" }, { felt: "forloeb", er: "ja" }],
-        [{ felt: "symptomer", er: "smerte" }, { felt: "crp", er: "over50" }, { felt: "forloeb", er: "ja" }],
-        [{ felt: "feber", er: "38" }, { felt: "crp", er: "over50" }, { felt: "forloeb", er: "ja" }],
-        [{ felt: "feber", er: "over38" }, { felt: "crp", er: "over50" }, { felt: "forloeb", er: "ja" }]
+        [{ felt: "symptomer", er: "smerte" }, { felt: "feber", er: "38" }, { felt: "symptomer", er: "tofaset" }],
+        [{ felt: "symptomer", er: "smerte" }, { felt: "feber", er: "over38" }, { felt: "symptomer", er: "tofaset" }],
+        [{ felt: "symptomer", er: "smerte" }, { felt: "crp", er: "over50" }, { felt: "symptomer", er: "tofaset" }],
+        [{ felt: "feber", er: "38" }, { felt: "crp", er: "over50" }, { felt: "symptomer", er: "tofaset" }],
+        [{ felt: "feber", er: "over38" }, { felt: "crp", er: "over50" }, { felt: "symptomer", er: "tofaset" }]
       ],
       kilder: ["dsam-luftveje-bihuler", "rh-antibiotika-bihuler", "lh-bihulebetaendelse", "ugeskr-rhinosinuitis"],
-      status: "UDKAST"
+      status: "UDKAST",
+      konflikt: {
+        beskrivelse:
+          "Indikation for antibiotika: DSAM 2024 og Region Hovedstaden 2025 – ≥ 3 af de 5 kriterier. Lægehåndbogen 2026 – også > 10 dage uden bedring, høj feber, udtalte ensidige smerter, påvirket almentilstand eller mistanke om komplikation. Ugeskr Læger 2025 – svære eller langvarige (> 10 dage) tilfælde.",
+        kilder: ["dsam-luftveje-bihuler", "rh-antibiotika-bihuler", "lh-bihulebetaendelse", "ugeskr-rhinosinuitis"]
+      }
     },
     {
       id: "diff-odontogen",
       navn: "Odontogen rhinosinuitis",
       kendetegn: ["Ensidige symptomer med dårlig lugt eller smag.", "Luftvejssymptomer kan mangle."],
       notat: "Mulig odontogen rhinosinuitis.",
-      foreneligHvis: [[{ felt: "symptomer", er: "lugtsmag" }], [{ felt: "fund", er: "tand" }]],
+      foreneligHvis: [[{ felt: "symptomer", er: "lugtsmag" }]],
       kilder: ["lh-bihulebetaendelse"],
       status: "UDKAST"
     },
     {
       id: "diff-kronisk",
       navn: "Kronisk rhinosinuitis",
-      kendetegn: [
-        "Mindst 12 uger, mindst 2 symptomer: tilstoppet næse eller flåd + ansigtstryk/-smerter eller nedsat lugtesans.",
-        "Diagnosen bekræftes ved endoskopi og/eller CT; polypper ses ved endoskopi."
-      ],
+      kendetegn: ["≥ 12 uger: stoppet næse eller flåd + ansigtstryk eller nedsat lugtesans.", "Bekræftes ved endoskopi og/eller CT."],
       notat: "Kronisk rhinosinuitis.",
       foreneligHvis: [[{ felt: "varighed", er: "over12" }]],
       kilder: ["lh-bihulebetaendelse-kronisk", "dsam-luftveje-bihuler"],
@@ -399,7 +378,7 @@ export const bihuler: Region = {
     {
       id: "diff-kompliceret",
       navn: "Kompliceret rhinosinuitis (orbital, ossøs, intrakraniel)",
-      kendetegn: ["Yderst sjælden.", "Faresignaler: se Obs diagnoser."],
+      kendetegn: ["Yderst sjælden. Faresignaler: se røde flag."],
       notat: "Mistanke om kompliceret rhinosinuitis.",
       foreneligHvis: [
         [{ felt: "roedeflag", er: "oeje" }],
@@ -413,10 +392,7 @@ export const bihuler: Region = {
     {
       id: "diff-andre",
       navn: "Andre årsager til næsegener eller ansigtssmerter",
-      kendetegn: [
-        "Allergisk rhinitis, migræne, tensionshovedpine, trigeminusneuralgi, temporomandibulær dysfunktion, tandsmerter.",
-        "Malign sygdom i næse/bihuler: ensidig stenose, blodigt sekret."
-      ],
+      kendetegn: ["Allergisk rhinitis, migræne, tensionshovedpine, trigeminusneuralgi, TMD, tandsmerter, malign sygdom."],
       notat: "Overvejet anden årsag til næsegener/ansigtssmerter.",
       foreneligHvis: [[{ felt: "roedeflag", er: "ensidig" }]],
       kilder: ["lh-bihulebetaendelse", "lh-naese-bihulecancer"],
@@ -428,8 +404,8 @@ export const bihuler: Region = {
     {
       id: "beh-symptomatisk",
       tekst:
-        "Symptomatisk: saltvandsskylning, analgetika, afsvulmende næsespray (xylometazolin) højst 7–10 dage. Symptomerne varer typisk 2–3 uger; uden antibiotika er ca. halvdelen raske efter 1 uge og 64 % efter 2 uger.",
-      notat: "Symptomatisk behandling: saltvandsskylning, analgetika, evt. xylometazolin højst 7–10 dage.",
+        "Saltvandsskylning, analgetika, xylometazolin højst 7–10 dage. Uden antibiotika er halvdelen raske efter 1 uge, 64 % efter 2 uger.",
+      notat: "Saltvandsskylning, analgetika, evt. xylometazolin højst 7–10 dage.",
       gaelderFor: ["diff-viral", "diff-postviral", "diff-bakteriel"],
       forslagVed: ["diff-viral", "diff-postviral"],
       kilder: ["dsam-luftveje-bihuler", "rh-antibiotika-bihuler", "lh-bihulebetaendelse"],
@@ -437,7 +413,7 @@ export const bihuler: Region = {
     },
     {
       id: "beh-steroid",
-      tekst: "Nasalsteroid kan overvejes, især ved symptomer over 10 dage uden bedring eller samtidig allergisk rhinitis. Bivirkninger vejes mod beskeden effekt.",
+      tekst: "Nasalsteroid kan overvejes ved symptomer > 10 dage eller samtidig allergisk rhinitis. Beskeden effekt.",
       notat: "Nasalsteroid.",
       gaelderFor: ["diff-postviral", "diff-bakteriel"],
       kilder: ["dsam-luftveje-bihuler", "lh-bihulebetaendelse", "ugeskr-rhinosinuitis"],
@@ -446,20 +422,6 @@ export const bihuler: Region = {
         beskrivelse:
           "DSAM 2024: højdosis nasalsteroid kan overvejes, hvis ikke bedre efter mindst 10 dage (sparsom evidens). Lægehåndbogen 2026: kan overvejes ved moderate symptomer, især ved samtidig allergisk rhinitis. Ugeskr Læger 2025: som supplement ved symptomer over 10 dage.",
         kilder: ["dsam-luftveje-bihuler", "lh-bihulebetaendelse", "ugeskr-rhinosinuitis"]
-      }
-    },
-    {
-      id: "beh-antibiotika-indikation",
-      tekst:
-        "Antibiotika kun ved mistanke om bakteriel infektion (≥ 3 af 5 kriterier); størst gavn ved vedvarende symptomer eller forværring efter 5–10 dage. NNT 19. Antibiotika forebygger ikke komplikationer.",
-      notat: "Antibiotika ud fra mindst 3 kriterier for bakteriel infektion.",
-      gaelderFor: ["diff-bakteriel"],
-      kilder: ["dsam-luftveje-bihuler", "rh-antibiotika-bihuler", "lh-bihulebetaendelse"],
-      status: "UDKAST",
-      konflikt: {
-        beskrivelse:
-          "DSAM 2024 og Region Hovedstaden 2025: ≥ 3 af de 5 kriterier. Lægehåndbogen 2026 nævner desuden symptomer over 10 dage uden bedring, høj feber, udtalte ensidige smerter, påvirket almentilstand eller mistanke om komplikation. Ugeskr Læger 2025: svære eller langvarige tilfælde (> 10 dage) med mistanke om bakteriel årsag.",
-        kilder: ["dsam-luftveje-bihuler", "rh-antibiotika-bihuler", "lh-bihulebetaendelse", "ugeskr-rhinosinuitis"]
       }
     },
     // Antibiotikaforslagene afhænger af patient, allergi og episode: kun det punkt, der passer med
@@ -549,7 +511,7 @@ export const bihuler: Region = {
     {
       id: "beh-svigt",
       tekst:
-        "Behandlingssvigt eller recidiv, voksne: revurdér diagnosen. Amoxicillin/clavulansyre 500/125 mg × 3 i 7 dage eller doxycyclin 200 mg dag 1, derefter 100 mg dagligt i 6 dage.",
+        "Svigt eller recidiv, voksne: revurdér diagnosen. Amoxicillin/clavulansyre 500/125 mg × 3 i 7 dage eller doxycyclin 200 mg dag 1, derefter 100 mg × 1 i 6 dage.",
       notat: "Behandlingssvigt: amoxicillin/clavulansyre 500/125 mg × 3 i 7 dage.",
       gaelderFor: ["diff-bakteriel"],
       forslagVed: ["diff-bakteriel"],
@@ -587,7 +549,7 @@ export const bihuler: Region = {
     {
       id: "beh-odontogen",
       tekst:
-        "Odontogen: tandårsagen skal behandles (tandlæge). Antibiotika med anaerob dækning, fx amoxicillin/clavulansyre; voksne evt. tillæg af metronidazol 400 mg × 3 i 7–10 dage.",
+        "Tandårsagen behandles (tandlæge). Antibiotika med anaerob dækning, fx amoxicillin/clavulansyre; voksne evt. + metronidazol 400 mg × 3 i 7–10 dage.",
       notat: "Tandlæge mhp. behandling af tandfokus.",
       gaelderFor: ["diff-odontogen"],
       forslagVed: ["diff-odontogen"],
@@ -597,7 +559,7 @@ export const bihuler: Region = {
     {
       id: "beh-kronisk",
       tekst:
-        "Kronisk: lokalsteroid (spray eller dråber) i mindst 2 måneder og daglig saltvandsskylning. Antibiotika ikke rutinemæssigt. Afsvulmende dråber højst 7 dage.",
+        "Lokalsteroid i mindst 2 måneder og daglig saltvandsskylning. Ikke antibiotika rutinemæssigt.",
       notat: "Lokalsteroid i mindst 2 måneder og daglig saltvandsskylning.",
       gaelderFor: ["diff-kronisk"],
       forslagVed: ["diff-kronisk"],
@@ -607,8 +569,8 @@ export const bihuler: Region = {
     {
       id: "beh-sikkerhedsnet",
       tekst:
-        "Sikkerhedsnet: symptomerne varer typisk 2–3 uger. Kontakt ved manglende bedring eller forværring; straks ved synsforstyrrelser, hævelse om øjne eller ansigt, voldsom hovedpine, sløvhed eller neurologiske udfald.",
-      notat: "Sikkerhedsnet: kontakt ved forværring eller manglende bedring; straks ved syns- eller øjengener, voldsom hovedpine eller sløvhed.",
+        "Varer typisk 2–3 uger. Kontakt ved forværring eller manglende bedring; straks ved syns- eller øjengener, hævelse i ansigtet, voldsom hovedpine eller sløvhed.",
+      notat: "Varer typisk 2–3 uger. Kontakt ved forværring; straks ved syns- eller øjengener, voldsom hovedpine eller sløvhed.",
       gaelderFor: ["diff-viral", "diff-postviral", "diff-bakteriel", "diff-odontogen"],
       forslagVed: ["diff-viral", "diff-postviral", "diff-bakteriel", "diff-odontogen"],
       kilder: ["dsam-luftveje-bihuler"],
@@ -652,7 +614,7 @@ export const bihuler: Region = {
       id: "hen-privat-oenh",
       til: "Privatpraktiserende øre-næse-halslæge",
       kriterier:
-        "Mindst 4 akutte episoder om året med symptomfrie intervaller, kronisk forløb (≥ 12 uger), behandlingssvigt, odontogen årsag, ensidige symptomer eller polypper. Sikringsgruppe 1 kræver ikke henvisning.",
+        "≥ 4 episoder om året, kronisk forløb, behandlingssvigt, odontogen årsag, ensidige symptomer eller polypper. Sikringsgruppe 1: ingen henvisning nødvendig.",
       hast: "elektiv",
       gyldighed: "national",
       gaelderFor: ["diff-bakteriel", "diff-postviral", "diff-kronisk", "diff-odontogen"],
