@@ -17,7 +17,8 @@ describe("regioner og blokke", () => {
     expect(regionFraTast("1", "infektion")).toBe("hals");
     expect(regionFraTast("2", "infektion")).toBe("lunger");
     expect(regionFraTast("3", "infektion")).toBe("urinveje");
-    expect(regionFraTast("4", "infektion")).toBeUndefined();
+    expect(regionFraTast("4", "infektion")).toBe("oere");
+    expect(regionFraTast("5", "infektion")).toBeUndefined();
     expect(regionFraTast("0")).toBeUndefined();
     expect(regionFraTast("a")).toBeUndefined();
   });
@@ -30,6 +31,7 @@ describe("regioner og blokke", () => {
     expect(blokFor("hals")).toBe("infektion");
     expect(blokFor("lunger")).toBe("infektion");
     expect(blokFor("urinveje")).toBe("infektion");
+    expect(blokFor("oere")).toBe("infektion");
     expect(BLOKKE.reduce((n, b) => n + b.regioner.length, 0)).toBe(ALLE_REGIONER.length);
   });
 

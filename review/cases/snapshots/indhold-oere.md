@@ -1,0 +1,248 @@
+# Indhold: Ører
+
+## Felter og notatsætninger
+
+- **Patient** (patient, enkelt)
+  - < 6 mdr → "Barn under 6 måneder."
+  - 6 mdr–2 år → "Barn 6 måneder til 2 år."
+  - Barn ≥ 2 år → "Barn over 2 år."
+  - Voksen → "Voksen."
+- **Side** (side, enkelt)
+  - Højre → "Højre øre."
+  - Venstre → "Venstre øre."
+  - Begge → "Begge ører."
+- **Symptomer** (symptomer, flere)
+  - Øresmerter → "Øresmerter."
+  - Nedsat hørelse → "Nedsat hørelse."
+  - Kløe → "Kløe i øregangen."
+  - Forkølelse → "Forkølet."
+  - Feber ≥ 38 → "Feber ≥ 38,0 °C."
+- **Øreflåd** (oereflaad, enkelt)
+  - Nej → "Intet øreflåd."
+  - Ja → "Øreflåd."
+- **Varighed** (varighed, enkelt)
+  - ≤ 3 dage → "Symptomer i op til 3 dage."
+  - > 3 dage → "Symptomer i over 3 dage."
+  - > 3 mdr → "Symptomer i over 3 måneder."
+- **Tidligere** (tidligere, enkelt)
+  - Første episode → "Første episode."
+  - Svigt på antibiotika → "Manglende effekt af igangværende antibiotika."
+  - Gentagne → "Gentagne mellemørebetændelser."
+- **Risiko** (risiko, flere)
+  - Ingen → "Ingen dræn, diabetes, immunsvækkelse eller tidligere øreoperation."
+  - Dræn → "Trommehindedræn."
+  - Diabetes → "Diabetes."
+  - Immunsvækket → "Immunsvækket."
+  - Ganespalte/Down/CI → "Kraniofacial anomali, Downs syndrom eller cochlear implant."
+  - Øreopereret → "Tidligere øreoperation eller komplikation til mellemørebetændelse."
+- **Penicillinallergi** (allergi, enkelt)
+  - Nej → "Ingen kendt penicillinallergi."
+  - Ja → "Penicillinallergi."
+- **Alarm** (roedeflag, flere)
+  - Ingen → "Upåvirket. Ingen svimmelhed, facialisparese, hovedpine/nakkestivhed, natlige dybe smerter, dysfagi eller vægttab."
+  - Påvirket almentilstand → "Påvirket almentilstand."
+  - Svimmelhed/nystagmus → "Svimmelhed eller nystagmus."
+  - Facialisparese → "Facialisparese."
+  - Hovedpine/nakkestiv/sløv → "Hovedpine, nakkestivhed eller sløvhed."
+  - Dybe natlige smerter → "Dybe, natlige øresmerter."
+  - Dysfagi/vægttab/hæshed → "Dysfagi, synkesmerter, vægttab eller hæshed."
+- **Supplerende** (anamnese-tekst, tekst)
+- **Trommehinde** (trommehinde, flere)
+  - Upåfaldende → "Trommehinde upåfaldende."
+  - Rød → "Rød trommehinde."
+  - Fremhvælvet → "Fremhvælvet trommehinde."
+  - Mat/retraheret → "Mat, retraheret trommehinde."
+  - Blærer → "Blærer på trommehinden."
+  - Perforation/sekret → "Perforation med sekret fra mellemøret."
+  - Kan ikke ses → "Trommehinden kan ikke ses."
+- **Tympanometri** (tympanometri, enkelt)
+  - A (normal) → "Tympanometri: A-kurve."
+  - B (flad) → "Tympanometri: B-kurve."
+  - C (undertryk) → "Tympanometri: C-kurve."
+- **Øregang** (oeregang, flere)
+  - Upåfaldende → "Øregang upåfaldende."
+  - Ørevoks → "Ørevoksprop."
+  - Rød/hævet → "Rød, hævet øregang."
+  - Sekret → "Sekret i øregangen."
+  - Lukket af hævelse → "Øregangen lukket af hævelse."
+  - Granulationsvæv → "Granulationsvæv i øregangen."
+  - Svampebelægning → "Svampebelægning i øregangen."
+- **Palpation** (palpation, flere)
+  - Upåfaldende → "Ingen ømhed ved tragus eller bag øret."
+  - Tragusømhed → "Ømhed ved tragus/auricula."
+  - Ømt/rødt/hævet bag øret → "Ømhed, rødme og hævelse over processus mastoideus."
+- **Supplerende** (objektivt-tekst, tekst)
+
+## Røde flag
+
+- **flag-mastoiditis** [UDKAST] kilder: lh-mastoiditis, lh-aom
+  - Tekst: Mulig mastoiditis: ømhed, rødme og hævelse bag øret, evt. fluktuation og stritøre; feber, evt. øreflåd. Halvdelen er under 15 mdr. Antibiotika kan maskere forløbet.
+  - Handling: Akut henvisning til sygehus mhp. vurdering ved øre-næse-halslæge.
+  - Fremhæves hvis: palpation=mastoid
+- **flag-komplikation** [UDKAST] kilder: lh-aom, lh-oeresmerter
+  - Tekst: Mulig komplikation til otitis media: labyrintitis (intens svimmelhed, nystagmus, opkastning), facialisparese, intrakraniel (hovedpine, meningeale tegn, ændret bevidsthed). Klart påvirket almentilstand: tænk alvorligere sygdom.
+  - Handling: Labyrintitis: indlæggelse på ØNH-afdeling. Øvrige: henvis ved mistanke – kilden angiver ikke hastegrad.
+  - Fremhæves hvis: roedeflag=paavirket ELLER roedeflag=svimmel ELLER roedeflag=facialis ELLER roedeflag=meningisme
+- **flag-noe** [UDKAST] kilder: lh-ekstern-otit, lh-noe, lh-oeresmerter
+  - Tekst: Mulig nekrotiserende ekstern otit: dybe, ofte natlige smerter (evt. til kæbeled og tinding), granulationsvæv i øregangen, ingen effekt af behandling. Især ældre med diabetes eller immunsvækkelse.
+  - Handling: Akut henvisning til øre-næse-halslæge.
+  - Fremhæves hvis: roedeflag=natsmerter ELLER oeregang=granulation
+- **flag-tumor** [UDKAST] kilder: lh-oeresmerter, lh-som
+  - Tekst: Mulig tumor i hoved-hals: øresmerter med dysfagi, synkesmerter, vægttab eller hæshed (høj alder, tobak, alkohol). Voksen med ensidig SOM: tumor i rhinopharynx skal udelukkes.
+  - Handling: Henvis til øre-næse-halslæge (MR via ØNH-læge; nasal endoskopi ved ensidig SOM).
+  - Fremhæves hvis: roedeflag=tumor ELLER patient=voksen og side=hoejre og trommehinde=mat ELLER patient=voksen og side=venstre og trommehinde=mat
+
+## Differentialdiagnoser
+
+- **Akut otitis media** (diff-aom) [UDKAST] kilder: dsam-luftveje-aom, lh-aom, rh-antibiotika-aom
+  - Pludselige øresmerter, ofte med forkølelse; feber ≥ 38,0 °C.
+  - Fremhvælvet trommehinde; øreflåd = perforation. Rød uden fremhvælvning (gråd, feber, virus) er ikke AOM.
+  - Normal tympanometri gør AOM usandsynlig. CRP anbefales ikke.
+  - 60 % er bedre efter 1 døgn; antibiotika: NNT 20 for smerter dag 2–3.
+  - V: "Akut otitis media."
+- **Sekretorisk otitis media** (diff-som) [UDKAST] kilder: lh-som
+  - Væske i mellemøret uden akut infektion; følger ca. 20 % af AOM.
+  - Mat, retraheret, gullig/lysegrå trommehinde; oftest B-kurve.
+  - Svinder spontant hos ca. 80 %, de fleste inden for 3 mdr.
+  - V: "Sekretorisk otitis media."
+- **Myringitis** (diff-myringitis) [UDKAST] kilder: lh-myringitis
+  - Injiceret, men normalstillet og bevægelig trommehinde; evt. blærer, evt. blodigt sekret.
+  - Normal tympanometri adskiller den fra AOM.
+  - Mildt forløb; oftest spontan bedring.
+  - V: "Myringitis."
+- **Ekstern otit** (diff-ekstern) [UDKAST] kilder: lh-ekstern-otit
+  - Intense øresmerter, kløe, fugtighed, evt. otoré; ømhed ved tragus.
+  - Rød, hævet øregang, evt. serøst sekret.
+  - Disponeres af eksem, vatpinde, fugt og ørepropper.
+  - V: "Ekstern otit."
+- **Otomykose** (diff-otomykose) [UDKAST] kilder: lh-ekstern-otit
+  - Svampeinfektion i øregangen; risikoen øges ved øredråber ud over 7–10 døgn.
+  - V: "Otomykose."
+- **Ørevoksprop** (diff-oerevoks) [UDKAST] kilder: lh-oerevoks
+  - Pludselig hørenedsættelse (fx efter bad/svømning), propfornemmelse, evt. øresusen.
+  - Vatpinde skubber vokset ind og danner prop.
+  - V: "Ørevoksprop."
+- **Refererede øresmerter** (diff-refereret) [UDKAST] kilder: lh-oeresmerter
+  - Normal øreundersøgelse: undersøg kæbeled, tænder, bihuler, svælg og strube.
+  - Faryngitis kan give øresmerter som hovedgene, selvom øret er normalt.
+  - V: "Refererede øresmerter."
+
+## Behandling
+
+- **beh-afvent** [UDKAST] kilder: dsam-luftveje-aom, rh-antibiotika-aom, lh-aom
+  - Børn ≥ 6 mdr uden antibiotikakriterier: afvent op til 3 døgn med smertebehandling; ny kontakt, hvis ikke bedre. Evt. recept til senere brug.
+  - Gælder: diff-aom
+  - P: "Afventende strategi med smertebehandling; ny kontakt, hvis ikke bedre efter 3 døgn."
+- **beh-aom-barn** [UDKAST] kilder: dsam-luftveje-aom, rh-antibiotika-aom, lh-aom
+  - Konflikt: Præparat og doser: DSAM 2024 – penicillin V 50 mg/kg/døgn fordelt på 3 doser i 5 dage; Region Hovedstaden 2025 – samme, men fordelt på 4 doser; Lægehåndbogen 2026 – amoxicillin 50 mg/kg/døgn fordelt på 3 doser i 5–7 dage (over 40 kg: 500 mg × 3). Indikation: DSAM og Region H – under 6 mdr; over 6 mdr ved under 2 år og dobbeltsidig, øreflåd og påvirket almentilstand, eller forløb > 3 dage; alment påvirkede altid. Lægehåndbogen – desuden alle børn med øreflåd, recidiverende AOM, mistanke om komplikation og risikobørn; forløb over 2–3 dage uden bedring.
+  - Børn: penicillin V 50 mg/kg/døgn fordelt på 3 doser i 5 dage.
+  - Gælder: diff-aom
+  - P: "Penicillin V 50 mg/kg/døgn fordelt på 3 doser i 5 dage."
+- **beh-aom-allergi-barn** [UDKAST] kilder: dsam-luftveje-aom, rh-antibiotika-aom, lh-aom
+  - Konflikt: Varighed: 5 dage (DSAM 2024, Region Hovedstaden 2025) mod 5–7 dage (Lægehåndbogen 2026).
+  - Børn med penicillinallergi: clarithromycin 15 mg/kg/døgn fordelt på 2 doser i 5 dage. Fra 40 kg: roxithromycin 150 mg × 2 i 5 dage (Region H).
+  - Gælder: diff-aom
+  - P: "Penicillinallergi: clarithromycin 15 mg/kg/døgn fordelt på 2 doser i 5 dage."
+- **beh-aom-voksen** [UDKAST] kilder: rh-antibiotika-aom, lh-aom
+  - Konflikt: Region Hovedstaden 2025: penicillin V 1 mio. IE eller 800 mg × 4 i 5 dage. Lægehåndbogen 2026: penicillin V 660 mg (1 mio. IE) × 3 i 7 dage, og voksne med AOM behandles (alle). DSAM 2024 omhandler kun børn.
+  - Voksne: penicillin V 1 mio. IE eller 800 mg × 4 i 5 dage.
+  - Gælder: diff-aom
+  - P: "Penicillin V 1 mio. IE × 4 i 5 dage."
+- **beh-aom-allergi-voksen** [UDKAST] kilder: rh-antibiotika-aom, lh-aom
+  - Konflikt: Region Hovedstaden 2025: roxithromycin 150 mg × 2 i 5 dage. Lægehåndbogen 2026: clarithromycin 500 mg × 2 i 7 dage.
+  - Voksne med penicillinallergi: roxithromycin 150 mg × 2 i 5 dage.
+  - Gælder: diff-aom
+  - P: "Penicillinallergi: roxithromycin 150 mg × 2 i 5 dage."
+- **beh-svigt-barn** [UDKAST] kilder: dsam-luftveje-aom, lh-aom
+  - Behandlingssvigt eller recidiv, børn: amoxicillin/clavulansyre 50/12,5 mg/kg/døgn fordelt på 3 doser i 7 dage.
+  - Gælder: diff-aom
+  - P: "Amoxicillin/clavulansyre 50/12,5 mg/kg/døgn fordelt på 3 doser i 7 dage."
+- **beh-svigt-voksen** [UDKAST] kilder: lh-aom
+  - Behandlingssvigt eller recidiv, voksne: amoxicillin/clavulansyre 500/125 mg × 3 i 7 dage.
+  - Gælder: diff-aom
+  - P: "Amoxicillin/clavulansyre 500/125 mg × 3 i 7 dage."
+- **beh-draen** [UDKAST] kilder: dsam-luftveje-aom, rh-antibiotika-aom, lh-aom
+  - Konflikt: Region Hovedstaden 2025: lokalbehandling ved vedvarende øreflåd > 3 dage uden påvirket almentilstand. Lægehåndbogen 2026: upåvirkede børn kan først forsøges med øreskylning i 3–4 døgn; dråber ved flåd > 3–4 døgn, feber eller påvirket almentilstand. DSAM 2024 angiver kun præparat og dosis.
+  - Dræn og øreflåd > 3 dage, upåvirket barn > 6 mdr: rens øregangen, derefter ciprofloxacin + fluocinolon 6–8 dråber × 2 eller ciprofloxacin + dexamethason 4 dråber × 2, i 7 dage. Ikke systemisk antibiotika.
+  - Gælder: diff-aom
+  - P: "Ciprofloxacin/steroid-øredråber × 2 dagligt i 7 dage efter rensning af øregangen."
+- **beh-smerte** [UDKAST] kilder: dsam-luftveje-aom, lh-aom, lh-myringitis, lh-ekstern-otit
+  - Paracetamol (børn 50 mg/kg/døgn fordelt på 3–4 doser), evt. NSAID ved stærke smerter. Næsespray/-dråber virker ikke på mellemøret.
+  - Gælder: diff-aom, diff-myringitis, diff-ekstern
+  - P: "Smertebehandling med paracetamol, evt. NSAID."
+- **beh-sikkerhedsnet** [UDKAST] kilder: dsam-luftveje-aom, lh-aom, lh-mastoiditis
+  - Sikkerhedsnet: tegn på mastoiditis (rødme/hævelse bag øret, stritøre). Ingen effekt af antibiotika: kontrol inden 48 t (< 2 år) eller 72 t (ældre børn).
+  - Gælder: diff-aom
+  - P: "Sikkerhedsnet: kontakt ved rødme/hævelse bag øret eller manglende bedring."
+- **beh-kontrol-8-uger** [UDKAST] kilder: dsam-luftveje-aom, rh-antibiotika-aom, lh-aom
+  - Konflikt: DSAM 2024 og Region Hovedstaden 2025: børn. Lægehåndbogen 2026: "Alle bør kontrolleres" efter 8 uger (uklart, om voksne er med).
+  - Børn: otoskopi og tympanometri efter ca. 8 uger (med eller uden antibiotika) for at udelukke SOM.
+  - Gælder: diff-aom
+  - P: "Kontrol med otoskopi og tympanometri om ca. 8 uger."
+- **beh-som** [UDKAST] kilder: lh-som
+  - Observation ca. 3 mdr; otoskopi og tympanometri hver 4.–6. uge. Ingen antibiotika; næsesteroid og næsedråber virker ikke på SOM. Autoinflation (Valsalva, Otovent) kan forsøges.
+  - Gælder: diff-som
+  - P: "Observation; kontrol med otoskopi og tympanometri om 4–6 uger."
+- **beh-myringitis** [UDKAST] kilder: lh-myringitis
+  - Smertelindring. Antibiotika kun ved udvikling til AOM; evt. recept til start, hvis tiltagende eller smerter ud over 2–3 dage.
+  - Gælder: diff-myringitis
+  - P: "Ingen antibiotika; ny kontakt, hvis tiltagende eller smerter ud over 2–3 dage."
+- **beh-ekstern-rens** [UDKAST] kilder: lh-ekstern-otit
+  - Rens øregangen: sug, ellers skylning med eddikevand 1:3 (ikke ved perforation).
+  - Gælder: diff-ekstern
+  - P: "Øregangen renset."
+- **beh-ekstern-draaber** [UDKAST] kilder: lh-ekstern-otit
+  - Antibiotika + steroid-øredråber × 2 dagligt i 1 uge (højst 7–10 døgn: svamperisiko). Ciprofloxacin er effektivt; undgå Ciflox (hvid hinde). Perforation: ciprofloxacin/steroid. Systemisk antibiotika kun i svære tilfælde, med ØNH-læge.
+  - Gælder: diff-ekstern
+  - P: "Antibiotika/steroid-øredråber × 2 dagligt i 1 uge."
+- **beh-ekstern-raad** [UDKAST] kilder: lh-ekstern-otit
+  - Undgå vatpinde, ørepropper og in-ear; hold øret tørt, ingen svømning. Efter vandkontakt: eddikevand eller sure dråber (Otinova). Ikke bedre efter 7 døgn: revurdér diagnosen.
+  - Gælder: diff-ekstern
+  - P: "Råd om at holde øret tørt og undgå vatpinde; ny vurdering, hvis ikke bedre inden for 7 døgn."
+- **beh-oerevoks** [UDKAST] kilder: lh-oerevoks
+  - Blødgør med madolie/babyolie et par dage (apotekets dråber er ikke bedre), derefter skylning. Skyl ikke ved mistanke om perforation, tidligere otitis eller opereret øre; ses trommehinden ikke: tympanometri først. Undgå vatpinde.
+  - Gælder: diff-oerevoks
+  - P: "Madolie/babyolie i øregangen et par dage, derefter skylning. Råd om at undgå vatpinde."
+- **beh-otomykose** [UDKAST] kilder: lh-ekstern-otit
+  - Antimykotisk creme (clotrimazol/miconazol) i mindst 3 uger, helst via ØNH-læge.
+  - Gælder: diff-otomykose
+  - P: "Antimykotisk creme i øregangen i mindst 3 uger."
+
+## Henvisning
+
+- **Sygehus, øre-næse-hals (akut)** (hen-mastoiditis, akut, national) [UDKAST] kilder: lh-mastoiditis, lh-aom
+  - Mistanke om mastoiditis: akut henvisning til sygehus mhp. vurdering ved øre-næse-halslæge.
+  - P: "Henvist akut til ØNH-afdeling mhp. mastoiditis."
+- **Øre-næse-halslæge (akut)** (hen-noe, akut, national) [UDKAST] kilder: lh-ekstern-otit, lh-noe
+  - Mistanke om nekrotiserende ekstern otit. LH: Hb, CRP, L+D, glukose, kreatinin og dyrkning af øresekret i almen praksis.
+  - P: "Henvist akut til ØNH mhp. nekrotiserende ekstern otit."
+- **Privatpraktiserende øre-næse-halslæge** (hen-oenh-ekstern, –, national) [UDKAST] kilder: lh-ekstern-otit, sundhed-sikringsgrupper
+  - Øregang for hævet til dråber (meche), ingen effekt efter 2–3 døgn, alment påvirket, otomykose, perforation. Lavere tærskel ved diabetes/immunsvækkelse. Sikringsgruppe 1: ingen henvisning nødvendig.
+  - P: "Henvist til ØNH-speciallæge mhp. ekstern otit."
+- **Privatpraktiserende øre-næse-halslæge** (hen-oenh-aom, elektiv, national) [UDKAST] kilder: dsam-luftveje-aom, lh-aom, sundhed-sikringsgrupper
+  - Konflikt: Recidiverende AOM: DSAM 2024 – > 3 episoder over 6 mdr eller ≥ 4 over 1 år; Lægehåndbogen 2026 – ≥ 3 på 6 mdr eller ≥ 4 på 12 mdr.
+  - Recidiverende AOM (dræn?), usikker diagnose, øreflåd > 5–7 dage trods behandling, svigt efter skift af antibiotikum, udtalte smerter, øreopereret/tidligere komplikation, risikobørn. Sikringsgruppe 1: ingen henvisning nødvendig.
+  - P: "Henvist til ØNH-speciallæge mhp. recidiverende mellemørebetændelse."
+- **Privatpraktiserende øre-næse-halslæge** (hen-oenh-som, elektiv, national) [UDKAST] kilder: lh-som, sundhed-sikringsgrupper
+  - SOM > 3 mdr (tidligere ved trivselsproblemer; dræn?), forsinket tale/sprog, gentagne AOM, voksen med ensidig SOM. Sikringsgruppe 1: ingen henvisning nødvendig.
+  - P: "Henvist til ØNH-speciallæge mhp. sekretorisk otitis media."
+- **Privatpraktiserende øre-næse-halslæge** (hen-oenh-smerter, –, national) [UDKAST] kilder: lh-oeresmerter, sundhed-sikringsgrupper
+  - Stærke uforklarede øresmerter eller mistanke om tumor (MR via ØNH-læge). Sikringsgruppe 1: ingen henvisning nødvendig.
+  - P: "Henvist til ØNH-speciallæge mhp. uafklarede øresmerter."
+- **Privatpraktiserende øre-næse-halslæge** (hen-oenh-voks, –, national) [UDKAST] kilder: lh-oerevoks, sundhed-sikringsgrupper
+  - Ørevoks: fjernelse lykkes ikke, perforation eller trommehindeatrofi, symptomer trods fjernelse. Akut ved smerter under skylning. Sikringsgruppe 1: ingen henvisning nødvendig.
+  - P: "Henvist til ØNH-speciallæge mhp. fjernelse af ørevoks."
+
+## Kilder
+
+- dsam-luftveje-aom: DSAM 2024, Akutte luftvejsinfektioner – diagnostik og behandling (2. udgave), afsnit Akut otitis media hos børn s. 13–17, tjekket 2026-12-14
+- rh-antibiotika-aom: Region Hovedstaden 2025, Antibiotikavejledning for primærsektoren (opdateret 25.11.2025), Akut otitis media s. 4, tjekket 2026-12-14
+- lh-aom: Lægehåndbogen 2026, Mellemørebetændelse, akut, tjekket 2026-12-14
+- lh-som: Lægehåndbogen 2026, Mellemørebetændelse, sekretorisk, tjekket 2026-12-14
+- lh-mastoiditis: Lægehåndbogen 2024, Mastoiditis acuta, tjekket 2026-12-14
+- lh-myringitis: Lægehåndbogen 2025, Myringitis og otitis simpleks, tjekket 2026-12-14
+- lh-ekstern-otit: Lægehåndbogen 2024, Otit, ekstern, tjekket 2026-12-14
+- lh-noe: Lægehåndbogen 2024, Nekrotiserende ekstern otit, tjekket 2026-12-14
+- lh-oerevoks: Lægehåndbogen 2024, Ørevoks, tjekket 2026-12-14
+- lh-oeresmerter: Lægehåndbogen 2025, Øresmerter, tjekket 2026-12-14
+- sundhed-sikringsgrupper: sundhed.dk 2026, Sundhedskort og sikringsgrupper (gruppe 1: ingen henvisning til øre-næse-halslæge), tjekket 2026-12-11

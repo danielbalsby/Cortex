@@ -48,6 +48,8 @@ describe("kropsoversigt (infektion)", () => {
     expect(punkter.find((p) => p.id === "lunger")?.tast).toBe("2");
     expect(punkter.find((p) => p.id === "urinveje")?.uden).toBe(false);
     expect(punkter.find((p) => p.id === "urinveje")?.tast).toBe("3");
+    expect(punkter.find((p) => p.id === "oere")?.uden).toBe(false);
+    expect(punkter.find((p) => p.id === "oere")?.tast).toBe("4");
     expect(punkter.find((p) => p.id === "bihuler")?.uden).toBe(true);
   });
 
