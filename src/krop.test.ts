@@ -46,8 +46,10 @@ describe("kropsoversigt (infektion)", () => {
     expect(punkter.find((p) => p.id === "hals")?.uden).toBe(false);
     expect(punkter.find((p) => p.id === "lunger")?.uden).toBe(false);
     expect(punkter.find((p) => p.id === "lunger")?.tast).toBe("2");
+    expect(punkter.find((p) => p.id === "urinveje")?.uden).toBe(false);
+    expect(punkter.find((p) => p.id === "urinveje")?.tast).toBe("3");
     expect(punkter.find((p) => p.id === "bihuler")?.uden).toBe(false);
-    expect(punkter.find((p) => p.id === "bihuler")?.tast).toBe("3");
+    expect(punkter.find((p) => p.id === "bihuler")?.tast).toBe("4");
   });
 
   it("alle prikker ligger inden for tegningen, og etiketter står ikke oven i hinanden", () => {

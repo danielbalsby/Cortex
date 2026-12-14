@@ -14,6 +14,7 @@ export const REGIONER = [
 export const INFEKTIONER = [
   { id: "hals", navn: "Hals/tonsiller" },
   { id: "lunger", navn: "Lunger" },
+  { id: "urinveje", navn: "Urinveje" },
   { id: "bihuler", navn: "Bihuler" }
 ] as const;
 
