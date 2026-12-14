@@ -20,11 +20,12 @@
   - > 4 uger → "Symptomer i over 4 uger."
 - **Symptomer** (symptomer, flere)
   - Hoste → "Hoste."
-  - Øget dyspnø → "Øget dyspnø."
-  - Øget ekspektorat → "Øget ekspektorat."
-  - Purulent ekspektorat → "Purulent ekspektorat."
-  - Smerter ved inspiration → "Smerter ved inspiration."
-  - Hvæsen/piben → "Hvæsen/piben."
+  - Hosteanfald → "Anfaldsvis hoste."
+  - Dyspnø ↑ → "Øget dyspnø."
+  - Ekspektorat ↑ → "Øget ekspektorat."
+  - Purulent → "Purulent ekspektorat."
+  - Pleurasmerter → "Smerter ved inspiration."
+  - Hvæsen → "Hvæsen/piben."
 - **Feber** (feber, enkelt)
   - Nej → "Ingen feber."
   - > 38,0 → "Feber > 38,0 °C."
@@ -68,28 +69,28 @@
 ## Røde flag
 
 - **flag-svaer-pneumoni** [UDKAST] kilder: dsam-luftveje-nedre, lh-pneumoni, rh-antibiotika-nedre
-  - Tekst: Mulig svær pneumoni eller sepsis: konfusion, takypnø, systolisk BT < 90 eller diastolisk ≤ 60 mmHg, perifer cyanose, tegn på septisk shock. Konfusion er ofte fremtrædende hos ældre.
+  - Tekst: Mulig svær pneumoni/sepsis: konfusion (ofte hos ældre), takypnø, BT sys < 90 eller dia ≤ 60, perifer cyanose, septisk shock.
   - Handling: CRB-65 3–4: indlæggelse. CRB-65 2: overvej indlæggelse.
   - Fremhæves hvis: roedeflag=konfusion ELLER roedeflag=cyanose ELLER rf=lig30 ELLER rf=over30 ELLER bt=lavt
 - **flag-hypoxi** [UDKAST] kilder: dsam-luftveje-nedre, lh-pneumoni
-  - Tekst: Hypoxi eller hviledyspnø: saturation < 93 % hos i øvrigt raske voksne (DSAM); < 92 % eller hviledyspnø (Lægehåndbogen).
-  - Handling: DSAM: overvej indlæggelse ved < 93 %. Lægehåndbogen: bør indlægges ved < 92 % eller hviledyspnø.
+  - Tekst: Hypoxi eller hviledyspnø: lav saturation eller dyspnø i hvile.
+  - Handling: < 92 % eller hviledyspnø: indlæggelse (LH). < 93 % hos i øvrigt raske voksne: overvej indlæggelse (DSAM).
   - Fremhæves hvis: sat=92 ELLER sat=under92 ELLER roedeflag=hviledyspnoe
-- **flag-boern** [UDKAST] kilder: dsam-luftveje-nedre, lh-pneumoni-boern
-  - Tekst: Barn med faretegn: moderate til svære indtrækninger, apnø, cyanose, kapillærrespons > 3 sek., sløv/slap, saturation < 90 %. Takypnø: > 50/min ved 3–12 mdr., > 40/min hos ældre børn (DSAM). Under 3 måneder med tegn på pneumoni.
-  - Handling: Under 3 måneder: akut vurdering på pædiatrisk afdeling. Hypoxæmi og svær pneumoni: indlæggelse.
+- **flag-boern** [UDKAST] kilder: dsam-luftveje-nedre, lh-pneumoni-boern, lh-kighoste
+  - Tekst: Barn med faretegn: indtrækninger, apnø, cyanose, kapillærrespons > 3 sek., sløv/slap, saturation < 90 %, RF > 50 (3–12 mdr.) / > 40 (ældre). Spædbarn med svære hosteanfald eller spiseproblemer (kighoste).
+  - Handling: Under 3 mdr. med tegn på pneumoni: akut pædiatrisk vurdering. Hypoxæmi eller svær pneumoni: indlæggelse.
   - Fremhæves hvis: patient=spaed ELLER roedeflag=indtraekninger ELLER patient=barn og roedeflag=cyanose
 - **flag-lungeemboli** [UDKAST] kilder: lh-lungeemboli, lh-pneumoni
-  - Tekst: Mulig lungeemboli: akut dyspnø, stikkende smerter ved vejrtrækning, hæmoptyse, takykardi og takypnø. Symptomer på DVT mangler hos mindst halvdelen. Kan være svær at skelne fra pneumoni.
+  - Tekst: Mulig lungeemboli: akut dyspnø, stikkende smerter ved vejrtrækning, hæmoptyse, takykardi. DVT-symptomer mangler hos mindst halvdelen; kan ligne pneumoni.
   - Handling: Ved klinisk mistanke: akut indlæggelse.
-  - Fremhæves hvis: roedeflag=haemoptyse ELLER symptomer=pleura og feber=nej
+  - Fremhæves hvis: roedeflag=haemoptyse ELLER symptomer=pleura og symptomer=dyspnoe
 - **flag-kol-indlaeggelse** [UDKAST] kilder: lh-kol
-  - Tekst: KOL-eksacerbation med indlæggelsesbehov: dyspnø i hvile, der påvirker evnen til at spise, drikke, gå rundt og sove; nyopstået cyanose eller perifere ødemer; manglende respons på behandling; nye arytmier; mistanke om pneumoni eller pneumothorax.
+  - Tekst: KOL med indlæggelsesbehov: hviledyspnø, så patienten ikke kan spise, drikke, gå eller sove; ny cyanose eller ødemer; manglende respons; nye arytmier; mistanke om pneumoni/pneumothorax.
   - Handling: Indlæggelse.
   - Fremhæves hvis: baggrund=kol og roedeflag=hviledyspnoe ELLER baggrund=kol og roedeflag=cyanose
 - **flag-lungekraeft** [UDKAST] kilder: rh-lungekraeft
-  - Tekst: Mulig lungekræft: hæmoptyse (uanset alder og rygning). Over 40 år med tobaksanamnese: hoste i over 4–6 uger, ændret hostemønster ved kronisk bronkitis, nytilkommen åndenød med unormal spirometri uden anden forklaring, stridor af ukendt årsag, træthed, vægttab. Pneumoni kan være et symptom.
-  - Handling: Pakkeforløb: CT af thorax og øvre abdomen med kontrast inden for 7 kalenderdage. Specialistrådgivning hverdage 8–15: 3869 7753.
+  - Tekst: Mulig lungekræft: hæmoptyse (alle). Over 40 år med tobaksanamnese: hoste > 4–6 uger, ændret hostemønster, ny åndenød med unormal spirometri, stridor, vægttab, træthed.
+  - Handling: Pakkeforløb: CT thorax og øvre abdomen inden for 7 dage. Rådgivning hverdage 8–15: 3869 7753.
   - Fremhæves hvis: roedeflag=haemoptyse ELLER varighed=over4 og baggrund=ryger og alder=40til64 ELLER varighed=over4 og baggrund=ryger og alder=65plus
 
 ## Differentialdiagnoser
@@ -101,20 +102,21 @@
   - CRP < 20 taler imod pneumoni; CRP 20–50 i første uge, der normaliseres i anden uge, er typisk for virus.
   - V: "Akut bronkitis."
 - **Pneumoni** (diff-pneumoni) [UDKAST] kilder: dsam-luftveje-nedre, lh-pneumoni, rh-antibiotika-nedre
-  - Klinisk diagnose hos voksne kræver alle tre: hoste og mindst ét andet symptom, påvirket almentilstand og mindst ét andet objektivt fund (DSAM).
-  - Fund: feber > 38,0, takypnø, krepitation, dæmpning, nedsat saturation, takykardi > 100, CRP ≥ 50.
-  - CRP < 50 taler imod behandlingskrævende bakteriel pneumoni; brug CRP < 24 timer fra debut med forsigtighed.
-  - Røntgen ved diagnostisk usikkerhed, behandlingssvigt eller langvarigt forløb.
+  - Konflikt: Vent-og-se efter CRP: DSAM 2024 – vent-og-se-recept kan overvejes ved CRP 50–75 hos en ikke akut medtaget patient. Lægehåndbogen 2026 (ambulant) – < 20 ingen antibiotika, 20–100 overvej vent-og-se, > 100 tilbyd antibiotika. Region Hovedstaden 2025 – ved CRP < 50 hos ellers raske i god almentilstand kan man afvente antibiotika.
+  - Voksne kræver alle tre: hoste + ét andet symptom, påvirket almentilstand, ét andet objektivt fund (DSAM).
+  - Fund: feber > 38,0, takypnø, krepitation, dæmpning, lav saturation, puls > 100, CRP ≥ 50.
+  - CRP < 20 taler stærkt imod, < 50 imod behandlingskrævende bakteriel pneumoni; forsigtighed < 24 timer fra debut.
+  - Røntgen ved usikker diagnose, behandlingssvigt eller langvarigt forløb.
   - V: "Pneumoni."
 - **Atypisk pneumoni (mycoplasma)** (diff-mycoplasma) [UDKAST] kilder: lh-pneumoni, lh-pneumoni-boern, dsam-luftveje-nedre
-  - CRP 20–40 efter over en uges sygdom kan ses ved atypisk pneumoni.
-  - Børn: sjælden under 5 år; overvej ved symptomer i over ca. 6 dage, manglende effekt af penicillin, lav CRP, hoste i familien.
-  - PCR for mycoplasma er sjældent indiceret i almen praksis (DSAM) og skelner ikke bærertilstand fra infektion (LH).
+  - CRP 20–40 efter over en uges sygdom.
+  - Børn: sjælden under 5 år; tænk på det ved symptomer > 6 dage, svigt på penicillin, lav CRP, hoste i familien.
+  - PCR sjældent indiceret i almen praksis (DSAM); skelner ikke bærertilstand fra infektion (LH).
   - V: "Mulig atypisk pneumoni."
 - **KOL-eksacerbation** (diff-kol) [UDKAST] kilder: lh-kol, rh-kol, rh-antibiotika-nedre
-  - Pludselig forværring af dyspnø, hoste og/eller ekspektorat ud over den daglige variation.
-  - Antibiotikakriterier: øget dyspnø, øget ekspektorat og purulent ekspektorat (se konflikten under amoxicillin). Feber og forhøjet CRP styrker indikationen (LH).
-  - Overvej, om det er en egentlig pneumoni.
+  - Pludselig forværring af dyspnø, hoste og/eller ekspektorat ud over dag-til-dag-variationen.
+  - Antibiotika: dyspnø ↑, ekspektorat ↑, purulent (se konflikten under amoxicillin). Feber og høj CRP styrker indikationen (LH).
+  - Overvej, om det er pneumoni.
   - V: "KOL-eksacerbation."
 - **Lungekræft** (diff-lungekraeft) [UDKAST] kilder: lh-pneumoni, rh-lungekraeft
   - Oftest afebril, men kan være svær at skelne fra pneumoni i den akutte fase.
@@ -127,98 +129,102 @@
 - **Hjertesvigt** (diff-hjertesvigt) [UDKAST] kilder: lh-pneumoni
   - Dyspnø i fokus, afebril, CRP normal eller let forhøjet.
   - V: "Obs hjertesvigt."
+- **Kighoste** (diff-kighoste) [UDKAST] kilder: lh-kighoste, lh-bronkitis, dsam-luftveje-nedre
+  - Anfaldsvis hoste, ofte om natten, med kigen og opkastning. Voksne og vaccinerede: ofte langvarig tør hoste uden kigen.
+  - Katarralt stadie 1–2 uger, hosteanfald 2–4 uger (op til 8 eller mere), rekonvalescens 1–4 uger.
+  - PCR fra nasopharynx ved hoste under 3 uger.
+  - V: "Mulig kighoste."
 
 ## Behandling
 
 - **beh-bronkitis** [UDKAST] kilder: dsam-luftveje-nedre, lh-bronkitis
-  - Akut bronkitis: ingen antibiotika (forkorter ikke forløbet). Symptomatisk, evt. paracetamol; hostestillende midler anbefales ikke. Fortæl, at hosten kan vare længe.
+  - Ingen antibiotika (forkorter ikke forløbet). Evt. paracetamol; hostestillende midler anbefales ikke. Fortæl, at hosten kan vare længe.
   - Gælder: diff-bronkitis
   - P: "Ingen antibiotika. Informeret om, at hosten kan vare flere uger."
 - **beh-beta2** [UDKAST] kilder: dsam-luftveje-nedre, lh-bronkitis
-  - β2-agonist kun ved hvæsen/piben eller ronchi; ingen effekt på hoste uden obstruktion.
+  - β2-agonist kun ved hvæsen eller ronchi; virker ikke på hoste uden obstruktion.
   - Gælder: diff-bronkitis
   - P: "β2-agonist ved behov."
 - **beh-hoste-4-uger** [UDKAST] kilder: lh-bronkitis
-  - Hoste i over 4 uger: se patienten igen og udred for anden årsag (astma, KOL, lungekræft, bronkiektasier). Rygestop anbefales.
+  - Hoste > 4 uger: se igen og udred for astma, KOL, lungekræft, bronkiektasier. Rygestop.
   - Gælder: diff-bronkitis
   - P: "Hoste > 4 uger: udredning for anden årsag."
-- **beh-crp** [UDKAST] kilder: dsam-luftveje-nedre, lh-pneumoni, rh-antibiotika-nedre
-  - Konflikt: DSAM 2024: vent-og-se-recept kan overvejes ved CRP 50–75 hos en ikke akut medtaget patient. Lægehåndbogen 2026 (ambulant): < 20 ingen antibiotika, 20–100 overvej vent-og-se, > 100 tilbyd antibiotika. Region Hovedstaden 2025: ved CRP < 50 hos ellers raske i god almentilstand kan man afvente antibiotika.
-  - CRP: < 20 taler stærkt imod bakteriel infektion. < 50 taler imod behandlingskrævende bakteriel pneumoni; > 50 kan antibiotika overvejes (DSAM). Se konflikten for vent-og-se.
-  - Gælder: diff-pneumoni, diff-bronkitis
-  - P: "CRP vurderet."
 - **beh-penicillin** [UDKAST] kilder: dsam-luftveje-nedre, rh-antibiotika-nedre, lh-pneumoni
-  - Voksne: penicillin V 1 mio. IE (660 mg) × 4 i 5 dage; 800 mg × 4 er ligeværdigt. Lægehåndbogen nævner også 2 mio. IE × 3 i 5 dage.
+  - Voksne: penicillin V 1 mio. IE (660 mg) × 4 i 5 dage; 800 mg × 4 ligeværdigt. LH: også 2 mio. IE × 3.
   - Gælder: diff-pneumoni
   - P: "Penicillin V 1 mio. IE × 4 i 5 dage."
 - **beh-penicillin-barn** [UDKAST] kilder: dsam-luftveje-nedre, rh-antibiotika-nedre, lh-pneumoni-boern
   - Konflikt: Børn: fordelt på 3 doser (DSAM 2024), 4 doser (Region Hovedstaden 2025), 3–4 doser, maks. 1200 mg × 4 (Lægehåndbogen 2026). Lægehåndbogen: hos relativt upåvirkede børn kan antibiotika udelades efter grundig information (ikke ved sprogbarriere, lav compliance eller manglende vaccination).
-  - Børn: penicillin V 50 mg/kg/døgn i 5 dage (antal døgndoser: se konflikten). Amoxicillin 50 mg/kg/døgn fordelt på 3 doser er alternativ (LH).
+  - Børn: penicillin V 50 mg/kg/døgn i 5 dage (antal doser: se konflikten). LH: amoxicillin 50 mg/kg/døgn ÷ 3 er alternativ.
   - Gælder: diff-pneumoni
   - P: "Penicillin V 50 mg/kg/døgn fordelt på 3 doser i 5 dage."
 - **beh-allergi** [UDKAST] kilder: dsam-luftveje-nedre, rh-antibiotika-nedre, lh-pneumoni
-  - Voksne med penicillinallergi: roxithromycin 150 mg × 2 (eller 300 mg × 1) i 5 dage. Lægehåndbogen nævner også clarithromycin 500 mg × 2 i 5 dage.
+  - Voksne med penicillinallergi: roxithromycin 150 mg × 2 (eller 300 mg × 1) i 5 dage. LH: også clarithromycin 500 mg × 2.
   - Gælder: diff-pneumoni
   - P: "Penicillinallergi: roxithromycin 150 mg × 2 i 5 dage."
 - **beh-allergi-barn** [UDKAST] kilder: dsam-luftveje-nedre, rh-antibiotika-nedre
-  - Børn med penicillinallergi: clarithromycin 15 mg/kg/døgn fordelt på 2 doser i 5 dage. Fra 40 kg kan roxithromycin 150 mg × 2 i 5 dage bruges (Region Hovedstaden).
+  - Børn med penicillinallergi: clarithromycin 15 mg/kg/døgn ÷ 2 i 5 dage. Fra 40 kg: roxithromycin 150 mg × 2 (Region H).
   - Gælder: diff-pneumoni
   - P: "Penicillinallergi: clarithromycin 15 mg/kg/døgn fordelt på 2 doser i 5 dage."
 - **beh-mycoplasma** [UDKAST] kilder: rh-antibiotika-nedre, lh-pneumoni, lh-pneumoni-boern
   - Konflikt: Region Hovedstaden 2025: verificeret mycoplasma eller chlamydia – 10 dage. Lægehåndbogen 2026 (voksne): ved mistanke om mykoplasma clarithromycin 500 mg × 2 eller roxithromycin i 5 dage. Lægehåndbogen 2026 (børn): clarithromycin 15 mg/kg/døgn fordelt på 2 doser (maks. 500 mg × 2) i 7 dage.
-  - Mycoplasma: makrolid i doser som ved penicillinallergi. Varighed: se konflikten.
+  - Makrolid i doser som ved penicillinallergi. Varighed: se konflikten.
   - Gælder: diff-mycoplasma
   - P: "Mycoplasma: makrolid."
+- **beh-kighoste** [UDKAST] kilder: lh-kighoste
+  - PCR fra nasopharynx ved hoste < 3 uger. Makrolid virker kun tidligt (ingen effekt efter 3 uger): azithromycin 10 mg/kg (maks. 500 mg) × 1 i 5 døgn, også til gravide. Smitter op til 3 uger; ikke efter 5 dages behandling. Profylakse til eksponerede børn < 2 år uden 2 vaccinationer.
+  - Gælder: diff-kighoste
+  - P: "Kighoste-PCR fra nasopharynx; makrolid, hvis hoste < 3 uger."
 - **beh-sikkerhedsnet** [UDKAST] kilder: lh-pneumoni, dsam-luftveje-nedre
-  - Kontakt ved forværring eller manglende bedring efter 2–3 dage på antibiotika. Overvej kontrol efter en uge, gerne med CRP.
+  - Kontakt ved forværring eller ingen bedring efter 2–3 dage. Overvej kontrol om en uge med CRP.
   - Gælder: diff-pneumoni, diff-mycoplasma
   - P: "Kontakt ved forværring eller manglende bedring efter 2–3 dage. Kontrol om 1 uge."
 - **beh-svigt** [UDKAST] kilder: dsam-luftveje-nedre, lh-pneumoni
-  - Behandlingssvigt efter 2–3 dage: overvej compliance, resistens og mikroorganismer, der ikke er følsomme for penicillin V. Skift til makrolid eller amoxicillin (DSAM). Overvej røntgen eller lungeultralyd og ekspektorat til dyrkning. Lægehåndbogen: overvej også legionella og tuberkulose.
+  - Svigt efter 2–3 dage: tjek compliance; skift til makrolid eller amoxicillin (DSAM). Overvej røntgen/lungeultralyd og ekspektorat til dyrkning. LH: tænk også legionella og tuberkulose.
   - Gælder: diff-pneumoni
   - P: "Behandlingssvigt: skift antibiotikum, overvej røntgen og ekspektorat til dyrkning."
 - **beh-kontrol-6-uger** [UDKAST] kilder: dsam-luftveje-nedre, lh-pneumoni
-  - Rygere over 40 år og gentagne pneumonier: kontrol efter ca. 6 uger, evt. med billeddiagnostik eller lungefunktion (DSAM). Lægehåndbogen: røntgen efter 6 uger hos rygere over 40 år og andre med øget risiko for lungekræft.
+  - Rygere over 40 år og gentagne pneumonier: kontrol efter ca. 6 uger, evt. røntgen eller lungefunktion (DSAM). LH: røntgen efter 6 uger ved øget risiko for lungekræft.
   - Gælder: diff-pneumoni
   - P: "Kontrol om ca. 6 uger mhp. røntgen af thorax."
 - **beh-kol-bronkodilatator** [UDKAST] kilder: lh-kol, rh-kol
-  - KOL-eksacerbation: øg dosis af β2-agonist, evt. kombineret med antikolinergikum (SABA/SAMA).
+  - Øg β2-agonist, evt. + antikolinergikum (SABA/SAMA).
   - Gælder: diff-kol
   - P: "Øget dosis af inhaleret bronkodilatator."
 - **beh-kol-prednisolon** [UDKAST] kilder: lh-kol, rh-kol
-  - KOL-eksacerbation med udtalt dyspnø eller bronkospasme: prednisolon 37,5 mg × 1 i 5 dage.
+  - Udtalt dyspnø eller bronkospasme: prednisolon 37,5 mg × 1 i 5 dage.
   - Gælder: diff-kol
   - P: "Prednisolon 37,5 mg × 1 i 5 dage."
 - **beh-kol-amoxicillin** [UDKAST] kilder: rh-antibiotika-nedre, lh-kol, rh-kol
   - Konflikt: Indikation: Region Hovedstadens antibiotikavejledning 2025 – alle tre kriterier (øget dyspnø, tiltagende ekspektoration, tiltagende purulens). Lægehåndbogen 2026 – to eller tre af kriterierne. Region Hovedstadens KOL-forløbsbeskrivelse 2022 – øget eller mere gul ekspektoration. Dosis: Lægehåndbogen 500 mg × 4; Region H-forløbsbeskrivelsen 750 mg × 3; antibiotikavejledningen begge.
-  - KOL-eksacerbation med øget dyspnø, øget og purulent ekspektorat: amoxicillin 500 mg × 4 i 5 dage (750 mg × 3 i 5 dage er alternativ). Ikke ved let opblussen uden påvirket almentilstand. Makrolider anbefales ikke. Evt. ekspektorat til dyrkning ved start (Region H).
+  - Dyspnø ↑, ekspektorat ↑ og purulent: amoxicillin 500 mg × 4 (eller 750 mg × 3) i 5 dage. Ikke ved let opblussen uden påvirket almentilstand. Ikke makrolid. Evt. ekspektorat til dyrkning (Region H).
   - Gælder: diff-kol
   - P: "Amoxicillin 500 mg × 4 i 5 dage."
 - **beh-kol-doxycyclin** [UDKAST] kilder: rh-antibiotika-nedre, lh-kol
   - Konflikt: Region Hovedstadens antibiotikavejledning 2025 og Lægehåndbogen 2026: 100 mg × 2 første døgn, derefter 100 mg × 1 i 4 dage. Region Hovedstadens KOL-forløbsbeskrivelse 2022: 200 mg × 1 i 7 dage.
-  - KOL-eksacerbation og penicillinallergi: doxycyclin 100 mg × 2 første døgn, derefter 100 mg × 1 i 4 dage.
+  - Penicillinallergi: doxycyclin 100 mg × 2 første døgn, derefter 100 mg × 1 i 4 dage.
   - Gælder: diff-kol
   - P: "Penicillinallergi: doxycyclin 100 mg × 2 første døgn, derefter 100 mg × 1 i 4 dage."
 
 ## Henvisning
 
 - **Akut indlæggelse** (hen-indlaeggelse, akut, national) [UDKAST] kilder: dsam-luftveje-nedre, lh-pneumoni, rh-antibiotika-nedre
-  - Pneumoni med CRB-65 3–4 (overvej ved 2); saturation < 92 % eller hviledyspnø (LH), < 93 % hos i øvrigt raske voksne (DSAM: overvej). Overvej også ved bopæl alene, høj alder eller svær komorbiditet.
+  - CRB-65 3–4 (overvej ved 2); saturation < 92 % eller hviledyspnø (LH); overvej ved < 93 % (DSAM), bopæl alene, høj alder, svær komorbiditet.
   - P: "Indlagt akut mhp. pneumoni."
-- **Pædiatrisk afdeling (akut)** (hen-paediatri, akut, national) [UDKAST] kilder: dsam-luftveje-nedre, lh-pneumoni-boern
-  - Barn under 3 måneder med tegn på pneumoni, eller barn med faretegn (indtrækninger, apnø, cyanose, hypoxæmi, dehydrering, sløv/slap).
+- **Pædiatrisk afdeling (akut)** (hen-paediatri, akut, national) [UDKAST] kilder: dsam-luftveje-nedre, lh-pneumoni-boern, lh-kighoste
+  - Under 3 mdr. med tegn på pneumoni; barn med faretegn (indtrækninger, apnø, cyanose, hypoxæmi, dehydrering); spædbarn med svære hosteanfald eller spiseproblemer.
   - P: "Henvist akut til pædiatrisk vurdering."
 - **Akut indlæggelse (KOL)** (hen-kol-indlaeggelse, akut, national) [UDKAST] kilder: lh-kol
-  - KOL-eksacerbation med hviledyspnø, der påvirker evnen til at spise, drikke, gå og sove; nyopstået cyanose eller ødemer; manglende respons på behandling; mistanke om pneumoni eller pneumothorax; dårlige hjemmeforhold.
+  - Hviledyspnø, så patienten ikke kan spise, drikke, gå eller sove; ny cyanose eller ødemer; manglende respons; mistanke om pneumoni/pneumothorax; dårlige hjemmeforhold.
   - P: "Indlagt akut mhp. KOL-eksacerbation."
 - **Pakkeforløb lungekræft (CT thorax)** (hen-pakkeforloeb, subakut, Region Hovedstaden) [UDKAST] kilder: rh-lungekraeft
-  - Hæmoptyse; eller over 40 år med tobaksanamnese og hoste > 4–6 uger, nytilkommen åndenød med unormal spirometri, stridor eller almensymptomer. CT af thorax og øvre abdomen med kontrast inden for 7 dage; malignitetssuspekte fund → infiltratenhed. Specialistrådgivning 3869 7753.
+  - Hæmoptyse; eller over 40 år med tobaksanamnese og alarmsymptom (se Obs diagnoser). CT thorax og øvre abdomen inden for 7 dage; suspekte fund → infiltratenhed. Rådgivning 3869 7753.
   - P: "Henvist til CT af thorax og øvre abdomen i pakkeforløb for lungekræft."
 - **Privatpraktiserende speciallæge i lungesygdomme** (hen-privat-lunge, elektiv, national) [UDKAST] kilder: sst-lungesygdomme, lh-bronkitis
-  - Udredning af åndenød eller hoste og vurdering og behandling af astma og KOL – fx hoste > 4 uger uden mistanke om lungekræft eller gentagne langvarige forløb. Lungekræft udredes ikke i speciallægepraksis.
+  - Udredning af hoste eller åndenød; astma og KOL. Fx hoste > 4 uger uden mistanke om lungekræft (den udredes ikke i speciallægepraksis).
   - P: "Henvist til speciallæge i lungesygdomme mhp. udredning af langvarig hoste."
 - **Lungemedicinsk afdeling (KOL)** (hen-lungemedicinsk, elektiv, Region Hovedstaden) [UDKAST] kilder: lh-kol, rh-kol
-  - Tvivl om diagnosen, dårligt respons, gentagne eksacerbationer trods behandling, saturation < 92 % (a-punktur, evt. ilt), mistanke om α1-antitrypsinmangel eller fibrose. Telefonisk rådgivning før henvisning: Bispebjerg/Frederiksberg 2945 8639.
+  - Tvivl om diagnosen, dårligt respons, gentagne eksacerbationer trods behandling, saturation < 92 % (a-punktur), mistanke om α1-antitrypsinmangel eller fibrose. Ring før henvisning: Bispebjerg/Frederiksberg 2945 8639.
   - P: "Henvist til lungemedicinsk ambulatorium."
 
 ## Kilder
@@ -229,6 +235,7 @@
 - lh-pneumoni-boern: Lægehåndbogen 2026, Lungebetændelse hos børn, tjekket 2026-12-14
 - lh-bronkitis: Lægehåndbogen 2026, Bronkitis, akut, tjekket 2026-12-14
 - lh-kol: Lægehåndbogen 2026, KOL, afsnit Behandling af eksacerbationer og Henvisning, tjekket 2026-12-14
+- lh-kighoste: Lægehåndbogen 2024, Kighoste, tjekket 2026-12-14
 - lh-lungeemboli: Lægehåndbogen 2022, Lungeemboli, tjekket 2026-12-14
 - rh-kol: Region Hovedstaden 2022, Forløbsbeskrivelse: KOL (eksacerbation, henvisning, telefonisk rådgivning), tjekket 2026-12-14
 - rh-lungekraeft: Region Hovedstaden 2022, Forløbsbeskrivelse: Lungekræft (alarmsymptomer og pakkeforløb), tjekket 2026-12-14

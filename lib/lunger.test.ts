@@ -70,6 +70,18 @@ describe("lunger: antibiotikaforslag", () => {
     });
   }
 
+  it("kighoste: PCR/makrolid foreslås; spædbarn henvises akut", () => {
+    expect(planForslag(lunger, { patient: "voksen" }, ["diff-kighoste"]).forslag).toEqual(["beh-kighoste"]);
+    expect(planForslag(lunger, { patient: "spaed" }, ["diff-kighoste"]).forslag).toContain("hen-paediatri");
+  });
+
+  it("privatpraktiserende lungelæge foreslås kun for voksne ikke-rygere med hoste > 4 uger", () => {
+    const svar: Svar = { patient: "voksen", varighed: "over4", baggrund: ["ingen"] };
+    expect(planForslag(lunger, svar, ["diff-bronkitis"]).forslag).toContain("hen-privat-lunge");
+    expect(planForslag(lunger, synligeSvar(lunger, { ...svar, patient: "barn" }), ["diff-bronkitis"]).forslag).not.toContain("hen-privat-lunge");
+    expect(planForslag(lunger, { ...svar, baggrund: ["ryger"] }, ["diff-bronkitis"]).forslag).not.toContain("hen-privat-lunge");
+  });
+
   it("rygere over 40 år får forslag om kontrol efter 6 uger", () => {
     const svar: Svar = { patient: "voksen", alder: "65plus", baggrund: ["ryger"] };
     expect(planForslag(lunger, svar, ["diff-pneumoni"]).forslag).toContain("beh-kontrol-6-uger");
@@ -93,6 +105,11 @@ describe("lunger: Obs diagnoser", () => {
     const svar: Svar = { patient: "voksen", alder: "40til64", baggrund: ["ryger"], varighed: "over4" };
     expect(matcher(svar)).toEqual(["flag-lungekraeft"]);
     expect(matcher({ ...svar, alder: "under40" })).toEqual([]);
+  });
+
+  it("pleurasmerter med dyspnø fremhæver lungeemboli; pleurasmerter alene gør ikke", () => {
+    expect(matcher({ symptomer: ["pleura", "dyspnoe"] })).toEqual(["flag-lungeemboli"]);
+    expect(matcher({ symptomer: ["pleura"] })).toEqual([]);
   });
 
   it("spædbarn under 3 mdr fremhæver børnenes faretegn", () => {

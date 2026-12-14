@@ -82,14 +82,15 @@ export const lunger: Region = {
           label: "Symptomer",
           type: "flere",
           hjaelp:
-            "KOL-eksacerbation: øget dyspnø, øget ekspektorat og purulent ekspektorat er kriterierne for antibiotika (Region H 2025, Lægehåndbogen 2026). Purulent ekspektorat alene er ikke tegn på bakteriel infektion (DSAM 2024)",
+            "KOL: dyspnø ↑, ekspektorat ↑ og purulent er antibiotikakriterierne (Region H 2025, LH 2026). Purulent alene er ikke tegn på bakteriel infektion (DSAM 2024)",
           valg: [
             { id: "hoste", label: "Hoste", notat: "Hoste." },
-            { id: "dyspnoe", label: "Øget dyspnø", notat: "Øget dyspnø." },
-            { id: "ekspektorat", label: "Øget ekspektorat", notat: "Øget ekspektorat." },
-            { id: "purulent", label: "Purulent ekspektorat", notat: "Purulent ekspektorat." },
-            { id: "pleura", label: "Smerter ved inspiration", notat: "Smerter ved inspiration." },
-            { id: "hvaesen", label: "Hvæsen/piben", notat: "Hvæsen/piben." }
+            { id: "anfald", label: "Hosteanfald", notat: "Anfaldsvis hoste." },
+            { id: "dyspnoe", label: "Dyspnø ↑", notat: "Øget dyspnø." },
+            { id: "ekspektorat", label: "Ekspektorat ↑", notat: "Øget ekspektorat." },
+            { id: "purulent", label: "Purulent", notat: "Purulent ekspektorat." },
+            { id: "pleura", label: "Pleurasmerter", notat: "Smerter ved inspiration." },
+            { id: "hvaesen", label: "Hvæsen", notat: "Hvæsen/piben." }
           ]
         },
         {
@@ -273,6 +274,15 @@ export const lunger: Region = {
       sidstTjekket: "2026-12-14"
     },
     {
+      id: "lh-kighoste",
+      udgiver: "Lægehåndbogen",
+      dansk: true,
+      titel: "Kighoste",
+      aar: 2024,
+      url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/paediatri/tilstande-og-sygdomme/infektioner/kighoste/",
+      sidstTjekket: "2026-12-14"
+    },
+    {
       id: "lh-lungeemboli",
       udgiver: "Lægehåndbogen",
       dansk: true,
@@ -358,7 +368,7 @@ export const lunger: Region = {
     {
       id: "flag-svaer-pneumoni",
       tekst:
-        "Mulig svær pneumoni eller sepsis: konfusion, takypnø, systolisk BT < 90 eller diastolisk ≤ 60 mmHg, perifer cyanose, tegn på septisk shock. Konfusion er ofte fremtrædende hos ældre.",
+        "Mulig svær pneumoni/sepsis: konfusion (ofte hos ældre), takypnø, BT sys < 90 eller dia ≤ 60, perifer cyanose, septisk shock.",
       handling: "CRB-65 3–4: indlæggelse. CRB-65 2: overvej indlæggelse.",
       kilder: ["dsam-luftveje-nedre", "lh-pneumoni", "rh-antibiotika-nedre"],
       status: "UDKAST",
@@ -372,8 +382,8 @@ export const lunger: Region = {
     },
     {
       id: "flag-hypoxi",
-      tekst: "Hypoxi eller hviledyspnø: saturation < 93 % hos i øvrigt raske voksne (DSAM); < 92 % eller hviledyspnø (Lægehåndbogen).",
-      handling: "DSAM: overvej indlæggelse ved < 93 %. Lægehåndbogen: bør indlægges ved < 92 % eller hviledyspnø.",
+      tekst: "Hypoxi eller hviledyspnø: lav saturation eller dyspnø i hvile.",
+      handling: "< 92 % eller hviledyspnø: indlæggelse (LH). < 93 % hos i øvrigt raske voksne: overvej indlæggelse (DSAM).",
       kilder: ["dsam-luftveje-nedre", "lh-pneumoni"],
       status: "UDKAST",
       fremhaevHvis: [[{ felt: "sat", er: "92" }], [{ felt: "sat", er: "under92" }], [{ felt: "roedeflag", er: "hviledyspnoe" }]]
@@ -381,9 +391,9 @@ export const lunger: Region = {
     {
       id: "flag-boern",
       tekst:
-        "Barn med faretegn: moderate til svære indtrækninger, apnø, cyanose, kapillærrespons > 3 sek., sløv/slap, saturation < 90 %. Takypnø: > 50/min ved 3–12 mdr., > 40/min hos ældre børn (DSAM). Under 3 måneder med tegn på pneumoni.",
-      handling: "Under 3 måneder: akut vurdering på pædiatrisk afdeling. Hypoxæmi og svær pneumoni: indlæggelse.",
-      kilder: ["dsam-luftveje-nedre", "lh-pneumoni-boern"],
+        "Barn med faretegn: indtrækninger, apnø, cyanose, kapillærrespons > 3 sek., sløv/slap, saturation < 90 %, RF > 50 (3–12 mdr.) / > 40 (ældre). Spædbarn med svære hosteanfald eller spiseproblemer (kighoste).",
+      handling: "Under 3 mdr. med tegn på pneumoni: akut pædiatrisk vurdering. Hypoxæmi eller svær pneumoni: indlæggelse.",
+      kilder: ["dsam-luftveje-nedre", "lh-pneumoni-boern", "lh-kighoste"],
       status: "UDKAST",
       fremhaevHvis: [
         [{ felt: "patient", er: "spaed" }],
@@ -397,7 +407,7 @@ export const lunger: Region = {
     {
       id: "flag-lungeemboli",
       tekst:
-        "Mulig lungeemboli: akut dyspnø, stikkende smerter ved vejrtrækning, hæmoptyse, takykardi og takypnø. Symptomer på DVT mangler hos mindst halvdelen. Kan være svær at skelne fra pneumoni.",
+        "Mulig lungeemboli: akut dyspnø, stikkende smerter ved vejrtrækning, hæmoptyse, takykardi. DVT-symptomer mangler hos mindst halvdelen; kan ligne pneumoni.",
       handling: "Ved klinisk mistanke: akut indlæggelse.",
       kilder: ["lh-lungeemboli", "lh-pneumoni"],
       status: "UDKAST",
@@ -405,14 +415,14 @@ export const lunger: Region = {
         [{ felt: "roedeflag", er: "haemoptyse" }],
         [
           { felt: "symptomer", er: "pleura" },
-          { felt: "feber", er: "nej" }
+          { felt: "symptomer", er: "dyspnoe" }
         ]
       ]
     },
     {
       id: "flag-kol-indlaeggelse",
       tekst:
-        "KOL-eksacerbation med indlæggelsesbehov: dyspnø i hvile, der påvirker evnen til at spise, drikke, gå rundt og sove; nyopstået cyanose eller perifere ødemer; manglende respons på behandling; nye arytmier; mistanke om pneumoni eller pneumothorax.",
+        "KOL med indlæggelsesbehov: hviledyspnø, så patienten ikke kan spise, drikke, gå eller sove; ny cyanose eller ødemer; manglende respons; nye arytmier; mistanke om pneumoni/pneumothorax.",
       handling: "Indlæggelse.",
       kilder: ["lh-kol"],
       status: "UDKAST",
@@ -430,8 +440,8 @@ export const lunger: Region = {
     {
       id: "flag-lungekraeft",
       tekst:
-        "Mulig lungekræft: hæmoptyse (uanset alder og rygning). Over 40 år med tobaksanamnese: hoste i over 4–6 uger, ændret hostemønster ved kronisk bronkitis, nytilkommen åndenød med unormal spirometri uden anden forklaring, stridor af ukendt årsag, træthed, vægttab. Pneumoni kan være et symptom.",
-      handling: "Pakkeforløb: CT af thorax og øvre abdomen med kontrast inden for 7 kalenderdage. Specialistrådgivning hverdage 8–15: 3869 7753.",
+        "Mulig lungekræft: hæmoptyse (alle). Over 40 år med tobaksanamnese: hoste > 4–6 uger, ændret hostemønster, ny åndenød med unormal spirometri, stridor, vægttab, træthed.",
+      handling: "Pakkeforløb: CT thorax og øvre abdomen inden for 7 dage. Rådgivning hverdage 8–15: 3869 7753.",
       kilder: ["rh-lungekraeft"],
       status: "UDKAST",
       fremhaevHvis: [
@@ -469,10 +479,10 @@ export const lunger: Region = {
       id: "diff-pneumoni",
       navn: "Pneumoni",
       kendetegn: [
-        "Klinisk diagnose hos voksne kræver alle tre: hoste og mindst ét andet symptom, påvirket almentilstand og mindst ét andet objektivt fund (DSAM).",
-        "Fund: feber > 38,0, takypnø, krepitation, dæmpning, nedsat saturation, takykardi > 100, CRP ≥ 50.",
-        "CRP < 50 taler imod behandlingskrævende bakteriel pneumoni; brug CRP < 24 timer fra debut med forsigtighed.",
-        "Røntgen ved diagnostisk usikkerhed, behandlingssvigt eller langvarigt forløb."
+        "Voksne kræver alle tre: hoste + ét andet symptom, påvirket almentilstand, ét andet objektivt fund (DSAM).",
+        "Fund: feber > 38,0, takypnø, krepitation, dæmpning, lav saturation, puls > 100, CRP ≥ 50.",
+        "CRP < 20 taler stærkt imod, < 50 imod behandlingskrævende bakteriel pneumoni; forsigtighed < 24 timer fra debut.",
+        "Røntgen ved usikker diagnose, behandlingssvigt eller langvarigt forløb."
       ],
       notat: "Pneumoni.",
       foreneligHvis: [
@@ -488,15 +498,20 @@ export const lunger: Region = {
         [{ felt: "crp", er: "over100" }]
       ],
       kilder: ["dsam-luftveje-nedre", "lh-pneumoni", "rh-antibiotika-nedre"],
-      status: "UDKAST"
+      status: "UDKAST",
+      konflikt: {
+        beskrivelse:
+          "Vent-og-se efter CRP: DSAM 2024 – vent-og-se-recept kan overvejes ved CRP 50–75 hos en ikke akut medtaget patient. Lægehåndbogen 2026 (ambulant) – < 20 ingen antibiotika, 20–100 overvej vent-og-se, > 100 tilbyd antibiotika. Region Hovedstaden 2025 – ved CRP < 50 hos ellers raske i god almentilstand kan man afvente antibiotika.",
+        kilder: ["dsam-luftveje-nedre", "lh-pneumoni", "rh-antibiotika-nedre"]
+      }
     },
     {
       id: "diff-mycoplasma",
       navn: "Atypisk pneumoni (mycoplasma)",
       kendetegn: [
-        "CRP 20–40 efter over en uges sygdom kan ses ved atypisk pneumoni.",
-        "Børn: sjælden under 5 år; overvej ved symptomer i over ca. 6 dage, manglende effekt af penicillin, lav CRP, hoste i familien.",
-        "PCR for mycoplasma er sjældent indiceret i almen praksis (DSAM) og skelner ikke bærertilstand fra infektion (LH)."
+        "CRP 20–40 efter over en uges sygdom.",
+        "Børn: sjælden under 5 år; tænk på det ved symptomer > 6 dage, svigt på penicillin, lav CRP, hoste i familien.",
+        "PCR sjældent indiceret i almen praksis (DSAM); skelner ikke bærertilstand fra infektion (LH)."
       ],
       notat: "Mulig atypisk pneumoni.",
       foreneligHvis: [
@@ -512,9 +527,9 @@ export const lunger: Region = {
       id: "diff-kol",
       navn: "KOL-eksacerbation",
       kendetegn: [
-        "Pludselig forværring af dyspnø, hoste og/eller ekspektorat ud over den daglige variation.",
-        "Antibiotikakriterier: øget dyspnø, øget ekspektorat og purulent ekspektorat (se konflikten under amoxicillin). Feber og forhøjet CRP styrker indikationen (LH).",
-        "Overvej, om det er en egentlig pneumoni."
+        "Pludselig forværring af dyspnø, hoste og/eller ekspektorat ud over dag-til-dag-variationen.",
+        "Antibiotika: dyspnø ↑, ekspektorat ↑, purulent (se konflikten under amoxicillin). Feber og høj CRP styrker indikationen (LH).",
+        "Overvej, om det er pneumoni."
       ],
       notat: "KOL-eksacerbation.",
       foreneligHvis: [[{ felt: "baggrund", er: "kol" }]],
@@ -564,6 +579,19 @@ export const lunger: Region = {
       ],
       kilder: ["lh-pneumoni"],
       status: "UDKAST"
+    },
+    {
+      id: "diff-kighoste",
+      navn: "Kighoste",
+      kendetegn: [
+        "Anfaldsvis hoste, ofte om natten, med kigen og opkastning. Voksne og vaccinerede: ofte langvarig tør hoste uden kigen.",
+        "Katarralt stadie 1–2 uger, hosteanfald 2–4 uger (op til 8 eller mere), rekonvalescens 1–4 uger.",
+        "PCR fra nasopharynx ved hoste under 3 uger."
+      ],
+      notat: "Mulig kighoste.",
+      foreneligHvis: [[{ felt: "symptomer", er: "anfald" }]],
+      kilder: ["lh-kighoste", "lh-bronkitis", "dsam-luftveje-nedre"],
+      status: "UDKAST"
     }
   ],
 
@@ -571,7 +599,7 @@ export const lunger: Region = {
     {
       id: "beh-bronkitis",
       tekst:
-        "Akut bronkitis: ingen antibiotika (forkorter ikke forløbet). Symptomatisk, evt. paracetamol; hostestillende midler anbefales ikke. Fortæl, at hosten kan vare længe.",
+        "Ingen antibiotika (forkorter ikke forløbet). Evt. paracetamol; hostestillende midler anbefales ikke. Fortæl, at hosten kan vare længe.",
       notat: "Ingen antibiotika. Informeret om, at hosten kan vare flere uger.",
       gaelderFor: ["diff-bronkitis"],
       forslagVed: ["diff-bronkitis"],
@@ -580,7 +608,7 @@ export const lunger: Region = {
     },
     {
       id: "beh-beta2",
-      tekst: "β2-agonist kun ved hvæsen/piben eller ronchi; ingen effekt på hoste uden obstruktion.",
+      tekst: "β2-agonist kun ved hvæsen eller ronchi; virker ikke på hoste uden obstruktion.",
       notat: "β2-agonist ved behov.",
       gaelderFor: ["diff-bronkitis"],
       forslagVed: ["diff-bronkitis"],
@@ -590,7 +618,7 @@ export const lunger: Region = {
     },
     {
       id: "beh-hoste-4-uger",
-      tekst: "Hoste i over 4 uger: se patienten igen og udred for anden årsag (astma, KOL, lungekræft, bronkiektasier). Rygestop anbefales.",
+      tekst: "Hoste > 4 uger: se igen og udred for astma, KOL, lungekræft, bronkiektasier. Rygestop.",
       notat: "Hoste > 4 uger: udredning for anden årsag.",
       gaelderFor: ["diff-bronkitis"],
       forslagVed: ["diff-bronkitis"],
@@ -598,25 +626,11 @@ export const lunger: Region = {
       kilder: ["lh-bronkitis"],
       status: "UDKAST"
     },
-    {
-      id: "beh-crp",
-      tekst:
-        "CRP: < 20 taler stærkt imod bakteriel infektion. < 50 taler imod behandlingskrævende bakteriel pneumoni; > 50 kan antibiotika overvejes (DSAM). Se konflikten for vent-og-se.",
-      notat: "CRP vurderet.",
-      gaelderFor: ["diff-pneumoni", "diff-bronkitis"],
-      kilder: ["dsam-luftveje-nedre", "lh-pneumoni", "rh-antibiotika-nedre"],
-      status: "UDKAST",
-      konflikt: {
-        beskrivelse:
-          "DSAM 2024: vent-og-se-recept kan overvejes ved CRP 50–75 hos en ikke akut medtaget patient. Lægehåndbogen 2026 (ambulant): < 20 ingen antibiotika, 20–100 overvej vent-og-se, > 100 tilbyd antibiotika. Region Hovedstaden 2025: ved CRP < 50 hos ellers raske i god almentilstand kan man afvente antibiotika.",
-        kilder: ["dsam-luftveje-nedre", "lh-pneumoni", "rh-antibiotika-nedre"]
-      }
-    },
     // Antibiotikaforslag afhænger af patient og allergi: kun det punkt, der passer, foreslås.
     // Er et af felterne ubesvaret, foreslås intet antibiotikum.
     {
       id: "beh-penicillin",
-      tekst: "Voksne: penicillin V 1 mio. IE (660 mg) × 4 i 5 dage; 800 mg × 4 er ligeværdigt. Lægehåndbogen nævner også 2 mio. IE × 3 i 5 dage.",
+      tekst: "Voksne: penicillin V 1 mio. IE (660 mg) × 4 i 5 dage; 800 mg × 4 ligeværdigt. LH: også 2 mio. IE × 3.",
       notat: "Penicillin V 1 mio. IE × 4 i 5 dage.",
       gaelderFor: ["diff-pneumoni"],
       forslagVed: ["diff-pneumoni"],
@@ -631,7 +645,7 @@ export const lunger: Region = {
     },
     {
       id: "beh-penicillin-barn",
-      tekst: "Børn: penicillin V 50 mg/kg/døgn i 5 dage (antal døgndoser: se konflikten). Amoxicillin 50 mg/kg/døgn fordelt på 3 doser er alternativ (LH).",
+      tekst: "Børn: penicillin V 50 mg/kg/døgn i 5 dage (antal doser: se konflikten). LH: amoxicillin 50 mg/kg/døgn ÷ 3 er alternativ.",
       notat: "Penicillin V 50 mg/kg/døgn fordelt på 3 doser i 5 dage.",
       gaelderFor: ["diff-pneumoni"],
       forslagVed: ["diff-pneumoni"],
@@ -652,7 +666,7 @@ export const lunger: Region = {
     {
       id: "beh-allergi",
       tekst:
-        "Voksne med penicillinallergi: roxithromycin 150 mg × 2 (eller 300 mg × 1) i 5 dage. Lægehåndbogen nævner også clarithromycin 500 mg × 2 i 5 dage.",
+        "Voksne med penicillinallergi: roxithromycin 150 mg × 2 (eller 300 mg × 1) i 5 dage. LH: også clarithromycin 500 mg × 2.",
       notat: "Penicillinallergi: roxithromycin 150 mg × 2 i 5 dage.",
       gaelderFor: ["diff-pneumoni"],
       forslagVed: ["diff-pneumoni"],
@@ -668,7 +682,7 @@ export const lunger: Region = {
     {
       id: "beh-allergi-barn",
       tekst:
-        "Børn med penicillinallergi: clarithromycin 15 mg/kg/døgn fordelt på 2 doser i 5 dage. Fra 40 kg kan roxithromycin 150 mg × 2 i 5 dage bruges (Region Hovedstaden).",
+        "Børn med penicillinallergi: clarithromycin 15 mg/kg/døgn ÷ 2 i 5 dage. Fra 40 kg: roxithromycin 150 mg × 2 (Region H).",
       notat: "Penicillinallergi: clarithromycin 15 mg/kg/døgn fordelt på 2 doser i 5 dage.",
       gaelderFor: ["diff-pneumoni"],
       forslagVed: ["diff-pneumoni"],
@@ -683,7 +697,7 @@ export const lunger: Region = {
     },
     {
       id: "beh-mycoplasma",
-      tekst: "Mycoplasma: makrolid i doser som ved penicillinallergi. Varighed: se konflikten.",
+      tekst: "Makrolid i doser som ved penicillinallergi. Varighed: se konflikten.",
       notat: "Mycoplasma: makrolid.",
       gaelderFor: ["diff-mycoplasma"],
       kilder: ["rh-antibiotika-nedre", "lh-pneumoni", "lh-pneumoni-boern"],
@@ -695,8 +709,18 @@ export const lunger: Region = {
       }
     },
     {
+      id: "beh-kighoste",
+      tekst:
+        "PCR fra nasopharynx ved hoste < 3 uger. Makrolid virker kun tidligt (ingen effekt efter 3 uger): azithromycin 10 mg/kg (maks. 500 mg) × 1 i 5 døgn, også til gravide. Smitter op til 3 uger; ikke efter 5 dages behandling. Profylakse til eksponerede børn < 2 år uden 2 vaccinationer.",
+      notat: "Kighoste-PCR fra nasopharynx; makrolid, hvis hoste < 3 uger.",
+      gaelderFor: ["diff-kighoste"],
+      forslagVed: ["diff-kighoste"],
+      kilder: ["lh-kighoste"],
+      status: "UDKAST"
+    },
+    {
       id: "beh-sikkerhedsnet",
-      tekst: "Kontakt ved forværring eller manglende bedring efter 2–3 dage på antibiotika. Overvej kontrol efter en uge, gerne med CRP.",
+      tekst: "Kontakt ved forværring eller ingen bedring efter 2–3 dage. Overvej kontrol om en uge med CRP.",
       notat: "Kontakt ved forværring eller manglende bedring efter 2–3 dage. Kontrol om 1 uge.",
       gaelderFor: ["diff-pneumoni", "diff-mycoplasma"],
       forslagVed: ["diff-pneumoni"],
@@ -706,7 +730,7 @@ export const lunger: Region = {
     {
       id: "beh-svigt",
       tekst:
-        "Behandlingssvigt efter 2–3 dage: overvej compliance, resistens og mikroorganismer, der ikke er følsomme for penicillin V. Skift til makrolid eller amoxicillin (DSAM). Overvej røntgen eller lungeultralyd og ekspektorat til dyrkning. Lægehåndbogen: overvej også legionella og tuberkulose.",
+        "Svigt efter 2–3 dage: tjek compliance; skift til makrolid eller amoxicillin (DSAM). Overvej røntgen/lungeultralyd og ekspektorat til dyrkning. LH: tænk også legionella og tuberkulose.",
       notat: "Behandlingssvigt: skift antibiotikum, overvej røntgen og ekspektorat til dyrkning.",
       gaelderFor: ["diff-pneumoni"],
       kilder: ["dsam-luftveje-nedre", "lh-pneumoni"],
@@ -715,7 +739,7 @@ export const lunger: Region = {
     {
       id: "beh-kontrol-6-uger",
       tekst:
-        "Rygere over 40 år og gentagne pneumonier: kontrol efter ca. 6 uger, evt. med billeddiagnostik eller lungefunktion (DSAM). Lægehåndbogen: røntgen efter 6 uger hos rygere over 40 år og andre med øget risiko for lungekræft.",
+        "Rygere over 40 år og gentagne pneumonier: kontrol efter ca. 6 uger, evt. røntgen eller lungefunktion (DSAM). LH: røntgen efter 6 uger ved øget risiko for lungekræft.",
       notat: "Kontrol om ca. 6 uger mhp. røntgen af thorax.",
       gaelderFor: ["diff-pneumoni"],
       forslagVed: ["diff-pneumoni"],
@@ -734,7 +758,7 @@ export const lunger: Region = {
     },
     {
       id: "beh-kol-bronkodilatator",
-      tekst: "KOL-eksacerbation: øg dosis af β2-agonist, evt. kombineret med antikolinergikum (SABA/SAMA).",
+      tekst: "Øg β2-agonist, evt. + antikolinergikum (SABA/SAMA).",
       notat: "Øget dosis af inhaleret bronkodilatator.",
       gaelderFor: ["diff-kol"],
       forslagVed: ["diff-kol"],
@@ -743,7 +767,7 @@ export const lunger: Region = {
     },
     {
       id: "beh-kol-prednisolon",
-      tekst: "KOL-eksacerbation med udtalt dyspnø eller bronkospasme: prednisolon 37,5 mg × 1 i 5 dage.",
+      tekst: "Udtalt dyspnø eller bronkospasme: prednisolon 37,5 mg × 1 i 5 dage.",
       notat: "Prednisolon 37,5 mg × 1 i 5 dage.",
       gaelderFor: ["diff-kol"],
       forslagVed: ["diff-kol"],
@@ -755,7 +779,7 @@ export const lunger: Region = {
       // Foreslås kun, når alle tre kriterier er til stede: der er kilderne enige (Region H: alle tre; LH: to af tre).
       id: "beh-kol-amoxicillin",
       tekst:
-        "KOL-eksacerbation med øget dyspnø, øget og purulent ekspektorat: amoxicillin 500 mg × 4 i 5 dage (750 mg × 3 i 5 dage er alternativ). Ikke ved let opblussen uden påvirket almentilstand. Makrolider anbefales ikke. Evt. ekspektorat til dyrkning ved start (Region H).",
+        "Dyspnø ↑, ekspektorat ↑ og purulent: amoxicillin 500 mg × 4 (eller 750 mg × 3) i 5 dage. Ikke ved let opblussen uden påvirket almentilstand. Ikke makrolid. Evt. ekspektorat til dyrkning (Region H).",
       notat: "Amoxicillin 500 mg × 4 i 5 dage.",
       gaelderFor: ["diff-kol"],
       forslagVed: ["diff-kol"],
@@ -777,7 +801,7 @@ export const lunger: Region = {
     },
     {
       id: "beh-kol-doxycyclin",
-      tekst: "KOL-eksacerbation og penicillinallergi: doxycyclin 100 mg × 2 første døgn, derefter 100 mg × 1 i 4 dage.",
+      tekst: "Penicillinallergi: doxycyclin 100 mg × 2 første døgn, derefter 100 mg × 1 i 4 dage.",
       notat: "Penicillinallergi: doxycyclin 100 mg × 2 første døgn, derefter 100 mg × 1 i 4 dage.",
       gaelderFor: ["diff-kol"],
       forslagVed: ["diff-kol"],
@@ -804,7 +828,7 @@ export const lunger: Region = {
       id: "hen-indlaeggelse",
       til: "Akut indlæggelse",
       kriterier:
-        "Pneumoni med CRB-65 3–4 (overvej ved 2); saturation < 92 % eller hviledyspnø (LH), < 93 % hos i øvrigt raske voksne (DSAM: overvej). Overvej også ved bopæl alene, høj alder eller svær komorbiditet.",
+        "CRB-65 3–4 (overvej ved 2); saturation < 92 % eller hviledyspnø (LH); overvej ved < 93 % (DSAM), bopæl alene, høj alder, svær komorbiditet.",
       hast: "akut",
       gyldighed: "national",
       gaelderFor: ["diff-pneumoni"],
@@ -817,21 +841,21 @@ export const lunger: Region = {
     {
       id: "hen-paediatri",
       til: "Pædiatrisk afdeling (akut)",
-      kriterier: "Barn under 3 måneder med tegn på pneumoni, eller barn med faretegn (indtrækninger, apnø, cyanose, hypoxæmi, dehydrering, sløv/slap).",
+      kriterier: "Under 3 mdr. med tegn på pneumoni; barn med faretegn (indtrækninger, apnø, cyanose, hypoxæmi, dehydrering); spædbarn med svære hosteanfald eller spiseproblemer.",
       hast: "akut",
       gyldighed: "national",
-      gaelderFor: ["diff-pneumoni"],
-      forslagVed: ["diff-pneumoni"],
+      gaelderFor: ["diff-pneumoni", "diff-kighoste"],
+      forslagVed: ["diff-pneumoni", "diff-kighoste"],
       foreslaaHvis: [[{ felt: "patient", er: "spaed" }], [{ felt: "roedeflag", er: "indtraekninger" }]],
       notat: "Henvist akut til pædiatrisk vurdering.",
-      kilder: ["dsam-luftveje-nedre", "lh-pneumoni-boern"],
+      kilder: ["dsam-luftveje-nedre", "lh-pneumoni-boern", "lh-kighoste"],
       status: "UDKAST"
     },
     {
       id: "hen-kol-indlaeggelse",
       til: "Akut indlæggelse (KOL)",
       kriterier:
-        "KOL-eksacerbation med hviledyspnø, der påvirker evnen til at spise, drikke, gå og sove; nyopstået cyanose eller ødemer; manglende respons på behandling; mistanke om pneumoni eller pneumothorax; dårlige hjemmeforhold.",
+        "Hviledyspnø, så patienten ikke kan spise, drikke, gå eller sove; ny cyanose eller ødemer; manglende respons; mistanke om pneumoni/pneumothorax; dårlige hjemmeforhold.",
       hast: "akut",
       gyldighed: "national",
       gaelderFor: ["diff-kol"],
@@ -845,7 +869,7 @@ export const lunger: Region = {
       id: "hen-pakkeforloeb",
       til: "Pakkeforløb lungekræft (CT thorax)",
       kriterier:
-        "Hæmoptyse; eller over 40 år med tobaksanamnese og hoste > 4–6 uger, nytilkommen åndenød med unormal spirometri, stridor eller almensymptomer. CT af thorax og øvre abdomen med kontrast inden for 7 dage; malignitetssuspekte fund → infiltratenhed. Specialistrådgivning 3869 7753.",
+        "Hæmoptyse; eller over 40 år med tobaksanamnese og alarmsymptom (se Obs diagnoser). CT thorax og øvre abdomen inden for 7 dage; suspekte fund → infiltratenhed. Rådgivning 3869 7753.",
       hast: "subakut",
       gyldighed: "Region Hovedstaden",
       gaelderFor: ["diff-lungekraeft"],
@@ -871,13 +895,14 @@ export const lunger: Region = {
       id: "hen-privat-lunge",
       til: "Privatpraktiserende speciallæge i lungesygdomme",
       kriterier:
-        "Udredning af åndenød eller hoste og vurdering og behandling af astma og KOL – fx hoste > 4 uger uden mistanke om lungekræft eller gentagne langvarige forløb. Lungekræft udredes ikke i speciallægepraksis.",
+        "Udredning af hoste eller åndenød; astma og KOL. Fx hoste > 4 uger uden mistanke om lungekræft (den udredes ikke i speciallægepraksis).",
       hast: "elektiv",
       gyldighed: "national",
       gaelderFor: ["diff-bronkitis", "diff-kol"],
       forslagVed: ["diff-bronkitis"],
       foreslaaHvis: [
         [
+          { felt: "patient", er: "voksen" },
           { felt: "varighed", er: "over4" },
           { felt: "baggrund", er: "ingen" }
         ]
@@ -890,7 +915,7 @@ export const lunger: Region = {
       id: "hen-lungemedicinsk",
       til: "Lungemedicinsk afdeling (KOL)",
       kriterier:
-        "Tvivl om diagnosen, dårligt respons, gentagne eksacerbationer trods behandling, saturation < 92 % (a-punktur, evt. ilt), mistanke om α1-antitrypsinmangel eller fibrose. Telefonisk rådgivning før henvisning: Bispebjerg/Frederiksberg 2945 8639.",
+        "Tvivl om diagnosen, dårligt respons, gentagne eksacerbationer trods behandling, saturation < 92 % (a-punktur), mistanke om α1-antitrypsinmangel eller fibrose. Ring før henvisning: Bispebjerg/Frederiksberg 2945 8639.",
       hast: "elektiv",
       gyldighed: "Region Hovedstaden",
       gaelderFor: ["diff-kol"],
