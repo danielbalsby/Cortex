@@ -10,7 +10,7 @@
 - skridt-straks = nej
 - skridt-nu = ja
 - haevelse = lateral
-- malleol = lateral
+- knogleoemhed = lat-malleol
 
 Afkrydset (V/P): diff-fraktur, hen-samme-dag
 

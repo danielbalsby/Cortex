@@ -31,6 +31,9 @@ export type Valg = {
   hjaelp?: string;
   notat: string; // sætningen, der skrives i notatet
   normal?: true; // normalfund: det, tasten N udfylder (fra trin 3)
+  // Kun i "flere"-felter: valget udelukker de andre (fx "Nej"/"Ingen"). Vælges det, fravælges de andre;
+  // vælges et andet, fravælges dette.
+  alene?: true;
 };
 
 export type Felt = {
@@ -120,6 +123,9 @@ export type ScoreKriterium = {
   label: string;
   // Point gives, hvis mindst én gruppe passer. Kriteriet er vurderet, når feltet er besvaret.
   hvis: Betingelse[][];
+  // Valgfri: intet point, hvis en af grupperne passer – fx "fravær af hoste" i et flervalgsfelt,
+  // hvor hoste kan være valgt sammen med snue.
+  medmindre?: Betingelse[][];
   felt: string; // feltet, der afgør, om kriteriet er vurderet
 };
 

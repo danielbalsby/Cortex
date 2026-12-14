@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 
+import { hals } from "../indhold/hals";
 import { knae } from "../indhold/knae";
 import { bygNotat } from "./notat";
-import { naboFelt, udfyldNormale, vaelgMedTal } from "./tastatur";
+import { naboFelt, skiftFlere, udfyldNormale, vaelgMedTal } from "./tastatur";
 
 describe("vaelgMedTal (knæ)", () => {
   it("vælger med tal og rykker frem", () => {
@@ -53,5 +54,40 @@ describe("udfyldNormale (knæ)", () => {
     const svar = udfyldNormale(knae, {});
     expect(svar).toEqual({ ledlinje: "ingen" });
     expect(bygNotat(knae, svar)).not.toMatch(/i\.a\.|intet abnormt|normale forhold/i);
+  });
+});
+
+describe("flervalg med et udelukkende valg (hals: hoste/snue, alarm, tonsiller)", () => {
+  const hoste = hals.grupper.flatMap((g) => g.felter).find((f) => f.id === "hoste")!;
+
+  it("flere valg kan vælges sammen", () => {
+    expect(skiftFlere(hoste, ["hoste"], "snue")).toEqual(["hoste", "snue"]);
+  });
+
+  it('"Nej" fravælger de andre, og et andet valg fravælger "Nej"', () => {
+    expect(skiftFlere(hoste, ["hoste", "snue"], "nej")).toEqual(["nej"]);
+    expect(skiftFlere(hoste, ["nej"], "haeshed")).toEqual(["haeshed"]);
+  });
+
+  it("samme valg igen fravælger det", () => {
+    expect(skiftFlere(hoste, ["nej"], "nej")).toEqual([]);
+    expect(skiftFlere(hoste, ["hoste", "snue"], "hoste")).toEqual(["snue"]);
+  });
+
+  it("tastaturet følger samme regel og bliver stående i feltet", () => {
+    const efterHoste = vaelgMedTal(hals, {}, "hoste", 2);
+    expect(efterHoste).toEqual({ svar: { hoste: ["hoste"] }, rykFrem: false });
+    const efterSnue = vaelgMedTal(hals, efterHoste.svar, "hoste", 3);
+    expect(efterSnue.svar.hoste).toEqual(["hoste", "snue"]);
+    expect(vaelgMedTal(hals, efterSnue.svar, "hoste", 1).svar.hoste).toEqual(["nej"]);
+    expect(vaelgMedTal(hals, { roedeflag: ["trismus"] }, "roedeflag", 1).svar.roedeflag).toEqual(["ingen"]);
+    expect(vaelgMedTal(hals, { tonsiller: ["upaafaldende"] }, "tonsiller", 4).svar.tonsiller).toEqual(["haevede"]);
+  });
+
+  it("notatet skriver de valgte i indholdsfilens rækkefølge", () => {
+    expect(bygNotat(hals, { hoste: ["snue", "hoste"] })).toBe("S: Hoste. Snue.");
+    expect(bygNotat(hals, { tonsiller: ["haevede", "belaegninger", "roede"] })).toBe(
+      "O: Røde tonsiller. Tonsilbelægninger. Hævede tonsiller."
+    );
   });
 });

@@ -36,15 +36,11 @@
 - **4 skridt nu** (skridt-nu, enkelt)
   - Går → "Går fire vægtbærende skridt ved undersøgelsen."
   - Kan ikke → "Kan ikke gå fire vægtbærende skridt ved undersøgelsen."
-- **Fejlstilling** (fejlstilling, enkelt)
-  - Ingen → "Ingen fejlstilling."
-  - Ja → "Fejlstilling."
-- **Rødme** (roedme, enkelt)
-  - Ingen → "Ingen rødme."
-  - Ja → "Rødme."
-- **Varme** (varme, enkelt)
-  - Ingen → "Ingen varmeøgning."
-  - Ja → "Varmeøgning."
+- **Inspektion** (inspektion, flere)
+  - Ingen → "Ingen fejlstilling, rødme eller varmeøgning."
+  - Fejlstilling → "Fejlstilling."
+  - Rødme → "Rødme."
+  - Varme → "Varmeøgning."
 - **Cirk./sens. distalt** (neurovaskulaer, enkelt)
   - Normal cirk. + sens. → "Normal distal cirkulation og sensibilitet."
   - Påvirket → "Påvirket distal cirkulation eller sensibilitet."
@@ -53,16 +49,12 @@
   - Lateral → "Hævelse lateralt."
   - Medial → "Hævelse medialt."
   - Udtalt → "Udtalt hævelse."
-- **Knogleømhed malleol** (malleol, enkelt)
-  - Ingen → "Ingen knogleømhed over malleolerne."
-  - Lateral → "Knogleømhed over laterale malleol (bagkant/spids, nederste 6 cm)."
-  - Medial → "Knogleømhed over mediale malleol (bagkant/spids, nederste 6 cm)."
-  - Begge → "Knogleømhed over begge malleoler (bagkant/spids, nederste 6 cm)."
-- **Knogleømhed fod** (mellemfod, enkelt)
-  - Ingen (navic. + 5. mt.) → "Ingen knogleømhed over os naviculare eller basis af 5. metatars."
-  - Naviculare → "Knogleømhed over os naviculare."
-  - Basis 5. mt. → "Knogleømhed over basis af 5. metatars."
-  - Begge → "Knogleømhed over os naviculare og basis af 5. metatars."
+- **Knogleømhed** (knogleoemhed, flere)
+  - Ingen → "Ingen knogleømhed over malleolernes bagkant/spids (nederste 6 cm), os naviculare eller basis af 5. metatars."
+  - Lat. mall. → "Knogleømhed over laterale malleol (bagkant/spids, nederste 6 cm)."
+  - Med. mall. → "Knogleømhed over mediale malleol (bagkant/spids, nederste 6 cm)."
+  - Navic. → "Knogleømhed over os naviculare."
+  - 5. mt. → "Knogleømhed over basis af 5. metatars."
 - **Proksimal fibula** (fibula, enkelt)
   - Uøm → "Proksimale fibula uøm."
   - Øm → "Ømhed over proksimale fibula."
@@ -82,15 +74,15 @@
 
 ## Røde flag
 
-- **flag-straks** [GODKENDT 2026-11-15] kilder: lh-ankelsmerter, lh-ankelfraktur
+- **flag-straks** [GODKENDT 2026-12-14] kilder: lh-ankelsmerter, lh-ankelfraktur
   - Tekst: Truet ben: åben skade med mistanke om dyb skade, fejlstilling med truet hud, kredsløbs- eller nervepåvirkning, eller hurtigt tiltagende, uforholdsmæssigt stærke smerter (mistanke om kompartmentsyndrom).
   - Handling: Straks til akut vurdering. Ved åbent brud dækkes såret sterilt, og patienten indlægges akut. Røntgen må ikke forsinke reponering, hvis hud eller kredsløb er truet.
-  - Fremhæves hvis: fejlstilling=ja ELLER neurovaskulaer=paavirket
-- **flag-fraktur** [GODKENDT 2026-11-15] kilder: lh-ankelsmerter, lh-ankelfraktur
+  - Fremhæves hvis: inspektion=fejlstilling ELLER neurovaskulaer=paavirket
+- **flag-fraktur** [GODKENDT 2026-12-14] kilder: lh-ankelsmerter, lh-ankelfraktur
   - Konflikt: Ordlyden af Ottawa-reglerne er forskellig i to sider i Lægehåndbogen. "Ankelsmerter" (2026): knogleømhed over de nederste 6 cm af bagkanten eller spidsen af malleolen, og manglende evne til at gå fire vægtbærende skridt både umiddelbart og ved undersøgelsen. "Ankelskade, akut" (2025): knogleømhed ved palpation af malleol, og patienten kan ikke støtte på foden hverken umiddelbart eller ved senere undersøgelse. Teksten her følger den nyeste side.
   - Tekst: Fraktur (Ottawa-reglerne): røntgen af anklen ved smerter i malleolområdet og knogleømhed over de nederste 6 cm af bagkanten eller spidsen af en malleol, eller manglende evne til at gå fire vægtbærende skridt både umiddelbart efter skaden og ved undersøgelsen. Røntgen af foden ved smerter i mellemfoden og knogleømhed over os naviculare eller basis af 5. metatars, eller samme manglende gangevne. Reglerne gælder voksne og børn fra 5 år, som var normalt gående før skaden og kan undersøges pålideligt.
   - Handling: Samme dag til røntgen eller akutmodtagelse. Ved anden klinisk frakturmistanke målrettet røntgen uanset Ottawa-reglerne. Reglerne udelukker ikke alle bagfodsfrakturer, syndesmose- eller seneskader.
-  - Fremhæves hvis: malleol=lateral ELLER malleol=medial ELLER malleol=begge ELLER mellemfod=naviculare ELLER mellemfod=mt5 ELLER mellemfod=begge ELLER skridt-straks=nej og skridt-nu=nej
+  - Fremhæves hvis: knogleoemhed=lat-malleol ELLER knogleoemhed=med-malleol ELLER knogleoemhed=naviculare ELLER knogleoemhed=mt5 ELLER skridt-straks=nej og skridt-nu=nej
 - **flag-akilles** [GODKENDT 2026-11-15] kilder: lh-ankelsmerter, lh-akillesseneruptur
   - Tekst: Akillesseneruptur: smæld eller følelse af spark bag på læggen ved afsæt, svækket afsæt, ofte palpabel defekt; positiv Simmonds-Thompson-test. Smerterne kan hurtigt aftage trods komplet ruptur, og bevaret aktiv plantarfleksion eller gangevne udelukker ikke ruptur.
   - Handling: Samme dag til skadestue/ortopædkirurgisk afdeling. Anklen holdes plantarflekteret i en egnet skinne; undgå dorsalfleksion og belastning indtil vurderingen. Ultralyd må ikke forsinke henvisning.
@@ -99,10 +91,10 @@
   - Tekst: Syndesmose- eller Maisonneuve-skade: smerter mellem distale tibia og fibula, ofte efter udadrotation. Samtidig medial ankelømhed eller ømhed over proksimale fibula skærper mistanken om en ustabil skade. Negative tests udelukker ikke skaden.
   - Handling: Samme dag ved mistanke om Maisonneuve-skade eller syndesmoseskade med udtalte belastningsproblemer eller samtidig medial skade. Ved mistanke om Maisonneuve-skade røntgen af hele underbenet.
   - Fremhæves hvis: syndesmose=oem ELLER fibula=oem ELLER mekanisme=udadrotation
-- **flag-artrit** [GODKENDT 2026-11-16] kilder: lh-ankelsmerter, rh-monoartrit
+- **flag-artrit** [GODKENDT 2026-12-14] kilder: lh-ankelsmerter, rh-monoartrit
   - Tekst: Akut artrit, herunder infektion: rødme, varme og udtalt bevægeømhed uden en passende skademekanisme. Region Hovedstaden: mistanke om septisk artrit bestyrkes ved varmt, rødt, betydeligt hævet led eller ved feber og medtaget almentilstand.
   - Handling: Samme dag ved mistanke om ledinfektion (Region Hovedstaden: akut indlæggelse i ortopædkirurgisk regi via CVI).
-  - Fremhæves hvis: roedme=ja ELLER varme=ja ELLER feber=ja
+  - Fremhæves hvis: inspektion=roedme ELLER inspektion=varme ELLER feber=ja
 - **flag-neuropati** [GODKENDT 2026-11-15] kilder: lh-ankelsmerter
   - Tekst: Diabetes eller nedsat følesans: Ottawa-reglerne gælder ikke ved upålidelig undersøgelse, fx ved neuropati. Vær tilbageholdende med kulde og kompression ved nedsat cirkulation eller sensibilitet.
   - Handling: Vurder røntgen på klinisk mistanke uanset Ottawa-reglerne.

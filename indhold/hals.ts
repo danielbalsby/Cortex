@@ -6,8 +6,8 @@ import type { Region } from "./typer";
 //
 // Første udsnit af infektionsblokken (2026-12-11). Bevidst kort: det hyppige forløb
 // (Centor → strep A → penicillin eller symptomatisk) og de få alvorlige ting, der ikke
-// må overses. Centor-kriterierne er fire selvstændige felter; Cortex tæller ikke point
-// (ingen score-logik) – behandlingspunkterne gengiver kildernes tærskler.
+// må overses. Centor-kriterierne er fire selvstændige felter, og Cortex tæller point (se score
+// nedenfor); behandlingspunkterne gengiver kildernes tærskler.
 //
 // Alt nedenfor er UDKAST skrevet 2026-12-11 ud fra de anførte kilder, som alle er
 // åbnet og læst den dag. Kun du sætter status: "GODKENDT".
@@ -15,6 +15,10 @@ import type { Region } from "./typer";
 // Gennemgang 2026-12-11 (infektionsfaglig review): antibiotikaforslag afhænger nu af alder,
 // allergi og episode (foreslaaHvis), feber registreres med tærskel, og tre nye konflikter er
 // navngivet (virale symptomer, behandlingssvigt, dyrkning for gr. C/G).
+//
+// 2026-12-14 (Daniels ønske): hoste/snue, alarm og tonsiller er flervalg med et "nej/ingen/upåfaldende",
+// der udelukker de andre. Hævede tonsiller registreres, men giver ikke Centor-point (ingen af de tre
+// kilder har hævelse som kriterium). DSAM, Lægehåndbogen og Region H's Centor-afsnit er genlæst den dag.
 //
 // Kilderne er uenige om feber-tærsklen i Centor (DSAM ≥ 38 °C; Lægehåndbogen og
 // Region Hovedstaden ≥ 38,5 °C), om aldersmodificeret Centor og om antal døgndoser
@@ -64,14 +68,18 @@ export const hals: Region = {
           ]
         },
         {
-          // Hoste er adskilt fra snue/hæshed, fordi kun fravær af hoste er et Centor-point (DSAM 2024).
+          // Flervalg: kun fravær af hoste er et Centor-point (DSAM 2024, Region H 2025, Lægehåndbogen 2026).
+          // Snue og hæshed tæller ikke i Centor, men Region H fraråder test ved et af de tre symptomer.
           id: "hoste",
           label: "Hoste/snue",
-          type: "enkelt",
+          type: "flere",
+          hjaelp:
+            "Fravær af hoste giver 1 Centor-point. Region H: ingen test eller antibiotika ved hoste, snue eller hæshed (Region H 2025). Lægehåndbogen: viral årsag sandsynlig ved ≥ 2 forkølelsessymptomer (LH 2026)",
           valg: [
-            { id: "nej", label: "Nej", notat: "Ingen hoste, snue eller hæshed." },
-            { id: "snue", label: "Kun snue/hæshed", notat: "Snue eller hæshed, ingen hoste." },
-            { id: "ja", label: "Hoste", notat: "Hoste." }
+            { id: "nej", label: "Nej", alene: true, notat: "Ingen hoste, snue eller hæshed." },
+            { id: "hoste", label: "Hoste", notat: "Hoste." },
+            { id: "snue", label: "Snue", notat: "Snue." },
+            { id: "haeshed", label: "Hæshed", notat: "Hæshed." }
           ]
         },
         {
@@ -98,6 +106,8 @@ export const hals: Region = {
           label: "Alarm",
           type: "flere",
           valg: [
+            // Lægens registrering af de spurgte symptomer. Fremhæver eller skjuler ingen flag: de vises altid.
+            { id: "ingen", label: "Ingen", alene: true, notat: "Ingen savlen, stridor/åndenød, trismus, sløvhed eller udslæt." },
             { id: "savlen", label: "Savler/kan ikke synke spyt", notat: "Savler og kan ikke synke spyt." },
             { id: "stridor", label: "Stridor/åndenød", notat: "Stridor eller åndenød." },
             { id: "trismus", label: "Trismus", notat: "Trismus." },
@@ -120,11 +130,14 @@ export const hals: Region = {
         {
           id: "tonsiller",
           label: "Tonsiller",
-          type: "enkelt",
+          type: "flere",
+          hjaelp:
+            "Centor-point kun for belægninger; hævelse er ikke et kriterium. LH: \"Højrøde tonsiller, ofte med ekssudat/belægninger\" (DSAM 2024, Region H 2025, Lægehåndbogen 2026)",
           valg: [
-            { id: "upaafaldende", label: "Upåfaldende", notat: "Tonsiller upåfaldende." },
-            { id: "roede", label: "Røde", notat: "Røde tonsiller uden belægninger." },
-            { id: "belaegninger", label: "Belægninger", notat: "Tonsilbelægninger." }
+            { id: "upaafaldende", label: "Upåfaldende", alene: true, notat: "Tonsiller upåfaldende." },
+            { id: "roede", label: "Rødme", notat: "Røde tonsiller." },
+            { id: "belaegninger", label: "Belægninger", notat: "Tonsilbelægninger." },
+            { id: "haevede", label: "Hævede", notat: "Hævede tonsiller." }
           ]
         },
         {
@@ -177,7 +190,7 @@ export const hals: Region = {
       titel: "Akutte luftvejsinfektioner – diagnostik og behandling (2. udgave), afsnit Akut faryngo-tonsillit s. 18–23",
       aar: 2024,
       url: "https://content.dsam.dk/guides/vejlednings-pdf/k9-6733754-akutte-luftvejsinfektioner---indhold-final.pdf",
-      sidstTjekket: "2026-12-11"
+      sidstTjekket: "2026-12-14"
     },
     {
       id: "lh-streptokokhals",
@@ -186,7 +199,7 @@ export const hals: Region = {
       titel: "Streptokokhalsinfektion",
       aar: 2026,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/oere-naese-hals/tilstande-og-sygdomme/svaelget-midterste-del/streptokokhalsinfektion/",
-      sidstTjekket: "2026-12-11"
+      sidstTjekket: "2026-12-14"
     },
     {
       id: "lh-peritonsillaer-absces",
@@ -213,7 +226,7 @@ export const hals: Region = {
       titel: "Antibiotikavejledning for primærsektoren (opdateret 25.11.2025), Akut faryngo-tonsillitis s. 6",
       aar: 2025,
       url: "https://www.sundhed.dk/content/cms/21/103521_20251125-antibiotikavejledning-for-primrsektoren.pdf",
-      sidstTjekket: "2026-12-11"
+      sidstTjekket: "2026-12-14"
     },
     {
       id: "sundhed-sikringsgrupper",
@@ -241,7 +254,12 @@ export const hals: Region = {
           { label: "Feber", felt: "feber", hvis: [[{ felt: "feber", er: "lav" }], [{ felt: "feber", er: "hoej" }]] },
           { label: "Tonsilbelægninger", felt: "tonsiller", hvis: [[{ felt: "tonsiller", er: "belaegninger" }]] },
           { label: "Ømme, forstørrede lymfeknuder", felt: "lymfeknuder", hvis: [[{ felt: "lymfeknuder", er: "ja" }]] },
-          { label: "Ingen hoste", felt: "hoste", hvis: [[{ felt: "hoste", er: "nej" }], [{ felt: "hoste", er: "snue" }]] }
+          {
+            label: "Ingen hoste",
+            felt: "hoste",
+            hvis: [[{ felt: "hoste", er: "nej" }], [{ felt: "hoste", er: "snue" }], [{ felt: "hoste", er: "haeshed" }]],
+            medmindre: [[{ felt: "hoste", er: "hoste" }]]
+          }
         ]
       },
       {
@@ -252,7 +270,12 @@ export const hals: Region = {
           { label: "Feber", felt: "feber", hvis: [[{ felt: "feber", er: "hoej" }]] },
           { label: "Tonsilbelægninger", felt: "tonsiller", hvis: [[{ felt: "tonsiller", er: "belaegninger" }]] },
           { label: "Ømme, forstørrede lymfeknuder", felt: "lymfeknuder", hvis: [[{ felt: "lymfeknuder", er: "ja" }]] },
-          { label: "Ingen hoste", felt: "hoste", hvis: [[{ felt: "hoste", er: "nej" }], [{ felt: "hoste", er: "snue" }]] }
+          {
+            label: "Ingen hoste",
+            felt: "hoste",
+            hvis: [[{ felt: "hoste", er: "nej" }], [{ felt: "hoste", er: "snue" }], [{ felt: "hoste", er: "haeshed" }]],
+            medmindre: [[{ felt: "hoste", er: "hoste" }]]
+          }
         ]
       }
     ],
@@ -265,7 +288,7 @@ export const hals: Region = {
     status: "UDKAST",
     konflikt: {
       beskrivelse:
-        "Feber: DSAM 2024 ≥ 38 °C; Lægehåndbogen 2026 > 38,5 °C; Region Hovedstaden 2025 ≥ 38,5 °C. Lægehåndbogen bruger aldersmodificeret Centor (under 3 år −1, 3–14 år +1, ≥ 45 år −1), som Cortex ikke tæller med; DSAM fraråder aldersmodifikation. Region Hovedstaden: ingen test ved hoste, snue eller hæshed uanset point.",
+        "Feber: DSAM 2024 ≥ 38 °C; Lægehåndbogen 2026 > 38,5 °C; Region Hovedstaden 2025 ≥ 38,5 °C. Lægehåndbogen bruger aldersmodificeret Centor (under 3 år −1, 3–14 år +1, ≥ 45 år −1), som Cortex ikke tæller med; DSAM fraråder aldersmodifikation. Region Hovedstaden: ingen test ved hoste, snue eller hæshed uanset point. Tonsilkriteriet: DSAM 2024 og Region Hovedstaden 2025 – belægninger; Lægehåndbogen 2026 – \"Højrøde tonsiller, ofte med ekssudat/belægninger\". Cortex giver kun point for belægninger; hævede tonsiller giver ikke point.",
       kilder: ["dsam-luftveje", "lh-streptokokhals", "rh-antibiotika"]
     }
   },
@@ -340,7 +363,12 @@ export const hals: Region = {
         "Under 3 år: næsten altid viral; symptomerne kan være atypiske (nedsat appetit, feber, mavesmerter, kvalme/opkastning)."
       ],
       notat: "Viral faryngitis.",
-      foreneligHvis: [[{ felt: "hoste", er: "ja" }], [{ felt: "hoste", er: "snue" }], [{ felt: "strepa", er: "negativ" }]],
+      foreneligHvis: [
+        [{ felt: "hoste", er: "hoste" }],
+        [{ felt: "hoste", er: "snue" }],
+        [{ felt: "hoste", er: "haeshed" }],
+        [{ felt: "strepa", er: "negativ" }]
+      ],
       kilder: ["dsam-luftveje", "rh-antibiotika", "lh-streptokokhals"],
       status: "UDKAST"
     },
