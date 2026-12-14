@@ -171,7 +171,7 @@ export const hud: Region = {
           label: "Hudfund",
           type: "flere",
           hjaelp:
-            "Erysipelas: skarp afgrænsning, optegn omridset. Cellulitis: diffus, dybere. Erythema migrans: > 5 cm, breder sig over uger (Lægehåndbogen 2024 og 2025)",
+            "Erysipelas: skarp afgrænsning. Cellulitis: diffus. EM: > 5 cm. Impetigo: få/afgrænsede → lokalt, udbredte → systemisk (Lægehåndbogen 2024–2025, Region H 2025)",
           valg: [
             { id: "skarp", label: "Skarp afgrænsning", notat: "Skarpt afgrænset rødme." },
             { id: "diffus", label: "Diffus rødme", notat: "Diffust afgrænset rødme og hævelse." },
@@ -180,16 +180,7 @@ export const hud: Region = {
             { id: "fluktuation", label: "Fluktuation", notat: "Fluktuation." },
             { id: "ring", label: "Ring > 5 cm", notat: "Ringformet rødme over 5 cm." },
             { id: "dermatom", label: "Vesikler i dermatom", notat: "Grupperede vesikler svarende til et dermatom." },
-            { id: "lymfangit", label: "Lymfangit", notat: "Lymfangit." }
-          ]
-        },
-        {
-          id: "udbredning",
-          label: "Udbredning",
-          type: "enkelt",
-          hjaelp: "Impetigo: få og afgrænsede læsioner → lokal behandling; udbredte → systemisk (Region H 2025)",
-          valg: [
-            { id: "faa", label: "Få/afgrænset", notat: "Få, afgrænsede læsioner." },
+            { id: "lymfangit", label: "Lymfangit", notat: "Lymfangit." },
             { id: "udbredt", label: "Udbredt", notat: "Udbredte læsioner." }
           ]
         },
@@ -203,14 +194,14 @@ export const hud: Region = {
               id: "ingen",
               label: "Ingen",
               alene: true,
-              notat: "Ingen uforholdsmæssige smerter, hurtig progression, misfarvning, krepitation, øjen- eller nerveinvolvering."
+              notat: "Ingen uforholdsmæssige smerter, hurtig progression, misfarvning, krepitation, øjen- eller facialisinvolvering."
             },
             { id: "smerter", label: "Smerter ude af proportion", notat: "Smerter ude af proportion til fundene." },
             { id: "hurtig", label: "Hurtig progression", notat: "Hurtig progression over timer." },
             { id: "nekrose", label: "Blå-sort hud/blærer", notat: "Blå-sort misfarvning eller hæmoragiske blærer." },
             { id: "krepitation", label: "Krepitation", notat: "Krepitation i bløddele." },
             { id: "naesespids", label: "Næsespids/øje", notat: "Læsion på næsespids eller ved øjet." },
-            { id: "neuro", label: "Facialisparese/radikulær", notat: "Facialisparese eller radikulære smerter." }
+            { id: "neuro", label: "Facialisparese", notat: "Facialisparese." }
           ]
         },
         {
@@ -225,7 +216,7 @@ export const hud: Region = {
 
   notat: [
     { overskrift: "S", felter: ["udloeser", "bid", "bidinfektion", "varighed", "baggrund", "feber", "allergi", "anamnese-tekst"] },
-    { overskrift: "O", felter: ["almen", "lokalisation", "hudfund", "udbredning", "roedeflag", "objektivt-tekst"] }
+    { overskrift: "O", felter: ["almen", "lokalisation", "hudfund", "roedeflag", "objektivt-tekst"] }
   ],
 
   kilder: [
@@ -234,7 +225,7 @@ export const hud: Region = {
       udgiver: "Region Hovedstaden",
       dansk: true,
       titel:
-        "Antibiotikavejledning for primærsektoren (opdateret 25.11.2025), Hud og bløddele s. 12–15 (impetigo, erysipelas, furunkulose, sår, bidsår, erythema migrans), Herpes zoster s. 20, MRSA s. 21",
+        "Antibiotikavejledning for primærsektoren (opdateret 25.11.2025), Hud og bløddele s. 12–15, Paronychion s. 19, Herpes zoster s. 20, MRSA s. 21",
       aar: 2025,
       url: "https://www.sundhed.dk/content/cms/21/103521_20251125-antibiotikavejledning-for-primrsektoren.pdf",
       sidstTjekket: "2026-12-14"
@@ -357,7 +348,7 @@ export const hud: Region = {
     {
       id: "flag-ansigt",
       tekst: "Erysipelas eller cellulitis i ansigtet.",
-      handling: "Indlæggelse (se konflikten om hastegrad).",
+      handling: "Indlæggelse (se konflikten).",
       kilder: ["lh-cellulit", "lh-bakterielle", "lh-erysipelas"],
       status: "UDKAST",
       fremhaevHvis: [[{ felt: "lokalisation", er: "ansigt" }]],
@@ -398,10 +389,6 @@ export const hud: Region = {
         [
           { felt: "hudfund", er: "dermatom" },
           { felt: "roedeflag", er: "neuro" }
-        ],
-        [
-          { felt: "hudfund", er: "dermatom" },
-          { felt: "baggrund", er: "immun" }
         ]
       ]
     },
@@ -421,9 +408,8 @@ export const hud: Region = {
       id: "diff-erysipelas",
       navn: "Erysipelas",
       kendetegn: [
-        "Overfladisk, oftest gruppe A-streptokokker. Akut debut, feber, oftest påvirket almentilstand.",
-        "Skarp afgrænsning, ensidig. Hyppigst underben og ansigt.",
-        "Indgangsport: fodsvamp i tåinterstitser, eksem, sår. Ca. hver fjerde får ny episode inden for 3 år."
+        "Gruppe A-streptokokker. Akut debut, feber, skarp afgrænsning, ensidig; hyppigst underben og ansigt.",
+        "Indgangsport: fodsvamp, eksem, sår. Hver fjerde får ny episode inden for 3 år."
       ],
       notat: "Erysipelas.",
       foreneligHvis: [[{ felt: "hudfund", er: "skarp" }]],
@@ -434,9 +420,8 @@ export const hud: Region = {
       id: "diff-cellulitis",
       navn: "Cellulitis",
       kendetegn: [
-        "Dybere end erysipelas og diffust afgrænset. Streptokokker (ca. 60 %) og S. aureus (ca. 30 %).",
-        "CRP kan være lav tidligt. Podning giver sjældent udslag uden sår.",
-        "Bedring forventes 12–24 timer efter behandlingsstart."
+        "Dybere og diffust afgrænset. Streptokokker (ca. 60 %), S. aureus (ca. 30 %).",
+        "CRP kan være lav tidligt. Bedring forventes 12–24 timer efter start."
       ],
       notat: "Cellulitis.",
       foreneligHvis: [[{ felt: "hudfund", er: "diffus" }]],
@@ -447,8 +432,7 @@ export const hud: Region = {
       id: "diff-impetigo",
       navn: "Impetigo (børnesår)",
       kendetegn: [
-        "Honninggule skorper ved næse og mund, eller slappe blærer (bulløs). Oftest S. aureus.",
-        "Almentilstand upåvirket. Pod første gang og ved manglende respons, recidiv eller udbrud i familien.",
+        "Honninggule skorper ved næse og mund, eller slappe blærer. Oftest S. aureus.",
         "Smitsom, så længe der er sår eller skorper."
       ],
       notat: "Impetigo.",
@@ -460,9 +444,8 @@ export const hud: Region = {
       id: "diff-absces",
       navn: "Absces/furunkel",
       kendetegn: [
-        "Klinisk diagnose ved fluktuation. Oftest S. aureus.",
-        "Furunkel = absces udgået fra en hårsæk; karbunkel = sammenflydende furunkler, ofte med feber.",
-        "Recidiv: tænk bærertilstand og diabetes. Obs hidradenitis suppurativa."
+        "Fluktuation. Oftest S. aureus. Furunkel udgår fra en hårsæk.",
+        "Recidiv: bærertilstand, diabetes, hidradenitis?"
       ],
       notat: "Absces.",
       foreneligHvis: [[{ felt: "hudfund", er: "fluktuation" }]],
@@ -473,9 +456,8 @@ export const hud: Region = {
       id: "diff-em",
       navn: "Erythema migrans (borrelia)",
       kendetegn: [
-        "Velafgrænset rødme > 5 cm, der breder sig over uger, ofte med central opklaring. 3–30 dage efter flåtbid; kun ca. halvdelen husker biddet.",
-        "Klinisk diagnose: serologi anbefales ikke. CRP almindeligvis normal.",
-        "Profylakse efter flåtbid anbefales ikke (risiko < 2 %)."
+        "Rødme > 5 cm, der breder sig over uger, 3–30 dage efter flåtbid. Kun halvdelen husker biddet.",
+        "Klinisk diagnose: ingen serologi. Profylakse efter flåtbid anbefales ikke (risiko < 2 %)."
       ],
       notat: "Erythema migrans.",
       foreneligHvis: [[{ felt: "hudfund", er: "ring" }]],
@@ -486,9 +468,8 @@ export const hud: Region = {
       id: "diff-bid",
       navn: "Bidsår (dyr/menneske)",
       kendetegn: [
-        "Infektionsrisiko: kattebid op til 80 %, hundebid 5–25 %, menneskebid 15–25 %; højere på hånden.",
-        "Hånd sutureres ikke primært. Primær sutur kan overvejes < 6 timer, hvis ingen risikofaktorer.",
-        "Rabiesprofylakse i Danmark kun efter flagermusbid; bid i udlandet: vurder risikoen."
+        "Infektionsrisiko: kattebid op til 80 %, hundebid 5–25 %, menneskebid 15–25 %.",
+        "Rabiesprofylakse i Danmark kun efter flagermusbid."
       ],
       notat: "Bidsår.",
       foreneligHvis: [[{ felt: "udloeser", er: "bid" }]],
@@ -496,12 +477,28 @@ export const hud: Region = {
       status: "UDKAST"
     },
     {
+      id: "diff-saar",
+      navn: "Inficeret sår",
+      kendetegn: ["Rens, fjern dødt væv, D+R. Overvej tetanus."],
+      notat: "Inficeret sår.",
+      foreneligHvis: [[{ felt: "udloeser", er: "saar" }]],
+      kilder: ["rh-antibiotika-hud"],
+      status: "UDKAST"
+    },
+    {
+      id: "diff-paronychion",
+      navn: "Paronychion",
+      kendetegn: ["Neglevoldsbetændelse. Klinisk diagnose, evt. D+R; behandling rettes mod stafylokokker."],
+      notat: "Paronychion.",
+      kilder: ["rh-antibiotika-hud"],
+      status: "UDKAST"
+    },
+    {
       id: "diff-zoster",
       navn: "Herpes zoster",
       kendetegn: [
-        "Halvsidigt udslæt i et dermatom. Ca. 75 % har prodromale smerter.",
-        "Smitter (kan give skoldkopper): undgå kontakt med immunsvækkede, der ikke har haft skoldkopper.",
-        "Nye læsioner efter en uge: mistænk immunsvækkelse."
+        "Halvsidigt i et dermatom; 75 % har prodromale smerter.",
+        "Smitter: undgå immunsvækkede uden tidligere skoldkopper."
       ],
       notat: "Herpes zoster.",
       foreneligHvis: [[{ felt: "hudfund", er: "dermatom" }]],
@@ -526,8 +523,7 @@ export const hud: Region = {
       id: "diff-nsti",
       navn: "Nekrotiserende bløddelsinfektion",
       kendetegn: [
-        "Udvikler sig over timer: takykardi, lavt BT, påvirket sensorium.",
-        "Differentialdiagnose til erysipelas og cellulitis. Se Obs diagnoser."
+        "Udvikler sig over timer: takykardi, lavt BT, påvirket sensorium. Se Obs diagnoser."
       ],
       notat: "Obs nekrotiserende bløddelsinfektion.",
       foreneligHvis: [
@@ -631,7 +627,7 @@ export const hud: Region = {
     {
       id: "beh-erys-pleje",
       tekst:
-        "Optegn rødmens omrids. Elevation. Pod fra indgangsport. Behandl indgangsport (fodsvamp, eksem). Underben: støttebind mod kroniske ødemer. Ingen lokal antibiotika.",
+        "Optegn omridset. Elevation. Pod og behandl indgangsport (fodsvamp, eksem). Underben: støttebind.",
       notat: "Omrids optegnet. Elevation. Indgangsport behandles.",
       gaelderFor: ["diff-erysipelas", "diff-cellulitis"],
       forslagVed: ["diff-erysipelas", "diff-cellulitis"],
@@ -679,7 +675,7 @@ export const hud: Region = {
     {
       id: "beh-impetigo-lokal",
       tekst:
-        "Klorhexidinsæbe/-creme dagligt eller sæbebad; fusidin kun ved svigt på få læsioner. Pod første gang. Vask håndklæder og sengetøj ved 60°. Børnehave først, når skorperne er faldet af.",
+        "Klorhexidinsæbe/-creme dagligt; fusidin kun ved svigt. Pod første gang. Vask ved 60°. Børnehave, når skorperne er faldet af.",
       notat: "Klorhexidinvask dagligt. Podet. Hygiejneråd.",
       gaelderFor: ["diff-impetigo"],
       forslagVed: ["diff-impetigo"],
@@ -696,7 +692,7 @@ export const hud: Region = {
         [
           { felt: "patient", er: "voksen" },
           { felt: "allergi", er: "nej" },
-          { felt: "udbredning", er: "udbredt" }
+          { felt: "hudfund", er: "udbredt" }
         ]
       ],
       kilder: ["rh-antibiotika-hud", "lh-impetigo"],
@@ -712,7 +708,7 @@ export const hud: Region = {
         [
           { felt: "patient", er: "barn20" },
           { felt: "allergi", er: "nej" },
-          { felt: "udbredning", er: "udbredt" }
+          { felt: "hudfund", er: "udbredt" }
         ]
       ],
       kilder: ["rh-antibiotika-hud"],
@@ -728,7 +724,7 @@ export const hud: Region = {
         [
           { felt: "patient", er: "barn" },
           { felt: "allergi", er: "nej" },
-          { felt: "udbredning", er: "udbredt" }
+          { felt: "hudfund", er: "udbredt" }
         ]
       ],
       kilder: ["rh-antibiotika-hud"],
@@ -744,7 +740,7 @@ export const hud: Region = {
         [
           { felt: "patient", er: "voksen" },
           { felt: "allergi", er: "ja" },
-          { felt: "udbredning", er: "udbredt" }
+          { felt: "hudfund", er: "udbredt" }
         ]
       ],
       kilder: ["rh-antibiotika-hud"],
@@ -760,12 +756,12 @@ export const hud: Region = {
         [
           { felt: "patient", er: "barn20" },
           { felt: "allergi", er: "ja" },
-          { felt: "udbredning", er: "udbredt" }
+          { felt: "hudfund", er: "udbredt" }
         ],
         [
           { felt: "patient", er: "barn" },
           { felt: "allergi", er: "ja" },
-          { felt: "udbredning", er: "udbredt" }
+          { felt: "hudfund", er: "udbredt" }
         ]
       ],
       kilder: ["rh-antibiotika-hud"],
@@ -775,7 +771,7 @@ export const hud: Region = {
     {
       id: "beh-absces",
       tekst:
-        "Incision og drænage i lokalbedøvelse, D+R, evt. dræn. Skyl med saltvand dagligt den første uge. Systemisk antibiotika oftest ikke indiceret.",
+        "Incision og drænage, D+R. Skyl med saltvand dagligt første uge. Antibiotika oftest ikke indiceret.",
       notat: "Incision og drænage. D+R. Ingen antibiotika.",
       gaelderFor: ["diff-absces"],
       forslagVed: ["diff-absces"],
@@ -785,7 +781,7 @@ export const hud: Region = {
     {
       id: "beh-furunkulose",
       tekst:
-        "Recidiv: pod næse, svælg, aksiller og perineum hos patient og husstand. Klorhexidinsæbe på hele kroppen dagligt i 7–10 dage. Udred for diabetes. Antibiotika kun efter podesvar.",
+        "Recidiv: pod næse, svælg, aksiller, perineum (også husstand). Klorhexidinvask dagligt 7–10 dage. Blodsukker. Antibiotika kun efter podesvar.",
       notat: "Recidiverende furunkulose: podning for bærertilstand, klorhexidinvask 7–10 dage, blodsukker.",
       gaelderFor: ["diff-absces"],
       forslagVed: ["diff-absces"],
@@ -886,7 +882,7 @@ export const hud: Region = {
     {
       id: "beh-bid-saar",
       tekst:
-        "Rens grundigt, fjern dødt væv, D+R fra inficerede sår. Hånd sutureres ikke primært. Tetanus: booster, hvis sidste vaccine > 10 år (fuldt vaccineret) eller > 5 år (kun grundvaccineret).",
+        "Rens og revider; D+R ved infektion. Hånd sutureres ikke primært; ellers sutur kun < 6 t uden risikofaktorer. Tetanus: booster ved > 10 år (fuldt vacc.) / > 5 år (grundvacc.).",
       notat: "Bidsår renset og revideret. Tetanusstatus vurderet.",
       gaelderFor: ["diff-bid"],
       forslagVed: ["diff-bid"],
@@ -1047,6 +1043,32 @@ export const hud: Region = {
         kilder: ["rh-antibiotika-hud", "lh-bid"]
       }
     },
+    // Inficeret sår og paronychion (Region H s. 13 og 19).
+    {
+      id: "beh-saar",
+      tekst: "Voksne: dicloxacillin 1 g × 4, evt. + penicillin V 1 mio. IE × 4. Varighed individuel; juster efter D+R.",
+      notat: "Dicloxacillin 1 g × 4; justeres efter D+R.",
+      gaelderFor: ["diff-saar"],
+      forslagVed: ["diff-saar"],
+      foreslaaHvis: [
+        [
+          { felt: "patient", er: "voksen" },
+          { felt: "allergi", er: "nej" }
+        ]
+      ],
+      kilder: ["rh-antibiotika-hud"],
+      status: "UDKAST"
+    },
+    {
+      id: "beh-paronychion",
+      tekst:
+        "Mild: sæbebade × 3 dagligt. Ved indikation for antibiotika: dicloxacillin 1 g × 4 i 5–7 dage (børn 50 mg/kg/døgn ÷ 4; < 20 kg flucloxacillin). Allergi: roxithromycin 150 mg × 2.",
+      notat: "Sæbebade × 3 dagligt.",
+      gaelderFor: ["diff-paronychion"],
+      forslagVed: ["diff-paronychion"],
+      kilder: ["rh-antibiotika-hud"],
+      status: "UDKAST"
+    },
     // Herpes zoster.
     {
       id: "beh-zoster",
@@ -1069,7 +1091,7 @@ export const hud: Region = {
         [
           { felt: "patient", er: "voksen" },
           { felt: "varighed", er: "under72" },
-          { felt: "udbredning", er: "udbredt" }
+          { felt: "hudfund", er: "udbredt" }
         ],
         [
           { felt: "patient", er: "voksen" },
@@ -1137,7 +1159,12 @@ export const hud: Region = {
       gyldighed: "national",
       gaelderFor: ["diff-zoster"],
       forslagVed: ["diff-zoster"],
-      foreslaaHvis: [[{ felt: "roedeflag", er: "neuro" }]],
+      foreslaaHvis: [
+        [
+          { felt: "hudfund", er: "dermatom" },
+          { felt: "roedeflag", er: "neuro" }
+        ]
+      ],
       notat: "Henvist til øre-næse-halslæge mhp. zoster oticus.",
       kilder: ["lh-zoster"],
       status: "UDKAST"
@@ -1181,8 +1208,8 @@ export const hud: Region = {
       til: "Diabetesklinik/sårcenter",
       kriterier: "Inficeret diabetisk sår: lav tærskel for kontakt.",
       gyldighed: "Region Hovedstaden",
-      gaelderFor: ["diff-erysipelas", "diff-cellulitis"],
-      forslagVed: ["diff-erysipelas", "diff-cellulitis"],
+      gaelderFor: ["diff-saar"],
+      forslagVed: ["diff-saar"],
       foreslaaHvis: [
         [
           { felt: "baggrund", er: "diabetes" },

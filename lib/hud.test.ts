@@ -29,11 +29,13 @@ describe("hud: antibiotikaforslag", () => {
     { navn: "erysipelas, barn med allergi", diagnose: "diff-erysipelas", svar: { patient: "barn20", allergi: "ja" }, forventet: ["beh-erys-allergi-barn"] },
     { navn: "cellulitis, voksen", diagnose: "diff-cellulitis", svar: { patient: "voksen", allergi: "nej" }, forventet: ["beh-cellulitis"] },
     { navn: "cellulitis, barn: intet automatisk forslag (ingen børnedosis i kilderne)", diagnose: "diff-cellulitis", svar: { patient: "barn", allergi: "nej" }, forventet: [] },
-    { navn: "impetigo, få læsioner: ingen antibiotika", diagnose: "diff-impetigo", svar: { patient: "barn", allergi: "nej", udbredning: "faa" }, forventet: [] },
-    { navn: "impetigo, udbredt, barn ≥ 20 kg", diagnose: "diff-impetigo", svar: { patient: "barn20", allergi: "nej", udbredning: "udbredt" }, forventet: ["beh-impetigo-diclox-barn"] },
-    { navn: "impetigo, udbredt, barn < 20 kg", diagnose: "diff-impetigo", svar: { patient: "barn", allergi: "nej", udbredning: "udbredt" }, forventet: ["beh-impetigo-fluclox-barn"] },
-    { navn: "impetigo, udbredt, voksen med allergi", diagnose: "diff-impetigo", svar: { patient: "voksen", allergi: "ja", udbredning: "udbredt" }, forventet: ["beh-impetigo-allergi"] },
+    { navn: "impetigo, få læsioner: ingen antibiotika", diagnose: "diff-impetigo", svar: { patient: "barn", allergi: "nej", hudfund: ["skorper"] }, forventet: [] },
+    { navn: "impetigo, udbredt, barn ≥ 20 kg", diagnose: "diff-impetigo", svar: { patient: "barn20", allergi: "nej", hudfund: ["udbredt"] }, forventet: ["beh-impetigo-diclox-barn"] },
+    { navn: "impetigo, udbredt, barn < 20 kg", diagnose: "diff-impetigo", svar: { patient: "barn", allergi: "nej", hudfund: ["udbredt"] }, forventet: ["beh-impetigo-fluclox-barn"] },
+    { navn: "impetigo, udbredt, voksen med allergi", diagnose: "diff-impetigo", svar: { patient: "voksen", allergi: "ja", hudfund: ["udbredt"] }, forventet: ["beh-impetigo-allergi"] },
     { navn: "absces: aldrig antibiotika", diagnose: "diff-absces", svar: { patient: "voksen", allergi: "nej", feber: "ja" }, forventet: [] },
+    { navn: "inficeret sår, voksen", diagnose: "diff-saar", svar: { patient: "voksen", allergi: "nej" }, forventet: ["beh-saar"] },
+    { navn: "paronychion: sæbebade, intet automatisk antibiotikum", diagnose: "diff-paronychion", svar: { patient: "voksen", allergi: "nej" }, forventet: [] },
     { navn: "erythema migrans, voksen", diagnose: "diff-em", svar: { patient: "voksen", allergi: "nej" }, forventet: ["beh-em"] },
     { navn: "erythema migrans, barn", diagnose: "diff-em", svar: { patient: "barn", allergi: "nej" }, forventet: ["beh-em-barn"] },
     { navn: "erythema migrans, voksen med allergi", diagnose: "diff-em", svar: { patient: "voksen", allergi: "ja" }, forventet: ["beh-em-allergi"] }
@@ -93,6 +95,10 @@ describe("hud: herpes zoster", () => {
     const svar: Svar = { patient: "voksen", alder: "under50", varighed: "under72", roedeflag: ["naesespids"] };
     expect(zoster(svar)).toEqual(["beh-zoster"]);
     expect(planForslag(hud, svar, ["diff-zoster"]).forslag).toContain("hen-oejenlaege");
+  });
+  it("facialisparese alene foreslår ikke øre-næse-halslæge; sammen med dermatom-vesikler gør den", () => {
+    expect(planForslag(hud, { roedeflag: ["neuro"] }, ["diff-zoster"]).forslag).not.toContain("hen-oenh");
+    expect(planForslag(hud, { roedeflag: ["neuro"], hudfund: ["dermatom"] }, ["diff-zoster"]).forslag).toContain("hen-oenh");
   });
   it("alder skjules for børn, så et barn aldrig får voksendosis", () => {
     expect(zoster({ patient: "barn", alder: "50plus", varighed: "under72" })).toEqual([]);

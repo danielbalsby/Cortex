@@ -57,17 +57,15 @@
   - Ring > 5 cm → "Ringformet rødme over 5 cm."
   - Vesikler i dermatom → "Grupperede vesikler svarende til et dermatom."
   - Lymfangit → "Lymfangit."
-- **Udbredning** (udbredning, enkelt)
-  - Få/afgrænset → "Få, afgrænsede læsioner."
   - Udbredt → "Udbredte læsioner."
 - **Alarm** (roedeflag, flere)
-  - Ingen → "Ingen uforholdsmæssige smerter, hurtig progression, misfarvning, krepitation, øjen- eller nerveinvolvering."
+  - Ingen → "Ingen uforholdsmæssige smerter, hurtig progression, misfarvning, krepitation, øjen- eller facialisinvolvering."
   - Smerter ude af proportion → "Smerter ude af proportion til fundene."
   - Hurtig progression → "Hurtig progression over timer."
   - Blå-sort hud/blærer → "Blå-sort misfarvning eller hæmoragiske blærer."
   - Krepitation → "Krepitation i bløddele."
   - Næsespids/øje → "Læsion på næsespids eller ved øjet."
-  - Facialisparese/radikulær → "Facialisparese eller radikulære smerter."
+  - Facialisparese → "Facialisparese."
 - **Supplerende** (objektivt-tekst, tekst)
 
 ## Røde flag
@@ -83,7 +81,7 @@
 - **flag-ansigt** [UDKAST] kilder: lh-cellulit, lh-bakterielle, lh-erysipelas
   - Konflikt: Lægehåndbogen, Cellulit 2024: akut henvisning ved cellulitis i ansigtet. Lægehåndbogen, Bakterielle hudinfektioner 2025: erysipelas eller flegmone i ansigtet skal indlægges. Lægehåndbogen, Erysipelas 2024: erysipelas i ansigtet er ofte indlæggelseskrævende.
   - Tekst: Erysipelas eller cellulitis i ansigtet.
-  - Handling: Indlæggelse (se konflikten om hastegrad).
+  - Handling: Indlæggelse (se konflikten).
   - Fremhæves hvis: lokalisation=ansigt
 - **flag-bid** [UDKAST] kilder: lh-bid, rh-antibiotika-hud
   - Tekst: Alvorligt bidsår: led-, sene- eller knogleinvolvering, svær infektion, multiple bid, sepsis eller sår i ansigtet.
@@ -92,7 +90,7 @@
 - **flag-zoster** [UDKAST] kilder: lh-zoster
   - Tekst: Zoster ved øje, øre eller immunsvækkelse: læsioner på næsespidsen (ophthalmicus), facialisparese (oticus, Ramsay Hunt), generaliseret zoster hos immunsvækket.
   - Handling: Ophthalmicus: øjenlæge. Oticus: øre-næse-halslæge. Generaliseret eller påvirket almentilstand: ofte indlæggelse.
-  - Fremhæves hvis: roedeflag=naesespids ELLER hudfund=dermatom og roedeflag=neuro ELLER hudfund=dermatom og baggrund=immun
+  - Fremhæves hvis: roedeflag=naesespids ELLER hudfund=dermatom og roedeflag=neuro
 - **flag-neuroborreliose** [UDKAST] kilder: lh-borreliose
   - Tekst: Mulig neuroborreliose eller borrelia-carditis: smertefuld radikulitis, perifer facialisparese, subakut lymfocytær meningitis; hjertesymptomer.
   - Handling: Neuroborreliose: infektionsmedicinsk afdeling (lumbalpunktur). Carditis: kardiologisk afdeling.
@@ -101,46 +99,44 @@
 ## Differentialdiagnoser
 
 - **Erysipelas** (diff-erysipelas) [UDKAST] kilder: lh-erysipelas, rh-antibiotika-hud
-  - Overfladisk, oftest gruppe A-streptokokker. Akut debut, feber, oftest påvirket almentilstand.
-  - Skarp afgrænsning, ensidig. Hyppigst underben og ansigt.
-  - Indgangsport: fodsvamp i tåinterstitser, eksem, sår. Ca. hver fjerde får ny episode inden for 3 år.
+  - Gruppe A-streptokokker. Akut debut, feber, skarp afgrænsning, ensidig; hyppigst underben og ansigt.
+  - Indgangsport: fodsvamp, eksem, sår. Hver fjerde får ny episode inden for 3 år.
   - V: "Erysipelas."
 - **Cellulitis** (diff-cellulitis) [UDKAST] kilder: lh-cellulit
-  - Dybere end erysipelas og diffust afgrænset. Streptokokker (ca. 60 %) og S. aureus (ca. 30 %).
-  - CRP kan være lav tidligt. Podning giver sjældent udslag uden sår.
-  - Bedring forventes 12–24 timer efter behandlingsstart.
+  - Dybere og diffust afgrænset. Streptokokker (ca. 60 %), S. aureus (ca. 30 %).
+  - CRP kan være lav tidligt. Bedring forventes 12–24 timer efter start.
   - V: "Cellulitis."
 - **Impetigo (børnesår)** (diff-impetigo) [UDKAST] kilder: lh-impetigo, rh-antibiotika-hud
-  - Honninggule skorper ved næse og mund, eller slappe blærer (bulløs). Oftest S. aureus.
-  - Almentilstand upåvirket. Pod første gang og ved manglende respons, recidiv eller udbrud i familien.
+  - Honninggule skorper ved næse og mund, eller slappe blærer. Oftest S. aureus.
   - Smitsom, så længe der er sår eller skorper.
   - V: "Impetigo."
 - **Absces/furunkel** (diff-absces) [UDKAST] kilder: lh-abscesser, lh-bakterielle, rh-antibiotika-hud
-  - Klinisk diagnose ved fluktuation. Oftest S. aureus.
-  - Furunkel = absces udgået fra en hårsæk; karbunkel = sammenflydende furunkler, ofte med feber.
-  - Recidiv: tænk bærertilstand og diabetes. Obs hidradenitis suppurativa.
+  - Fluktuation. Oftest S. aureus. Furunkel udgår fra en hårsæk.
+  - Recidiv: bærertilstand, diabetes, hidradenitis?
   - V: "Absces."
 - **Erythema migrans (borrelia)** (diff-em) [UDKAST] kilder: lh-borreliose, rh-antibiotika-hud
-  - Velafgrænset rødme > 5 cm, der breder sig over uger, ofte med central opklaring. 3–30 dage efter flåtbid; kun ca. halvdelen husker biddet.
-  - Klinisk diagnose: serologi anbefales ikke. CRP almindeligvis normal.
-  - Profylakse efter flåtbid anbefales ikke (risiko < 2 %).
+  - Rødme > 5 cm, der breder sig over uger, 3–30 dage efter flåtbid. Kun halvdelen husker biddet.
+  - Klinisk diagnose: ingen serologi. Profylakse efter flåtbid anbefales ikke (risiko < 2 %).
   - V: "Erythema migrans."
 - **Bidsår (dyr/menneske)** (diff-bid) [UDKAST] kilder: lh-bid, rh-antibiotika-hud
-  - Infektionsrisiko: kattebid op til 80 %, hundebid 5–25 %, menneskebid 15–25 %; højere på hånden.
-  - Hånd sutureres ikke primært. Primær sutur kan overvejes < 6 timer, hvis ingen risikofaktorer.
-  - Rabiesprofylakse i Danmark kun efter flagermusbid; bid i udlandet: vurder risikoen.
+  - Infektionsrisiko: kattebid op til 80 %, hundebid 5–25 %, menneskebid 15–25 %.
+  - Rabiesprofylakse i Danmark kun efter flagermusbid.
   - V: "Bidsår."
+- **Inficeret sår** (diff-saar) [UDKAST] kilder: rh-antibiotika-hud
+  - Rens, fjern dødt væv, D+R. Overvej tetanus.
+  - V: "Inficeret sår."
+- **Paronychion** (diff-paronychion) [UDKAST] kilder: rh-antibiotika-hud
+  - Neglevoldsbetændelse. Klinisk diagnose, evt. D+R; behandling rettes mod stafylokokker.
+  - V: "Paronychion."
 - **Herpes zoster** (diff-zoster) [UDKAST] kilder: lh-zoster
-  - Halvsidigt udslæt i et dermatom. Ca. 75 % har prodromale smerter.
-  - Smitter (kan give skoldkopper): undgå kontakt med immunsvækkede, der ikke har haft skoldkopper.
-  - Nye læsioner efter en uge: mistænk immunsvækkelse.
+  - Halvsidigt i et dermatom; 75 % har prodromale smerter.
+  - Smitter: undgå immunsvækkede uden tidligere skoldkopper.
   - V: "Herpes zoster."
 - **Dyb venetrombose** (diff-dvt) [UDKAST] kilder: lh-erysipelas, lh-cellulit
   - Hævet ben uden infektionstegn, højst let temperaturforhøjelse, CRP ikke forhøjet som ved erysipelas.
   - V: "Obs dyb venetrombose."
 - **Nekrotiserende bløddelsinfektion** (diff-nsti) [UDKAST] kilder: lh-nsti, lh-cellulit
-  - Udvikler sig over timer: takykardi, lavt BT, påvirket sensorium.
-  - Differentialdiagnose til erysipelas og cellulitis. Se Obs diagnoser.
+  - Udvikler sig over timer: takykardi, lavt BT, påvirket sensorium. Se Obs diagnoser.
   - V: "Obs nekrotiserende bløddelsinfektion."
 
 ## Behandling
@@ -166,7 +162,7 @@
   - Gælder: diff-erysipelas
   - P: "Penicillinallergi: clarithromycin 15 mg/kg/døgn fordelt på 2 doser i 5–7 dage."
 - **beh-erys-pleje** [UDKAST] kilder: lh-erysipelas, rh-antibiotika-hud
-  - Optegn rødmens omrids. Elevation. Pod fra indgangsport. Behandl indgangsport (fodsvamp, eksem). Underben: støttebind mod kroniske ødemer. Ingen lokal antibiotika.
+  - Optegn omridset. Elevation. Pod og behandl indgangsport (fodsvamp, eksem). Underben: støttebind.
   - Gælder: diff-erysipelas, diff-cellulitis
   - P: "Omrids optegnet. Elevation. Indgangsport behandles."
 - **beh-cellulitis** [UDKAST] kilder: lh-cellulit
@@ -179,7 +175,7 @@
   - Gælder: diff-cellulitis
   - P: "Penicillinallergi: roxithromycin 150 mg × 2."
 - **beh-impetigo-lokal** [UDKAST] kilder: rh-antibiotika-hud, lh-impetigo
-  - Klorhexidinsæbe/-creme dagligt eller sæbebad; fusidin kun ved svigt på få læsioner. Pod første gang. Vask håndklæder og sengetøj ved 60°. Børnehave først, når skorperne er faldet af.
+  - Klorhexidinsæbe/-creme dagligt; fusidin kun ved svigt. Pod første gang. Vask ved 60°. Børnehave, når skorperne er faldet af.
   - Gælder: diff-impetigo
   - P: "Klorhexidinvask dagligt. Podet. Hygiejneråd."
 - **beh-impetigo-diclox** [UDKAST] kilder: rh-antibiotika-hud, lh-impetigo
@@ -203,11 +199,11 @@
   - Gælder: diff-impetigo
   - P: "Penicillinallergi: clarithromycin 15 mg/kg/døgn fordelt på 2 doser i 5–7 dage."
 - **beh-absces** [UDKAST] kilder: lh-abscesser
-  - Incision og drænage i lokalbedøvelse, D+R, evt. dræn. Skyl med saltvand dagligt den første uge. Systemisk antibiotika oftest ikke indiceret.
+  - Incision og drænage, D+R. Skyl med saltvand dagligt første uge. Antibiotika oftest ikke indiceret.
   - Gælder: diff-absces
   - P: "Incision og drænage. D+R. Ingen antibiotika."
 - **beh-furunkulose** [UDKAST] kilder: rh-antibiotika-hud, lh-abscesser, lh-bakterielle
-  - Recidiv: pod næse, svælg, aksiller og perineum hos patient og husstand. Klorhexidinsæbe på hele kroppen dagligt i 7–10 dage. Udred for diabetes. Antibiotika kun efter podesvar.
+  - Recidiv: pod næse, svælg, aksiller, perineum (også husstand). Klorhexidinvask dagligt 7–10 dage. Blodsukker. Antibiotika kun efter podesvar.
   - Gælder: diff-absces
   - P: "Recidiverende furunkulose: podning for bærertilstand, klorhexidinvask 7–10 dage, blodsukker."
 - **beh-em** [UDKAST] kilder: rh-antibiotika-hud, lh-borreliose
@@ -231,7 +227,7 @@
   - Gælder: diff-em
   - P: "Penicillinallergi: doxycyclin (8–12 år) eller azithromycin (under 8 år) efter vægt."
 - **beh-bid-saar** [UDKAST] kilder: lh-bid, rh-antibiotika-hud
-  - Rens grundigt, fjern dødt væv, D+R fra inficerede sår. Hånd sutureres ikke primært. Tetanus: booster, hvis sidste vaccine > 10 år (fuldt vaccineret) eller > 5 år (kun grundvaccineret).
+  - Rens og revider; D+R ved infektion. Hånd sutureres ikke primært; ellers sutur kun < 6 t uden risikofaktorer. Tetanus: booster ved > 10 år (fuldt vacc.) / > 5 år (grundvacc.).
   - Gælder: diff-bid
   - P: "Bidsår renset og revideret. Tetanusstatus vurderet."
 - **beh-bid-profylakse** [UDKAST] kilder: rh-antibiotika-hud, lh-bid
@@ -256,6 +252,14 @@
   - Penicillinallergi, voksne: etableret infektion moxifloxacin 400 mg × 1 i 10 dage (menneskebid: + metronidazol 500 mg × 3). Profylakse og børn: se konflikten.
   - Gælder: diff-bid
   - P: "Penicillinallergi: moxifloxacin 400 mg × 1 i 10 dage."
+- **beh-saar** [UDKAST] kilder: rh-antibiotika-hud
+  - Voksne: dicloxacillin 1 g × 4, evt. + penicillin V 1 mio. IE × 4. Varighed individuel; juster efter D+R.
+  - Gælder: diff-saar
+  - P: "Dicloxacillin 1 g × 4; justeres efter D+R."
+- **beh-paronychion** [UDKAST] kilder: rh-antibiotika-hud
+  - Mild: sæbebade × 3 dagligt. Ved indikation for antibiotika: dicloxacillin 1 g × 4 i 5–7 dage (børn 50 mg/kg/døgn ÷ 4; < 20 kg flucloxacillin). Allergi: roxithromycin 150 mg × 2.
+  - Gælder: diff-paronychion
+  - P: "Sæbebade × 3 dagligt."
 - **beh-zoster** [UDKAST] kilder: rh-antibiotika-hud, lh-zoster
   - Valaciclovir 1 g × 3 i 7 dage (immunkompetente voksne), start inden 72 timer. Indikation: over 50 år, udbredt og smertefuld, øje/øre, immunsvækket.
   - Gælder: diff-zoster
@@ -293,7 +297,7 @@
 
 ## Kilder
 
-- rh-antibiotika-hud: Region Hovedstaden 2025, Antibiotikavejledning for primærsektoren (opdateret 25.11.2025), Hud og bløddele s. 12–15 (impetigo, erysipelas, furunkulose, sår, bidsår, erythema migrans), Herpes zoster s. 20, MRSA s. 21, tjekket 2026-12-14
+- rh-antibiotika-hud: Region Hovedstaden 2025, Antibiotikavejledning for primærsektoren (opdateret 25.11.2025), Hud og bløddele s. 12–15, Paronychion s. 19, Herpes zoster s. 20, MRSA s. 21, tjekket 2026-12-14
 - lh-erysipelas: Lægehåndbogen 2024, Erysipelas, tjekket 2026-12-14
 - lh-cellulit: Lægehåndbogen 2024, Cellulit, tjekket 2026-12-14
 - lh-impetigo: Lægehåndbogen 2024, Impetigo, tjekket 2026-12-14
