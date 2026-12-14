@@ -24,10 +24,10 @@ P: Anklen plantarflekteret i skinne indtil vurdering. Henvist samme dag til akut
 ## Røde flag (7, alle vises altid)
 
 - [MATCHER] Akillesseneruptur (flag-akilles, GODKENDT)
-- [ikke vurderet] Truet ben (flag-straks, GODKENDT)
-- [ikke vurderet] Fraktur (Ottawa-reglerne) (flag-fraktur, GODKENDT)
+- [ikke vurderet] Truet ben (flag-straks, UDKAST)
+- [ikke vurderet] Fraktur (Ottawa-reglerne) (flag-fraktur, UDKAST)
 - [ikke vurderet] Syndesmose- eller Maisonneuve-skade (flag-syndesmose, GODKENDT)
-- [ikke vurderet] Akut artrit, herunder infektion (flag-artrit, GODKENDT)
+- [ikke vurderet] Akut artrit, herunder infektion (flag-artrit, UDKAST)
 - [ikke vurderet] Diabetes eller nedsat følesans (flag-neuropati, GODKENDT)
 - [ikke opfyldt af registreret] Stressfraktur (flag-stressfraktur, GODKENDT)
 

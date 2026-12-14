@@ -117,31 +117,16 @@ export const ankel: Region = {
             { id: "nej", label: "Kan ikke", notat: "Kan ikke gå fire vægtbærende skridt ved undersøgelsen." }
           ]
         },
+        // 2026-12-14 (Daniels ønske): fejlstilling, rødme og varme er én flervalgslinje; "Ingen" udelukker de andre.
         {
-          id: "fejlstilling",
-          label: "Fejlstilling",
-          type: "enkelt",
+          id: "inspektion",
+          label: "Inspektion",
+          type: "flere",
           valg: [
-            { id: "nej", label: "Ingen", notat: "Ingen fejlstilling." },
-            { id: "ja", label: "Ja", notat: "Fejlstilling." }
-          ]
-        },
-        {
-          id: "roedme",
-          label: "Rødme",
-          type: "enkelt",
-          valg: [
-            { id: "ingen", label: "Ingen", notat: "Ingen rødme." },
-            { id: "ja", label: "Ja", notat: "Rødme." }
-          ]
-        },
-        {
-          id: "varme",
-          label: "Varme",
-          type: "enkelt",
-          valg: [
-            { id: "ingen", label: "Ingen", notat: "Ingen varmeøgning." },
-            { id: "ja", label: "Ja", notat: "Varmeøgning." }
+            { id: "ingen", label: "Ingen", alene: true, notat: "Ingen fejlstilling, rødme eller varmeøgning." },
+            { id: "fejlstilling", label: "Fejlstilling", notat: "Fejlstilling." },
+            { id: "roedme", label: "Rødme", notat: "Rødme." },
+            { id: "varme", label: "Varme", notat: "Varmeøgning." }
           ]
         },
         {
@@ -164,28 +149,18 @@ export const ankel: Region = {
             { id: "udtalt", label: "Udtalt", notat: "Udtalt hævelse." }
           ]
         },
+        // 2026-12-14 (Daniels ønske): Ottawa-punkterne for ankel og fod er én flervalgslinje; "Ingen" udelukker de andre.
         {
-          id: "malleol",
-          label: "Knogleømhed malleol",
-          hjaelp: "Ottawa, ankel: røntgen ved malleolsmerter og knogleømhed på nederste 6 cm af bagkant/spids af en malleol, eller kan ikke gå 4 skridt både straks og nu. Fra 5 år; ikke ved overbelastning eller neuropati (Lægehåndbogen 2026: Ankelsmerter)",
-          type: "enkelt",
+          id: "knogleoemhed",
+          label: "Knogleømhed",
+          hjaelp: "Ottawa: røntgen ved knogleømhed på nederste 6 cm af bagkant/spids af en malleol eller over os naviculare/basis af 5. mt., eller kan ikke gå 4 skridt både straks og nu. Fra 5 år; ikke ved overbelastning/neuropati (Lægehåndbogen 2026: Ankelsmerter)",
+          type: "flere",
           valg: [
-            { id: "ingen", label: "Ingen", notat: "Ingen knogleømhed over malleolerne." },
-            { id: "lateral", label: "Lateral", notat: "Knogleømhed over laterale malleol (bagkant/spids, nederste 6 cm)." },
-            { id: "medial", label: "Medial", notat: "Knogleømhed over mediale malleol (bagkant/spids, nederste 6 cm)." },
-            { id: "begge", label: "Begge", notat: "Knogleømhed over begge malleoler (bagkant/spids, nederste 6 cm)." }
-          ]
-        },
-        {
-          id: "mellemfod",
-          label: "Knogleømhed fod",
-          hjaelp: "Ottawa, fod: røntgen ved mellemfodssmerter og knogleømhed over os naviculare eller basis af 5. metatars, eller kan ikke gå 4 skridt både straks og nu (Lægehåndbogen 2026: Ankelsmerter)",
-          type: "enkelt",
-          valg: [
-            { id: "ingen", label: "Ingen (navic. + 5. mt.)", notat: "Ingen knogleømhed over os naviculare eller basis af 5. metatars." },
-            { id: "naviculare", label: "Naviculare", notat: "Knogleømhed over os naviculare." },
-            { id: "mt5", label: "Basis 5. mt.", notat: "Knogleømhed over basis af 5. metatars." },
-            { id: "begge", label: "Begge", notat: "Knogleømhed over os naviculare og basis af 5. metatars." }
+            { id: "ingen", label: "Ingen", alene: true, notat: "Ingen knogleømhed over malleolernes bagkant/spids (nederste 6 cm), os naviculare eller basis af 5. metatars." },
+            { id: "lat-malleol", label: "Lat. mall.", notat: "Knogleømhed over laterale malleol (bagkant/spids, nederste 6 cm)." },
+            { id: "med-malleol", label: "Med. mall.", notat: "Knogleømhed over mediale malleol (bagkant/spids, nederste 6 cm)." },
+            { id: "naviculare", label: "Navic.", notat: "Knogleømhed over os naviculare." },
+            { id: "mt5", label: "5. mt.", notat: "Knogleømhed over basis af 5. metatars." }
           ]
         },
         {
@@ -254,13 +229,10 @@ export const ankel: Region = {
       overskrift: "O",
       felter: [
         "skridt-nu",
-        "fejlstilling",
-        "roedme",
-        "varme",
+        "inspektion",
         "neurovaskulaer",
         "haevelse",
-        "malleol",
-        "mellemfod",
+        "knogleoemhed",
         "fibula",
         "ledbaand",
         "forskuffe",
@@ -346,10 +318,11 @@ export const ankel: Region = {
         "Truet ben: åben skade med mistanke om dyb skade, fejlstilling med truet hud, kredsløbs- eller nervepåvirkning, eller hurtigt tiltagende, uforholdsmæssigt stærke smerter (mistanke om kompartmentsyndrom).",
       handling:
         "Straks til akut vurdering. Ved åbent brud dækkes såret sterilt, og patienten indlægges akut. Røntgen må ikke forsinke reponering, hvis hud eller kredsløb er truet.",
-      fremhaevHvis: [[{ felt: "fejlstilling", er: "ja" }], [{ felt: "neurovaskulaer", er: "paavirket" }]],
+      // 2026-12-14: kun feltnavnet i betingelsen er ændret (fejlstilling er nu et valg i "Inspektion"); tekst og
+      // handling er uændrede. Betingelse ændret → UDKAST, til lægen godkender punktet igen.
+      fremhaevHvis: [[{ felt: "inspektion", er: "fejlstilling" }], [{ felt: "neurovaskulaer", er: "paavirket" }]],
       kilder: ["lh-ankelsmerter", "lh-ankelfraktur"],
-      status: "GODKENDT",
-      godkendtDato: "2026-11-15"
+      status: "UDKAST"
     },
     {
       id: "flag-fraktur",
@@ -357,21 +330,20 @@ export const ankel: Region = {
         "Fraktur (Ottawa-reglerne): røntgen af anklen ved smerter i malleolområdet og knogleømhed over de nederste 6 cm af bagkanten eller spidsen af en malleol, eller manglende evne til at gå fire vægtbærende skridt både umiddelbart efter skaden og ved undersøgelsen. Røntgen af foden ved smerter i mellemfoden og knogleømhed over os naviculare eller basis af 5. metatars, eller samme manglende gangevne. Reglerne gælder voksne og børn fra 5 år, som var normalt gående før skaden og kan undersøges pålideligt.",
       handling:
         "Samme dag til røntgen eller akutmodtagelse. Ved anden klinisk frakturmistanke målrettet røntgen uanset Ottawa-reglerne. Reglerne udelukker ikke alle bagfodsfrakturer, syndesmose- eller seneskader.",
+      // 2026-12-14: de fire Ottawa-punkter er nu ét flervalgsfelt; samme punkter fremhæver som før (test i
+      // lib/ankel-felter.test.ts). Tekst og handling er uændrede. Betingelse ændret → UDKAST, til lægen godkender igen.
       fremhaevHvis: [
-        [{ felt: "malleol", er: "lateral" }],
-        [{ felt: "malleol", er: "medial" }],
-        [{ felt: "malleol", er: "begge" }],
-        [{ felt: "mellemfod", er: "naviculare" }],
-        [{ felt: "mellemfod", er: "mt5" }],
-        [{ felt: "mellemfod", er: "begge" }],
+        [{ felt: "knogleoemhed", er: "lat-malleol" }],
+        [{ felt: "knogleoemhed", er: "med-malleol" }],
+        [{ felt: "knogleoemhed", er: "naviculare" }],
+        [{ felt: "knogleoemhed", er: "mt5" }],
         [
           { felt: "skridt-straks", er: "nej" },
           { felt: "skridt-nu", er: "nej" }
         ]
       ],
       kilder: ["lh-ankelsmerter", "lh-ankelfraktur"],
-      status: "GODKENDT",
-      godkendtDato: "2026-11-15",
+      status: "UDKAST",
       konflikt: {
         beskrivelse:
           "Ordlyden af Ottawa-reglerne er forskellig i to sider i Lægehåndbogen. \"Ankelsmerter\" (2026): knogleømhed over de nederste 6 cm af bagkanten eller spidsen af malleolen, og manglende evne til at gå fire vægtbærende skridt både umiddelbart og ved undersøgelsen. \"Ankelskade, akut\" (2025): knogleømhed ved palpation af malleol, og patienten kan ikke støtte på foden hverken umiddelbart eller ved senere undersøgelse. Teksten her følger den nyeste side.",
@@ -410,11 +382,11 @@ export const ankel: Region = {
         "Akut artrit, herunder infektion: rødme, varme og udtalt bevægeømhed uden en passende skademekanisme. Region Hovedstaden: mistanke om septisk artrit bestyrkes ved varmt, rødt, betydeligt hævet led eller ved feber og medtaget almentilstand.",
       handling: "Samme dag ved mistanke om ledinfektion (Region Hovedstaden: akut indlæggelse i ortopædkirurgisk regi via CVI).",
       // 2026-11-16 (lægens afgørelse 3): feber er en ekstra mulighed (ELLER), aldrig et krav.
-      fremhaevHvis: [[{ felt: "roedme", er: "ja" }], [{ felt: "varme", er: "ja" }], [{ felt: "feber", er: "ja" }]],
+      // 2026-12-14: rødme og varme er nu valg i "Inspektion"; tekst og handling er uændrede. Betingelse ændret → UDKAST.
+      fremhaevHvis: [[{ felt: "inspektion", er: "roedme" }], [{ felt: "inspektion", er: "varme" }], [{ felt: "feber", er: "ja" }]],
       kilder: ["lh-ankelsmerter", "rh-monoartrit"],
       // 2026-11-16: betingelsen blev ændret på generel tilladelse → UDKAST. Godkendt af lægen enkeltvis 2026-11-16.
-      status: "GODKENDT",
-      godkendtDato: "2026-11-16"
+      status: "UDKAST"
     },
     {
       id: "flag-neuropati",

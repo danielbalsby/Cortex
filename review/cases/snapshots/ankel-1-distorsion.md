@@ -10,11 +10,10 @@
 - skridt-straks = ja
 - tidligere = nej
 - skridt-nu = ja
-- fejlstilling = nej
+- inspektion = ingen
 - neurovaskulaer = normal
 - haevelse = lateral
-- malleol = ingen
-- mellemfod = ingen
+- knogleoemhed = ingen
 - fibula = uoem
 - ledbaand = oem
 - syndesmose = uoem
@@ -26,18 +25,18 @@ Afkrydset (V/P): diff-distorsion, beh-distorsion
 
 ```
 S: Højresidige ankelsmerter. Indadvridningstraume (inversion). Varighed få dage. Kunne gå fire vægtbærende skridt umiddelbart efter skaden. Ingen tidligere ankelskader.
-O: Går fire vægtbærende skridt ved undersøgelsen. Ingen fejlstilling. Normal distal cirkulation og sensibilitet. Hævelse lateralt. Ingen knogleømhed over malleolerne. Ingen knogleømhed over os naviculare eller basis af 5. metatars. Proksimale fibula uøm. Ømhed over laterale ledbånd. Syndesmosen uøm ved palpation og squeeze-test. Akillessenen uden defekt; negativ Simmonds-Thompson-test.
+O: Går fire vægtbærende skridt ved undersøgelsen. Ingen fejlstilling, rødme eller varmeøgning. Normal distal cirkulation og sensibilitet. Hævelse lateralt. Ingen knogleømhed over malleolernes bagkant/spids (nederste 6 cm), os naviculare eller basis af 5. metatars. Proksimale fibula uøm. Ømhed over laterale ledbånd. Syndesmosen uøm ved palpation og squeeze-test. Akillessenen uden defekt; negativ Simmonds-Thompson-test.
 V: Foreneligt med lateral ankeldistorsion.
 P: Gradvis beskyttet belastning og bevægelse. Stabiliserende ankelortose.
 ```
 
 ## Røde flag (7, alle vises altid)
 
-- [ikke opfyldt af registreret] Truet ben (flag-straks, GODKENDT)
-- [ikke opfyldt af registreret] Fraktur (Ottawa-reglerne) (flag-fraktur, GODKENDT)
+- [ikke opfyldt af registreret] Truet ben (flag-straks, UDKAST)
+- [ikke opfyldt af registreret] Fraktur (Ottawa-reglerne) (flag-fraktur, UDKAST)
 - [ikke opfyldt af registreret] Akillesseneruptur (flag-akilles, GODKENDT)
 - [ikke opfyldt af registreret] Syndesmose- eller Maisonneuve-skade (flag-syndesmose, GODKENDT)
-- [ikke vurderet] Akut artrit, herunder infektion (flag-artrit, GODKENDT)
+- [ikke vurderet] Akut artrit, herunder infektion (flag-artrit, UDKAST)
 - [ikke vurderet] Diabetes eller nedsat følesans (flag-neuropati, GODKENDT)
 - [ikke opfyldt af registreret] Stressfraktur (flag-stressfraktur, GODKENDT)
 
