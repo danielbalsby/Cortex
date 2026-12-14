@@ -1,0 +1,256 @@
+# Indhold: Urinveje
+
+## Felter og notatsætninger
+
+- **Patient** (patient, enkelt)
+  - Kvinde → "Ikke-gravid kvinde."
+  - Gravid → "Gravid."
+  - Mand → "Mand."
+  - Barn ≥ 2 år → "Barn 2 år eller ældre."
+  - Barn < 2 år → "Barn under 2 år."
+- **Komplicerende** (komplicerende, flere)
+  - Ingen → "Ingen kendte komplicerende forhold."
+  - Recidiv → "Recidiverende UVI."
+  - Diabetes/immunsuppr. → "Diabetes, immunsuppression eller anden svær komorbiditet."
+  - Urinvejspatologi/sten → "Kendt urinvejspatologi eller sten."
+  - Kateter → "Kateterbærer."
+  - Plejehjem → "Bor på plejehjem/institution."
+- **Symptomer** (symptomer, flere)
+  - Ingen → "Ingen vandladningssymptomer."
+  - Svie → "Svie ved vandladning."
+  - Hyppig trang → "Hyppig vandladning og trang."
+  - Suprapubisk smerte → "Suprapubiske smerter."
+  - Udflåd/kløe → "Udflåd eller kløe."
+- **Feber** (feber, enkelt)
+  - Nej → "Ingen feber."
+  - > 38 → "Feber over 38 °C."
+- **Penicillinallergi** (allergi, enkelt)
+  - Nej → "Ingen kendt penicillinallergi."
+  - Ja → "Penicillinallergi."
+- **Alarm** (roedeflag, flere)
+  - Ingen → "Ingen flankesmerter, kulderystelser, konfusion, synligt blod eller vandladningsstop."
+  - Flankesmerter → "Flankesmerter."
+  - Kulderystelser → "Kulderystelser."
+  - Konfusion → "Konfus."
+  - Synligt blod → "Synligt blod i urinen."
+  - Urinretention → "Urinretention."
+  - Perineale smerter → "Smerter i perineum."
+- **Supplerende** (anamnese-tekst, tekst)
+- **Almentilstand** (almen, enkelt)
+  - Upåvirket → "Upåvirket almentilstand."
+  - Påvirket → "Påvirket almentilstand."
+- **Flankeømhed** (flanke, enkelt)
+  - Nej → "Ingen flankeømhed."
+  - Ja → "Flankeømhed."
+- **Prostata (rektal)** (prostata, enkelt, vises hvis patient=mand)
+  - Normal → "Prostata upåfaldende ved rektaleksploration."
+  - Øm, forstørret → "Prostata øm og forstørret ved rektaleksploration."
+- **Urinstix** (stix, enkelt)
+  - Negativ → "Urinstix: leukocytter og nitrit negative."
+  - Leuk + nitrit + → "Urinstix: leukocytter og nitrit positive."
+  - Kun leuk + → "Urinstix: leukocytter positive, nitrit negativ."
+  - Kun nitrit + → "Urinstix: nitrit positiv, leukocytter negative."
+- **CRP** (crp, enkelt)
+  - < 20 → "CRP < 20 mg/L."
+  - 20–100 → "CRP 20–100 mg/L."
+  - > 100 → "CRP > 100 mg/L."
+- **Supplerende** (objektivt-tekst, tekst)
+
+## Røde flag
+
+- **flag-urosepsis** [UDKAST] kilder: lh-pyelonefritis
+  - Tekst: Mulig urosepsis: påvirket almentilstand ud over forventelig feberreaktion, høj puls, lavt blodtryk. Skrøbelige ældre: konfusion, nedsat urinproduktion.
+  - Handling: Akut indlæggelse.
+  - Fremhæves hvis: almen=paavirket ELLER roedeflag=konfusion
+- **flag-pyelonefritis** [UDKAST] kilder: lh-pyelonefritis, rh-antibiotika-uvi, rh-uvi-boern, lh-uvi-gravide
+  - Tekst: Mulig pyelonefritis: feber, kulderystelser, flankesmerter eller -ømhed. Nedre UVI-symptomer kan mangle.
+  - Handling: Børn: akut børneafdeling. Gravide: indlæggelse (hovedregel). Skrøbelige ældre, immunsupprimerede: lav tærskel for indlæggelse. Øvrige: D+R, CRP, antibiotika samme dag.
+  - Fremhæves hvis: roedeflag=flanke ELLER roedeflag=kulderystelser ELLER flanke=ja ELLER feber=ja
+- **flag-barn-under-2** [UDKAST] kilder: rh-uvi-boern, lh-uvi-boern, rh-antibiotika-uvi
+  - Tekst: Barn under 2 år med mistanke om UVI: stix udelukker ikke UVI; under 1 år regnes al UVI som øvre.
+  - Handling: Akut henvisning til børneafdeling.
+  - Fremhæves hvis: patient=barnU2
+- **flag-prostatitis** [UDKAST] kilder: lh-prostatitis
+  - Tekst: Mulig akut prostatitis: mand med akut perineal smerte, feber, øm prostata eller urinretention.
+  - Handling: Urinretention, påvirket almentilstand eller mistanke om sepsis: indlæggelse. Ingen prostatamassage.
+  - Fremhæves hvis: roedeflag=perineum ELLER roedeflag=retention ELLER prostata=oem
+- **flag-haematuri** [UDKAST] kilder: rh-kraeft-urinveje, rh-haematuri
+  - Tekst: Mulig kræft i urinvejene: synligt blod uden anden åbenbar årsag (fx 1. gangs dyrkningsverificeret cystitis hos kvinde, katetertraume, sten). Over 60 år også usynligt blod med blæresmerter, irritative vandladningsgener, flankesmerter eller udfyldning.
+  - Handling: Pakkeforløb for kræft i urinvejene. Specialistrådgivning hverdage 8–15: 3869 7751.
+  - Fremhæves hvis: roedeflag=haematuri
+
+## Differentialdiagnoser
+
+- **Cystitis, ukompliceret** (diff-cystitis) [UDKAST] kilder: rh-antibiotika-uvi, lh-cystitis
+  - Rask, ikke-gravid kvinde uden komplicerende forhold. Svie, hyppig trang, suprapubiske smerter.
+  - Stix: se feltets hjælpetekst. Begge negative: overvej anden årsag.
+  - De fleste bedres inden for ca. 1 uge; ingen opfølgning nødvendig.
+  - V: "Ukompliceret cystitis."
+- **Cystitis, kompliceret** (diff-cystitis-kompliceret) [UDKAST] kilder: rh-antibiotika-uvi, lh-cystitis, lh-uvi-maend
+  - Konflikt: Barn: under 15 år (Region Hovedstaden 2025) eller under 16 år (Lægehåndbogen 2024). Recidiv: 3 eller flere de seneste år (Region H antibiotikavejledning 2025), 3 eller flere inden for et år (Region H forløbsbeskrivelse 2025), 3 eller flere på 12 måneder eller 2 på 6 måneder (Lægehåndbogen 2024).
+  - Mænd, gravide, børn, svær komorbiditet (fx diabetes, immundefekt), urinvejspatologi, recidiv, institutionsbeboere.
+  - Altid D+R før behandling.
+  - Kateter: bakteriuri næsten altid; behandl kun ved mistanke om pyelonefritis eller urosepsis.
+  - V: "Kompliceret cystitis."
+- **Pyelonefritis** (diff-pyelonefritis) [UDKAST] kilder: lh-pyelonefritis, rh-antibiotika-uvi
+  - Feber, kulderystelser, flankesmerter, evt. kvalme og opkastning. Nedre UVI-symptomer behøver ikke være til stede.
+  - Skrøbelige ældre: sepsislignende billede med konfusion og dårlig almentilstand.
+  - CRP ofte markant forhøjet. Billeddiagnostik kun ved mistanke om obstruktion.
+  - V: "Pyelonefritis."
+- **Akut prostatitis** (diff-prostatitis) [UDKAST] kilder: lh-prostatitis
+  - Akut, stærk smerte i perineum, evt. udstråling til abdomen eller ryg; feber, kulderystelser, påvirket almentilstand; evt. dysuri og retention.
+  - Rektal: diffust forstørret, øm prostata. Ingen prostatamassage.
+  - CRP forhøjet. PSA er ofte forhøjet, men ikke indiceret.
+  - V: "Akut prostatitis."
+- **Uretritis (klamydia, gonoré, M. genitalium)** (diff-uretritis) [UDKAST] kilder: lh-cystitis, lh-uvi-maend, rh-cystitis-recidiv, rh-uvi-boern
+  - Svie, evt. udflåd, med negativ eller ukarakteristisk stix.
+  - Seksuelt aktive piger: altid klamydiatest (Region H).
+  - V: "Mulig uretritis."
+- **Vaginitis** (diff-vaginitis) [UDKAST] kilder: lh-cystitis
+  - Fx bakteriel vaginose. Udflåd eller kløe.
+  - V: "Mulig vaginitis."
+- **Asymptomatisk bakteriuri** (diff-asb) [UDKAST] kilder: lh-cystitis, rh-antibiotika-uvi, rh-uvi-boern, lh-uvi-gravide
+  - Positiv stix eller dyrkning uden vandladningssymptomer. Hyppig hos ældre og kateterbærere.
+  - Ældre: anamnesen vægtes højere end urinfundet.
+  - Gravide: to dyrkninger > 10⁵ CFU/ml af samme bakterie med mindst 24 timers mellemrum.
+  - V: "Asymptomatisk bakteriuri."
+- **Kræft i urinvejene** (diff-kraeft) [UDKAST] kilder: rh-kraeft-urinveje, rh-haematuri, lh-uvi-maend
+  - Synligt blod uden anden åbenbar årsag; over 60 år også usynligt blod med symptomer (se Obs diagnoser).
+  - Langvarigt tobaksforbrug øger risikoen.
+  - V: "Obs kræft i urinvejene."
+
+## Behandling
+
+- **beh-stix** [UDKAST] kilder: rh-antibiotika-uvi, lh-cystitis
+  - Konflikt: Region Hovedstaden 2025: begge felter (leukocytter og nitrit) positive giver ca. 90 % sandsynlighed og gør D+R unødvendig. Lægehåndbogen 2024: nitrit-positiv alene giver ca. 90 %; leukocytter og blod positive ca. 70 %.
+  - Leuk + nitrit begge positive: behandl uden D+R. Andre stixsvar: D+R og vent med behandling, hvis muligt. Begge negative: overvej anden årsag.
+  - Gælder: diff-cystitis
+  - P: "Urin sendt til D+R; behandling afventer svar, hvis muligt."
+- **beh-pivm-3** [UDKAST] kilder: rh-antibiotika-uvi, lh-cystitis
+  - Pivmecillinam 400 mg × 3 i 3 dage.
+  - Gælder: diff-cystitis
+  - P: "Pivmecillinam 400 mg × 3 i 3 dage."
+- **beh-allergi-3** [UDKAST] kilder: rh-antibiotika-uvi, lh-cystitis
+  - Konflikt: Nitrofurantoin: 100 mg × 4 (Region Hovedstadens antibiotikavejledning 2025), 50 mg × 4 (Lægehåndbogen 2024), 50–100 mg × 4 (Region Hovedstadens forløbsbeskrivelse om recidiverende cystitis 2025).
+  - Penicillinallergi: trimethoprim 200 mg × 2 i 3 dage, eller nitrofurantoin × 4 i 3 dage (dosis: se konflikten).
+  - Gælder: diff-cystitis
+  - P: "Penicillinallergi: trimethoprim 200 mg × 2 i 3 dage."
+- **beh-sikkerhedsnet** [UDKAST] kilder: lh-cystitis, lh-uvi-maend
+  - Kontakt ved feber eller flankesmerter, og ved symptomer 1 uge efter endt behandling. Ingen kontroldyrkning uden symptomer.
+  - Gælder: diff-cystitis, diff-cystitis-kompliceret
+  - P: "Kontakt ved feber, flankesmerter eller symptomer 1 uge efter endt behandling."
+- **beh-komp-dr** [UDKAST] kilder: rh-antibiotika-uvi, lh-uvi-maend, lh-uvi-gravide
+  - D+R før behandling. Gravide: også ved positiv stix uden symptomer. Kateter > 7 dage: skift det før prøven.
+  - Gælder: diff-cystitis-kompliceret
+  - P: "Urin sendt til D+R før behandling."
+- **beh-komp-pivm** [UDKAST] kilder: rh-antibiotika-uvi, lh-cystitis, lh-uvi-maend, lh-uvi-gravide
+  - Voksne og gravide: pivmecillinam 400 mg × 3 i 5 dage.
+  - Gælder: diff-cystitis-kompliceret
+  - P: "Pivmecillinam 400 mg × 3 i 5 dage."
+- **beh-komp-allergi** [UDKAST] kilder: rh-antibiotika-uvi, lh-cystitis, lh-uvi-maend
+  - Konflikt: Dosis: 100 mg × 4 (Region Hovedstaden 2025), 50 mg × 4 (Lægehåndbogen 2024). eGFR < 45: konferér med klinisk mikrobiolog (Region H 2025); afvent resistens eller konferér med mikrobiolog (Lægehåndbogen, cystitis 2024); ciprofloxacin 500 mg × 2 efter resistensbestemmelse (Lægehåndbogen, mænd 2024).
+  - Penicillinallergi (ikke gravid): nitrofurantoin × 4 i 5 dage, hvis eGFR ≥ 45 (dosis: se konflikten). eGFR < 45: se konflikten.
+  - Gælder: diff-cystitis-kompliceret
+  - P: "Penicillinallergi: nitrofurantoin × 4 i 5 dage."
+- **beh-barn** [UDKAST] kilder: rh-antibiotika-uvi, lh-uvi-boern, rh-uvi-boern
+  - Børn ≥ 2 år: pivmecillinam 20 mg/kg/døgn fordelt på 3 doser i 5 dage. LH: 7 dage ved misdannelser eller andre risikofaktorer.
+  - Gælder: diff-cystitis-kompliceret
+  - P: "Pivmecillinam 20 mg/kg/døgn fordelt på 3 doser i 5 dage."
+- **beh-barn-allergi** [UDKAST] kilder: rh-antibiotika-uvi, lh-uvi-boern, rh-uvi-boern
+  - Børn ≥ 2 år med penicillinallergi eller behov for mikstur: trimethoprim 6 mg/kg/døgn fordelt på 2 doser i 5 dage. Region H: også nitrofurantoin 5 mg/kg/døgn ÷ 3.
+  - Gælder: diff-cystitis-kompliceret
+  - P: "Trimethoprim 6 mg/kg/døgn fordelt på 2 doser i 5 dage."
+- **beh-gravid-allergi** [UDKAST] kilder: rh-antibiotika-uvi, lh-uvi-gravide
+  - Konflikt: Region Hovedstaden 2025: konferér med klinisk mikrobiolog. Lægehåndbogen 2024: nitrofurantoin 50 mg × 3 i 7 dage, ikke i de sidste uger af graviditeten.
+  - Gravid med penicillinallergi: se konflikten. Trimethoprim og ciprofloxacin må ikke bruges i graviditeten (LH).
+  - Gælder: diff-cystitis-kompliceret
+  - P: "Gravid med penicillinallergi: behandling efter D+R."
+- **beh-gbs** [UDKAST] kilder: rh-antibiotika-uvi, lh-uvi-gravide
+  - Konflikt: Region Hovedstaden 2025: 1 mio. IE eller 800 mg × 4 i 7 dage. Lægehåndbogen 2024: 1 mio. IE × 3 i 5–7 døgn; asymptomatisk GBS behandles kun ved > 10⁴ CFU/ml to gange (uanset mængde ved tidligere abort eller præterm fødsel).
+  - GBS i urinen hos gravid: penicillin V (dosis og varighed: se konflikten). Notér i vandrejournalen; fødestedet skal vide det.
+  - Gælder: diff-cystitis-kompliceret, diff-asb
+  - P: "GBS i urinen: penicillin V; noteret i vandrejournalen."
+- **beh-kateter** [UDKAST] kilder: rh-antibiotika-uvi
+  - Kateterbærer: behandl kun ved mistanke om pyelonefritis eller urosepsis. Kateter > 7 dage skiftes før urinprøve og behandling.
+  - Gælder: diff-cystitis-kompliceret, diff-asb
+  - P: "Kateterbærer: antibiotika kun ved tegn på pyelonefritis eller urosepsis."
+- **beh-recidiv** [UDKAST] kilder: rh-cystitis-recidiv, lh-cystitis, rh-antibiotika-uvi
+  - Konflikt: Profylakse: 2–3 præparater (trimethoprim 100 mg, pivmecillinam 200 mg, nitrofurantoin 50 mg) skiftes hver 6. uge efter seneste D+R, pause efter 6 måneder; nitrofurantoin højst 6 måneder med lungefunktionskontrol (Region H antibiotikavejledning 2025). Pivmecillinam 200 mg i 6 uger, derefter trimethoprim 100 mg og nitrofurantoin 50 mg, hver i 6 uger (Lægehåndbogen 2024). Pivmecillinam 200 mg eller trimethoprim 100 mg nocte, skift hver 3. måned, pause efter 6 måneder (Region H forløbsbeskrivelse 2025).
+  - Recidiv: forebyg først uden antibiotika (vaginalt østrogen efter menopausen, methenamin, tranebær). Antibiotisk profylakse kun ved hyppige, svært generende recidiver: se konflikten. Samlejeudløst: enkeltdosis pivmecillinam. Evt. antibiotika til selvbehandling.
+  - Gælder: diff-cystitis, diff-cystitis-kompliceret
+  - P: "Recidiverende cystitis: forebyggelse uden antibiotika drøftet."
+- **beh-pyelo-dr** [UDKAST] kilder: lh-pyelonefritis, rh-antibiotika-uvi
+  - D+R og CRP. Start antibiotika samme dag uden at vente på svar; justér efter resistens.
+  - Gælder: diff-pyelonefritis
+  - P: "Urin til D+R og CRP. Antibiotika startet samme dag."
+- **beh-pyelo-pivm** [UDKAST] kilder: rh-antibiotika-uvi, lh-pyelonefritis
+  - Konflikt: Varighed: 7 dage (Region Hovedstaden 2025), 7–10 dage (Lægehåndbogen 2024). Det gælder også ciprofloxacin.
+  - Voksne (ikke gravide): pivmecillinam 400 mg × 3 (varighed: se konflikten). Paracetamol, rigeligt væske.
+  - Gælder: diff-pyelonefritis
+  - P: "Pivmecillinam 400 mg × 3 i 7 dage."
+- **beh-pyelo-cipro** [UDKAST] kilder: rh-antibiotika-uvi, lh-pyelonefritis
+  - Penicillinallergi: ciprofloxacin 500 mg × 2 (varighed som ovenfor). Ikke til gravide.
+  - Gælder: diff-pyelonefritis
+  - P: "Penicillinallergi: ciprofloxacin 500 mg × 2 i 7 dage."
+- **beh-pyelo-kontrol** [UDKAST] kilder: lh-pyelonefritis, lh-uvi-gravide
+  - Klinisk kontrol efter 3–4 dage; forværring trods antibiotika: indlæggelse. Ingen kontroldyrkning uden symptomer. Gravide: kontroldyrkning ca. 1 uge efter endt behandling.
+  - Gælder: diff-pyelonefritis
+  - P: "Kontrol om 3–4 dage; kontakt straks ved forværring."
+- **beh-prostatitis-prover** [UDKAST] kilder: lh-prostatitis
+  - CRP, stix, D+R og test for klamydia (evt. gonoré). Smertestillende. Ingen prostatamassage.
+  - Gælder: diff-prostatitis
+  - P: "CRP, urin til D+R og test for klamydia/gonoré."
+- **beh-prostatitis-ab** [UDKAST] kilder: lh-prostatitis, eau-uvi
+  - Konflikt: Lægehåndbogen 2024: ikke medtagne trimethoprim 200 mg × 2 i 3 dage; medtagne 4–6 uger. EAU 2026 (ikke-dansk): mænd med febril UVI, pyelonefritis eller mistanke om prostatainvolvering mindst 2 uger, helst fluorokinolon; nitrofurantoin kun, hvis prostatainvolvering er udelukket.
+  - Ikke medtaget: antibiotika ambulant (præparat og varighed: se konflikten).
+  - Gælder: diff-prostatitis
+  - P: "Akut prostatitis: antibiotika ambulant."
+- **beh-uretritis** [UDKAST] kilder: rh-cystitis-recidiv, lh-prostatitis
+  - Urin-PCR eller podning fra urethra for klamydia og gonoré; behandl efter fund.
+  - Gælder: diff-uretritis
+  - P: "Urin-PCR for klamydia og gonoré."
+- **beh-asb** [UDKAST] kilder: lh-cystitis, rh-antibiotika-uvi, rh-uvi-boern, lh-uvi-gravide
+  - Ældre: anamnesen vægtes højere end urinfundet. Kateterbærere: antibiotika kun ved pyelonefritis/urosepsis. Børn: behandles ikke. Gravide: behandles som cystitis efter dyrkningssvar.
+  - Gælder: diff-asb
+  - P: "Asymptomatisk bakteriuri: ingen antibiotika."
+
+## Henvisning
+
+- **Akut indlæggelse** (hen-indlaeggelse, akut, national) [UDKAST] kilder: lh-pyelonefritis, lh-uvi-gravide
+  - Påvirket almentilstand ud over feberreaktion; mistanke om urosepsis; pyelonefritis hos gravid (hovedregel), skrøbelig ældre eller immunsupprimeret; forværring trods antibiotika.
+  - P: "Indlagt akut mhp. pyelonefritis/urosepsis."
+- **Børneafdeling (akut)** (hen-boern-akut, akut, Region Hovedstaden) [UDKAST] kilder: rh-uvi-boern, lh-uvi-boern
+  - Barn under 2 år med kliniske tegn på UVI; barn med tegn på øvre UVI (feber, mavesmerter, påvirket almentilstand).
+  - P: "Henvist akut til børneafdeling mhp. UVI."
+- **Akut indlæggelse (prostatitis)** (hen-prostatitis, akut, national) [UDKAST] kilder: lh-prostatitis
+  - Urinretention, påvirket almentilstand, mistanke om sepsis eller udeblivende effekt af behandling.
+  - P: "Indlagt akut mhp. akut prostatitis."
+- **Pakkeforløb kræft i urinvejene** (hen-pakkeforloeb, subakut, Region Hovedstaden) [UDKAST] kilder: rh-kraeft-urinveje, rh-haematuri
+  - Synligt blod uden anden åbenbar årsag; over 60 år usynligt blod med symptomer (se Obs diagnoser). Herlev (planlægningsområde Nord, Midt, Syd) eller Rigshospitalet (Byen, Amager, Tårnby, Dragør, Bornholm). Rådgivning 3869 7751.
+  - P: "Henvist i pakkeforløb for kræft i urinvejene."
+- **Pædiatrisk ambulatorium** (hen-boern-ambulant, elektiv, Region Hovedstaden) [UDKAST] kilder: rh-uvi-boern, lh-uvi-boern
+  - Konflikt: Region Hovedstaden 2025: drenge efter første cystitis; piger med mere end 2 cystitter (piger med 2 ukomplicerede kan få UL uden at blive set). Lægehåndbogen 2025: alle under 4 år efter 1. UVI; piger over 4 år efter 2. UVI.
+  - Udredning efter UVI: se konflikten. Alle børn med dyrkningsverificeret øvre UVI får ultralyd af urinvejene.
+  - P: "Henvist til pædiatrisk ambulatorium mhp. udredning efter UVI."
+- **Urologisk afdeling** (hen-urologi, elektiv, Region Hovedstaden) [UDKAST] kilder: rh-cystitis-recidiv, lh-cystitis, lh-uvi-maend, lh-pyelonefritis, lh-uvi-gravide
+  - Recidiv uden åbenbar årsag; atypisk forløb (mistanke om anatomiske eller funktionelle forhold); påvirket nyrefunktion; sten, multiresistente eller urease-dannende bakterier. Unge mænd; yngre mænd efter pyelonefritis. Gravide efter 2 pyelonefritter (helst efter fødslen). Henvisning til CVI.
+  - P: "Henvist til urologisk udredning."
+- **Privatpraktiserende speciallæge i urologi** (hen-privat-urolog, elektiv, national) [UDKAST] kilder: sst-urologi, rh-haematuri
+  - Primær diagnostik af hæmaturi og vandladningsforstyrrelser, fx usynligt blod med symptomer under 60 år (uden for pakkeforløb).
+  - P: "Henvist til speciallæge i urologi."
+
+## Kilder
+
+- rh-antibiotika-uvi: Region Hovedstaden 2025, Antibiotikavejledning for primærsektoren (opdateret 25.11.2025), Urinvejsinfektioner s. 8–9: ukompliceret og kompliceret cystitis, cystitis hos gravide, pyelonefritis, tjekket 2026-12-14
+- rh-cystitis-recidiv: Region Hovedstaden 2025, Forløbsbeskrivelse: Cystitis hos kvinder, recidiverende ukompliceret (forebyggelse og henvisning), tjekket 2026-12-14
+- rh-uvi-boern: Region Hovedstaden 2025, Forløbsbeskrivelse: Urinvejsinfektion hos børn (akut henvisning og henvisningskriterier), tjekket 2026-12-14
+- rh-kraeft-urinveje: Region Hovedstaden 2024, Forløbsbeskrivelse: Kræft i urinvejene (indgang til pakkeforløb, specialistrådgivning), tjekket 2026-12-14
+- rh-haematuri: Region Hovedstaden 2023, Forløbsbeskrivelse: Hæmaturi, tjekket 2026-12-14
+- lh-cystitis: Lægehåndbogen 2024, Cystitis hos ikke-gravide kvinder, tjekket 2026-12-14
+- lh-uvi-maend: Lægehåndbogen 2024, Nedre urinvejsinfektion hos mænd, tjekket 2026-12-14
+- lh-pyelonefritis: Lægehåndbogen 2024, Pyelonefritis, tjekket 2026-12-14
+- lh-uvi-gravide: Lægehåndbogen 2024, Urinvejsinfektion og asymptomatisk bakteriuri hos gravide, tjekket 2026-12-14
+- lh-uvi-boern: Lægehåndbogen 2025, Urinvejsinfektion hos børn, tjekket 2026-12-14
+- lh-prostatitis: Lægehåndbogen 2024, Prostatitis, akut, tjekket 2026-12-14
+- sst-urologi: SST 2025, Specialevejledning for urologi (22. december 2025), s. 2: speciallægepraksis, tjekket 2026-12-14
+- eau-uvi: EAU 2026, EAU Guidelines on Urological Infections, kapitel The Guideline (UTI hos mænd, prostatainvolvering), tjekket 2026-12-14 (ikke-dansk)

@@ -6,6 +6,7 @@ import { lunger } from "./lunger";
 import { ryg } from "./ryg";
 import { skulder } from "./skulder";
 import type { Region } from "./typer";
+import { urinveje } from "./urinveje";
 
 // Regioner med indhold. Tilføj en region her, når dens fil er oprettet.
 export const INDHOLD: Record<string, Region | undefined> = {
@@ -16,5 +17,6 @@ export const INDHOLD: Record<string, Region | undefined> = {
   ankel,
   // Infektionsblokken
   hals,
-  lunger
+  lunger,
+  urinveje
 };
