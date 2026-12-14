@@ -16,6 +16,7 @@ describe("tolkTast – startskærm", () => {
     expect(tolkTast({ key: "1" }, "felt", "start", "infektion")).toEqual({ type: "aabn", maal: "hals" });
     expect(tolkTast({ key: "4" }, "felt", "start", "infektion")).toEqual({ type: "aabn", maal: "oere" });
     expect(tolkTast({ key: "5" }, "felt", "start", "infektion")).toEqual({ type: "aabn", maal: "bihuler" });
+    expect(tolkTast({ key: "6" }, "felt", "start", "infektion")).toEqual({ type: "aabn", maal: "hud" });
     expect(tolkTast({ key: "9" }, "felt", "start", "infektion")).toEqual({ type: "ingen" });
     expect(tolkTast({ key: "i" }, "tekst", "start")).toEqual({ type: "ingen" });
     expect(tolkTast({ key: "i" }, "felt", "region")).toEqual({ type: "ingen" });
