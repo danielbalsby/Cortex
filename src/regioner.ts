@@ -15,6 +15,7 @@ export const INFEKTIONER = [
   { id: "hals", navn: "Hals/tonsiller" },
   { id: "lunger", navn: "Lunger" },
   { id: "urinveje", navn: "Urinveje" },
+  { id: "oere", navn: "Ører" },
   { id: "bihuler", navn: "Bihuler" }
 ] as const;
 
