@@ -31,6 +31,9 @@ export type Valg = {
   hjaelp?: string;
   notat: string; // sætningen, der skrives i notatet
   normal?: true; // normalfund: det, tasten N udfylder (fra trin 3)
+  // Kun i "flere"-felter: valget udelukker de andre (fx "Nej"/"Ingen"). Vælges det, fravælges de andre;
+  // vælges et andet, fravælges dette.
+  alene?: true;
 };
 
 export type Felt = {
