@@ -2,6 +2,7 @@ import { albue } from "./albue";
 import { ankel } from "./ankel";
 import { hals } from "./hals";
 import { knae } from "./knae";
+import { lunger } from "./lunger";
 import { ryg } from "./ryg";
 import { skulder } from "./skulder";
 import type { Region } from "./typer";
@@ -14,5 +15,6 @@ export const INDHOLD: Record<string, Region | undefined> = {
   knae,
   ankel,
   // Infektionsblokken
-  hals
+  hals,
+  lunger
 };

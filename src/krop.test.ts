@@ -44,7 +44,9 @@ describe("kropsoversigt (infektion)", () => {
   it("kun regioner med tast kan vælges, og tasten åbner samme region", () => {
     for (const p of punkter.filter((item) => !item.uden)) expect(regionFraTast(p.tast!, "infektion")).toBe(p.id);
     expect(punkter.find((p) => p.id === "hals")?.uden).toBe(false);
-    expect(punkter.find((p) => p.id === "lunger")?.uden).toBe(true);
+    expect(punkter.find((p) => p.id === "lunger")?.uden).toBe(false);
+    expect(punkter.find((p) => p.id === "lunger")?.tast).toBe("2");
+    expect(punkter.find((p) => p.id === "bihuler")?.uden).toBe(true);
   });
 
   it("alle prikker ligger inden for tegningen, og etiketter står ikke oven i hinanden", () => {
