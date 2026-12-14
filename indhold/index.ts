@@ -1,5 +1,6 @@
 import { albue } from "./albue";
 import { ankel } from "./ankel";
+import { bihuler } from "./bihuler";
 import { hals } from "./hals";
 import { knae } from "./knae";
 import { lunger } from "./lunger";
@@ -20,5 +21,6 @@ export const INDHOLD: Record<string, Region | undefined> = {
   hals,
   lunger,
   urinveje,
-  oere
+  oere,
+  bihuler
 };
