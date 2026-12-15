@@ -20,6 +20,10 @@ import type { Region } from "./typer";
 // der udelukker de andre. Hævede tonsiller registreres, men giver ikke Centor-point (ingen af de tre
 // kilder har hævelse som kriterium). DSAM, Lægehåndbogen og Region H's Centor-afsnit er genlæst den dag.
 //
+// 2026-12-15 (Daniels ønske): "Tonsillektomeret" er et udelukkende valg under Tonsiller. Tonsilkriteriet
+// tælles som vurderet med 0 point. DSAM 2024, Lægehåndbogen 2026 og Region H 2025 er genlæst den dag
+// og omtaler ikke tonsillektomerede (hverken Centor eller podning); det står i konflikten under score.
+//
 // Kilderne er uenige om feber-tærsklen i Centor (DSAM ≥ 38 °C; Lægehåndbogen og
 // Region Hovedstaden ≥ 38,5 °C), om aldersmodificeret Centor og om antal døgndoser
 // penicillin til børn. Konflikterne er navngivet i de berørte punkter.
@@ -137,7 +141,15 @@ export const hals: Region = {
             { id: "upaafaldende", label: "Upåfaldende", alene: true, notat: "Tonsiller upåfaldende." },
             { id: "roede", label: "Rødme", notat: "Røde tonsiller." },
             { id: "belaegninger", label: "Belægninger", notat: "Tonsilbelægninger." },
-            { id: "haevede", label: "Hævede", notat: "Hævede tonsiller." }
+            { id: "haevede", label: "Hævede", notat: "Hævede tonsiller." },
+            {
+              id: "tonsillektomeret",
+              label: "Tonsillektomeret",
+              alene: true,
+              hjaelp:
+                "Tonsilkriteriet i Centor giver 0 point; Centor er højst 3. Kilderne omtaler ikke tonsillektomerede (DSAM 2024, Region H 2025, Lægehåndbogen 2026)",
+              notat: "Tonsillektomeret."
+            }
           ]
         },
         {
@@ -190,7 +202,7 @@ export const hals: Region = {
       titel: "Akutte luftvejsinfektioner – diagnostik og behandling (2. udgave), afsnit Akut faryngo-tonsillit s. 18–23",
       aar: 2024,
       url: "https://content.dsam.dk/guides/vejlednings-pdf/k9-6733754-akutte-luftvejsinfektioner---indhold-final.pdf",
-      sidstTjekket: "2026-12-14"
+      sidstTjekket: "2026-12-15"
     },
     {
       id: "lh-streptokokhals",
@@ -199,7 +211,7 @@ export const hals: Region = {
       titel: "Streptokokhalsinfektion",
       aar: 2026,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/oere-naese-hals/tilstande-og-sygdomme/svaelget-midterste-del/streptokokhalsinfektion/",
-      sidstTjekket: "2026-12-14"
+      sidstTjekket: "2026-12-15"
     },
     {
       id: "lh-peritonsillaer-absces",
@@ -226,7 +238,7 @@ export const hals: Region = {
       titel: "Antibiotikavejledning for primærsektoren (opdateret 25.11.2025), Akut faryngo-tonsillitis s. 6",
       aar: 2025,
       url: "https://www.sundhed.dk/content/cms/21/103521_20251125-antibiotikavejledning-for-primrsektoren.pdf",
-      sidstTjekket: "2026-12-14"
+      sidstTjekket: "2026-12-15"
     },
     {
       id: "sundhed-sikringsgrupper",
@@ -288,7 +300,7 @@ export const hals: Region = {
     status: "UDKAST",
     konflikt: {
       beskrivelse:
-        "Feber: DSAM 2024 ≥ 38 °C; Lægehåndbogen 2026 > 38,5 °C; Region Hovedstaden 2025 ≥ 38,5 °C. Lægehåndbogen bruger aldersmodificeret Centor (under 3 år −1, 3–14 år +1, ≥ 45 år −1), som Cortex ikke tæller med; DSAM fraråder aldersmodifikation. Region Hovedstaden: ingen test ved hoste, snue eller hæshed uanset point. Tonsilkriteriet: DSAM 2024 og Region Hovedstaden 2025 – belægninger; Lægehåndbogen 2026 – \"Højrøde tonsiller, ofte med ekssudat/belægninger\". Cortex giver kun point for belægninger; hævede tonsiller giver ikke point.",
+        "Feber: DSAM 2024 ≥ 38 °C; Lægehåndbogen 2026 > 38,5 °C; Region Hovedstaden 2025 ≥ 38,5 °C. Lægehåndbogen bruger aldersmodificeret Centor (under 3 år −1, 3–14 år +1, ≥ 45 år −1), som Cortex ikke tæller med; DSAM fraråder aldersmodifikation. Region Hovedstaden: ingen test ved hoste, snue eller hæshed uanset point. Tonsilkriteriet: DSAM 2024 og Region Hovedstaden 2025 – belægninger; Lægehåndbogen 2026 – \"Højrøde tonsiller, ofte med ekssudat/belægninger\". Cortex giver kun point for belægninger; hævede tonsiller giver ikke point. Tonsillektomerede: ingen af de tre kilder omtaler dem (tjekket 2026-12-15); Cortex tæller tonsilkriteriet som 0 point, så Centor er højst 3.",
       kilder: ["dsam-luftveje", "lh-streptokokhals", "rh-antibiotika"]
     }
   },
