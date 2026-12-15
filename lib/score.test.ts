@@ -23,6 +23,7 @@ describe("Centor (hals)", () => {
     { navn: "røde tonsiller uden belægninger, ingen feber", svar: { ...alle, feber: "nej", tonsiller: ["roede"] }, forventet: "Centor 2", komplet: true },
     { navn: "rødme, belægninger og hævede tonsiller: ét point for tonsillerne", svar: { ...alle, tonsiller: ["roede", "belaegninger", "haevede"] }, forventet: "Centor 4", komplet: true },
     { navn: "hævede tonsiller alene giver ikke point", svar: { ...alle, tonsiller: ["haevede"] }, forventet: "Centor 3", komplet: true },
+    { navn: "tonsillektomeret: tonsilkriteriet er vurderet og giver 0 point", svar: { ...alle, tonsiller: ["tonsillektomeret"] }, forventet: "Centor 3", komplet: true },
     { navn: "delvist udfyldt", svar: { tonsiller: ["belaegninger"], hoste: ["nej"] }, forventet: "Centor 2", komplet: false }
   ];
   for (const { navn, svar, forventet, komplet } of TABEL) {
