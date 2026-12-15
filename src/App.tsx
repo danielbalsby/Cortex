@@ -13,6 +13,7 @@ import { Gennemgang } from "./Gennemgang";
 import { Krop } from "./Krop";
 import { infektionPunkter } from "./krop-infektion";
 import { mskPunkter } from "./krop-msk";
+import { Logo } from "./Logo";
 import { Notat, type KopiStatus } from "./Notat";
 import { ALLE_REGIONER, BLOKKE, blokFor, regionerI, type BlokId, type RegionId } from "./regioner";
 import { tolkTast, type Fokus, type Skaerm } from "./tast";
@@ -215,7 +216,7 @@ export function App() {
   return (
     <div className="skal">
       <header className="top">
-        <strong className="logo">Cortex</strong>
+        <Logo />
         <nav className="blokke-valg" aria-label="Blok">
           {BLOKKE.map((item) => (
             <button

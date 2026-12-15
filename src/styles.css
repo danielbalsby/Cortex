@@ -41,7 +41,8 @@ kbd {
   background: var(--flade);
   border-bottom: 1px solid var(--kant);
 }
-.logo { font-size: 1.05rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.logo { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.01em; }
+.logo svg { flex: 0 0 auto; }
 .regioner { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
 .region {
   padding: 6px 12px;
