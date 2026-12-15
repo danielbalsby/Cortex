@@ -84,6 +84,16 @@ describe("flervalg med et udelukkende valg (hals: hoste/snue, alarm, tonsiller)"
     expect(vaelgMedTal(hals, { tonsiller: ["upaafaldende"] }, "tonsiller", 4).svar.tonsiller).toEqual(["haevede"]);
   });
 
+  it('"Tonsillektomeret" udelukker tonsilfund og "Upåfaldende", og omvendt', () => {
+    const tonsiller = hals.grupper.flatMap((g) => g.felter).find((f) => f.id === "tonsiller")!;
+    expect(skiftFlere(tonsiller, ["roede", "belaegninger"], "tonsillektomeret")).toEqual(["tonsillektomeret"]);
+    expect(skiftFlere(tonsiller, ["upaafaldende"], "tonsillektomeret")).toEqual(["tonsillektomeret"]);
+    expect(skiftFlere(tonsiller, ["tonsillektomeret"], "upaafaldende")).toEqual(["upaafaldende"]);
+    expect(skiftFlere(tonsiller, ["tonsillektomeret"], "belaegninger")).toEqual(["belaegninger"]);
+    expect(vaelgMedTal(hals, { tonsiller: ["roede"] }, "tonsiller", 5).svar.tonsiller).toEqual(["tonsillektomeret"]);
+    expect(bygNotat(hals, { tonsiller: ["tonsillektomeret"] })).toBe("O: Tonsillektomeret.");
+  });
+
   it("notatet skriver de valgte i indholdsfilens rækkefølge", () => {
     expect(bygNotat(hals, { hoste: ["snue", "hoste"] })).toBe("S: Hoste. Snue.");
     expect(bygNotat(hals, { tonsiller: ["haevede", "belaegninger", "roede"] })).toBe(

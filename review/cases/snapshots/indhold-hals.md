@@ -37,6 +37,7 @@
   - Rødme → "Røde tonsiller."
   - Belægninger → "Tonsilbelægninger."
   - Hævede → "Hævede tonsiller."
+  - Tonsillektomeret → "Tonsillektomeret."
 - **Asymmetri** (peritonsillaert, enkelt)
   - Nej → "Symmetrisk svælg, uvula midtstillet."
   - Ja → "Ensidig peritonsillær hævelse, uvula forskudt."
@@ -169,9 +170,9 @@
 
 ## Kilder
 
-- dsam-luftveje: DSAM 2024, Akutte luftvejsinfektioner – diagnostik og behandling (2. udgave), afsnit Akut faryngo-tonsillit s. 18–23, tjekket 2026-12-14
-- lh-streptokokhals: Lægehåndbogen 2026, Streptokokhalsinfektion, tjekket 2026-12-14
+- dsam-luftveje: DSAM 2024, Akutte luftvejsinfektioner – diagnostik og behandling (2. udgave), afsnit Akut faryngo-tonsillit s. 18–23, tjekket 2026-12-15
+- lh-streptokokhals: Lægehåndbogen 2026, Streptokokhalsinfektion, tjekket 2026-12-15
 - lh-peritonsillaer-absces: Lægehåndbogen 2026, Peritonsillær absces, tjekket 2026-12-11
 - lh-epiglottitis: Lægehåndbogen 2024, Epiglottitis, akut, tjekket 2026-12-11
-- rh-antibiotika: Region Hovedstaden 2025, Antibiotikavejledning for primærsektoren (opdateret 25.11.2025), Akut faryngo-tonsillitis s. 6, tjekket 2026-12-14
+- rh-antibiotika: Region Hovedstaden 2025, Antibiotikavejledning for primærsektoren (opdateret 25.11.2025), Akut faryngo-tonsillitis s. 6, tjekket 2026-12-15
 - sundhed-sikringsgrupper: sundhed.dk 2026, Sundhedskort og sikringsgrupper (gruppe 1: ingen henvisning til øre-næse-halslæge), tjekket 2026-12-11
