@@ -31,13 +31,14 @@ P: Anklen plantarflekteret i skinne indtil vurdering. Henvist samme dag til akut
 - [ikke vurderet] Diabetes eller nedsat følesans (flag-neuropati, GODKENDT)
 - [ikke opfyldt af registreret] Stressfraktur (flag-stressfraktur, GODKENDT)
 
-## Differentialdiagnoser (11, statisk liste)
+## Differentialdiagnoser (12, statisk liste)
 
 - Lateral ankeldistorsion (diff-distorsion)
 - Fraktur (malleol, fod eller bagfod) (diff-fraktur)
 - Syndesmoseskade / Maisonneuve-skade (diff-syndesmose)
 - Medial ligamentskade (lig. deltoideum) (diff-medial)
 - [V] Akillesseneruptur (diff-akilles)
+- Akillestendinopati (diff-akillestendinopati)
 - Anden seneskade / peroneusluksation (diff-sene)
 - Stressfraktur (diff-stressfraktur)
 - Osteokondral skade (bruskskade i anklen) (diff-brusk)
@@ -45,7 +46,7 @@ P: Anklen plantarflekteret i skinne indtil vurdering. Henvist samme dag til akut
 - Akut artrit, herunder septisk (diff-artrit)
 - Ikke-artikulær hævelse (erysipelas, dyb venetrombose, senelidelse) (diff-ikke-artikulaer)
 
-## Henvisning (10, statisk liste)
+## Henvisning (11, statisk liste)
 
 - Fysioterapi · elektiv (hen-fys)
 - Akut vurdering / indlæggelse straks · akut (hen-straks)
@@ -55,5 +56,6 @@ P: Anklen plantarflekteret i skinne indtil vurdering. Henvist samme dag til akut
 - Ortopædkirurg · elektiv (hen-langvarig)
 - Ortopædkirurg (bruskskade) · elektiv (hen-brusk)
 - Ortopædkirurg (instabilitet) · elektiv (hen-instabilitet)
+- Idrætsklinik eller ortopædkirurgisk afdeling (akillestendinopati) · elektiv (hen-tendinopati)
 - Akut indlæggelse (ortopædkirurgi via CVI) · akut (hen-septisk)
 - Reumatologisk hotline / praktiserende reumatolog (hen-reumatolog)

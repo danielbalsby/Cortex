@@ -29,6 +29,9 @@ const DIAGNOSER: { navn: string; trin: Trin; diagnoser: string[] }[] = [
   { navn: "indadvrid med positiv squeeze: begge", trin: [...VRID, ["syndesmose", "oem"]], diagnoser: ["diff-distorsion", "diff-syndesmose"] },
   { navn: "smæld i læggen", trin: [["mekanisme", "smaeld"]], diagnoser: ["diff-akilles"] },
   { navn: "overbelastning", trin: [["mekanisme", "overbelastning"]], diagnoser: ["diff-stressfraktur"] },
+  { navn: "øm eller fortykket akillessene", trin: [["akilles", "oem"]], diagnoser: ["diff-akillestendinopati"] },
+  { navn: "overbelastning og øm akillessene: begge", trin: [["mekanisme", "overbelastning"], ["akilles", "oem"]], diagnoser: ["diff-akillestendinopati", "diff-stressfraktur"] },
+  { navn: "smæld og øm akillessene: ruptur foreslås stadig", trin: [["mekanisme", "smaeld"], ["akilles", "oem"]], diagnoser: ["diff-akilles", "diff-akillestendinopati"] },
   { navn: "gener i måneder efter indadvrid", trin: [["mekanisme", "inversion"], ["varighed", "maaneder"]], diagnoser: ["diff-brusk"] },
   { navn: "gentagne giv-way-episoder", trin: [["tidligere", "giveway"]], diagnoser: ["diff-instabilitet"] },
   { navn: "rødme", trin: [["inspektion", ["roedme"]]], diagnoser: ["diff-artrit", "diff-ikke-artikulaer"] },
@@ -78,6 +81,8 @@ const PLANER: { navn: string; trin: Trin; diagnose: string; forslag: string[] }[
   { navn: "Maisonneuve (øm proksimal fibula)", trin: [["mekanisme", "udadrotation"], ["fibula", "oem"]], diagnose: "diff-syndesmose", forslag: ["beh-fraktur-mistanke", "hen-samme-dag"] },
   { navn: "medial skade efter eversion", trin: [["mekanisme", "udadrotation"], ["haevelse", "medial"]], diagnose: "diff-medial", forslag: ["hen-samme-dag"] },
   { navn: "akillesseneruptur", trin: [["mekanisme", "smaeld"], ["akilles", "positiv"]], diagnose: "diff-akilles", forslag: ["beh-akilles-skinne", "hen-samme-dag"] },
+  { navn: "akillestendinopati", trin: [["mekanisme", "overbelastning"], ["akilles", "oem"]], diagnose: "diff-akillestendinopati", forslag: ["beh-akillestendinopati"] },
+  { navn: "akillestendinopati valgt trods smæld: kun samme dag, ikke træning", trin: [["mekanisme", "smaeld"], ["akilles", "oem"]], diagnose: "diff-akillestendinopati", forslag: ["hen-samme-dag"] },
   { navn: "stressfraktur", trin: [["mekanisme", "overbelastning"]], diagnose: "diff-stressfraktur", forslag: ["beh-overbelastning", "hen-roentgen"] },
   { navn: "bruskskade", trin: [["mekanisme", "inversion"], ["varighed", "maaneder"]], diagnose: "diff-brusk", forslag: ["beh-brusk", "hen-roentgen"] },
   { navn: "kronisk instabilitet", trin: [["tidligere", "giveway"]], diagnose: "diff-instabilitet", forslag: ["hen-fys"] },
@@ -96,6 +101,7 @@ describe("ankel: kriterier, som felterne ikke kan afgøre, foreslås aldrig auto
   it("vises med kriterier ved den valgte diagnose", () => {
     expect(plan([["inspektion", ["roedme"]]], "diff-artrit").vurder).toEqual(["hen-septisk", "hen-reumatolog"]);
     expect(plan([["tidligere", "giveway"]], "diff-instabilitet").vurder).toEqual(["hen-instabilitet"]);
+    expect(plan([["akilles", "oem"]], "diff-akillestendinopati").vurder).toEqual(["hen-fys", "hen-samme-dag", "hen-tendinopati"]);
     expect(plan([["mekanisme", "overbelastning"]], "diff-stressfraktur").vurder).toEqual(["hen-hurtig"]);
   });
 });

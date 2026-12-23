@@ -314,3 +314,10 @@ Lægen ønsker hjælp til at vælge den mest sandsynlige diagnose og plan. Valgt
 - To nye henvisningspunkter: røntgen ved mistanke om stressfraktur eller bruskskade, og reumatologisk hotline/praktiserende reumatolog ved artrit uden septisk mistanke (vises, foreslås ikke).
 - Henvisninger, der kræver normal røntgen, over 3 måneders gener eller afprøvet træning, foreslås ikke automatisk; de vises med kriterier ved den valgte diagnose.
 - Alt er UDKAST. Røde flag og felter er ikke ændret. Test: `lib/forslag-ankel.test.ts`.
+
+## 14. Akillestendinopati i ankel (lægens valg 2026-12-23)
+
+- Ny differentialdiagnose med behandling og henvisning, kildebelagt med Lægehåndbogen: Akillestendinose (2026) og Tendinopatier, ankel og læg (2025). Uenigheden mellem siderne er navngivet i `beh-akillestendinopati`.
+- Feltet Akillessene har fået et tredje valg, "Øm/fortykket, Thompson neg.". Ingen ny række, og de to øvrige valg samt `flag-akilles` er uændrede.
+- Ved smæld i læggen eller andre fund, der kræver vurdering samme dag, foreslås ikke træning, kun den akutte vej.
+- Fysioterapi og henvisning efter 3 måneder vises med kriterier, men foreslås ikke automatisk. Alt er UDKAST.

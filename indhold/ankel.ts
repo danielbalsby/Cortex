@@ -250,7 +250,9 @@ export const ankel: Region = {
           type: "enkelt",
           valg: [
             { id: "normal", label: "Intakt, Thompson neg.", notat: "Akillessenen uden defekt; negativ Simmonds-Thompson-test." },
-            { id: "positiv", label: "Thompson +/defekt", notat: "Positiv Simmonds-Thompson-test eller palpabel defekt i akillessenen." }
+            { id: "positiv", label: "Thompson +/defekt", notat: "Positiv Simmonds-Thompson-test eller palpabel defekt i akillessenen." },
+            // 2026-12-23: tilføjet til akillestendinopati. De to øvrige valg og flag-akilles er uændrede.
+            { id: "oem", label: "Øm/fortykket, Thompson neg.", notat: "Akillessenen øm eller fortykket, uden defekt; negativ Simmonds-Thompson-test." }
           ]
         },
         {
@@ -321,6 +323,24 @@ export const ankel: Region = {
       titel: "Akillesseneruptur",
       aar: 2025,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/ortopaedi/tilstande-og-sygdomme/laeg-ankel-og-fod/akillesseneruptur/",
+      sidstTjekket: "2026-12-23"
+    },
+    {
+      id: "lh-akillestendinose",
+      udgiver: "Lægehåndbogen",
+      dansk: true,
+      titel: "Akillestendinose",
+      aar: 2026,
+      url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/fysmed-og-rehab/tilstande-og-sygdomme/laeg-ankel-og-fod/akillestendinose/",
+      sidstTjekket: "2026-12-23"
+    },
+    {
+      id: "lh-tendinopatier-ankel",
+      udgiver: "Lægehåndbogen",
+      dansk: true,
+      titel: "Tendinopatier, ankel og læg",
+      aar: 2025,
+      url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/fysmed-og-rehab/tilstande-og-sygdomme/laeg-ankel-og-fod/tendinopatier-ankel-og-laeg/",
       sidstTjekket: "2026-12-23"
     },
     {
@@ -554,6 +574,21 @@ export const ankel: Region = {
       status: "UDKAST"
     },
     {
+      id: "diff-akillestendinopati",
+      navn: "Akillestendinopati",
+      kendetegn: [
+        "Smerter og hævelse bag hælen og op over senen ved gang eller løb",
+        "Smerter ved start af aktivitet, som aftager undervejs og forværres efterfølgende; morgenstivhed",
+        "Senen øm og evt. fortykket, især ved fæstet på calcaneus; smerter ved isometrisk plantarfleksion (stå på tæer)",
+        "Udløsende årsag: ændret træning, uvant belastning eller fodtøj",
+        "Differentialdiagnose: akillesseneruptur"
+      ],
+      notat: "Foreneligt med akillestendinopati.",
+      foreneligHvis: [[{ felt: "akilles", er: "oem" }]],
+      kilder: ["lh-akillestendinose", "lh-tendinopatier-ankel"],
+      status: "UDKAST"
+    },
+    {
       id: "diff-sene",
       navn: "Anden seneskade / peroneusluksation",
       kendetegn: [
@@ -717,6 +752,22 @@ export const ankel: Region = {
       status: "UDKAST"
     },
     {
+      id: "beh-akillestendinopati",
+      tekst:
+        "Akillestendinopati: reduceret aktivitet kombineret med excentrisk træning er basisbehandlingen; ofte er 3 måneders træningsprogram nødvendigt, med gradvis øget belastning. Skoindlæg på 0,5–2 cm under hælen. NSAID ved behov, fx ibuprofen 400 mg × 3 dagligt, evt. som gel. Glukokortikoidinjektion: dokumentation for effekt mangler, og intratendinøs injektion er associeret med seneruptur.",
+      gaelderFor: ["diff-akillestendinopati"],
+      forslagVed: ["diff-akillestendinopati"],
+      medmindre: [...STRAKS, ...SAMME_DAG],
+      notat: "Rådgivet om reduceret belastning og excentrisk træning i 3 måneder. Hælindlæg.",
+      kilder: ["lh-akillestendinose", "lh-tendinopatier-ankel"],
+      status: "UDKAST",
+      konflikt: {
+        beskrivelse:
+          "\"Akillestendinose\" (2026): excentrisk træning og reduceret aktivitet er basisbehandlingen, og hælindlæg bruges, til smerterne er væsentligt bedre, hvilket kan tage 3–12 måneder. \"Tendinopatier, ankel og læg\" (2025): aflastning til symptomfrihed, og hælindlæg i nogle uger. Teksten her følger den nyeste side.",
+        kilder: ["lh-akillestendinose", "lh-tendinopatier-ankel"]
+      }
+    },
+    {
       id: "beh-brusk",
       tekst: "Mistanke om bruskskade: undgå kraftig belastning, indtil diagnosen er afklaret.",
       gaelderFor: ["diff-brusk"],
@@ -750,15 +801,15 @@ export const ankel: Region = {
       id: "hen-fys",
       til: "Fysioterapi",
       kriterier:
-        "Kronisk lateral ankelinstabilitet: struktureret genoptræningsforløb med balance- og proprioceptionsøvelser, styrketræning af peronealmuskulaturen og neuromuskulær kontrol- og reaktionstræning. Kirurgi først ved persisterende instabilitet trods 3–6 måneders struktureret fysioterapi.",
+        "Kronisk lateral ankelinstabilitet: struktureret genoptræningsforløb med balance- og proprioceptionsøvelser, styrketræning af peronealmuskulaturen og neuromuskulær kontrol- og reaktionstræning. Kirurgi først ved persisterende instabilitet trods 3–6 måneders struktureret fysioterapi. Akillestendinopati: tilpasset øvelsesprogram.",
       hast: "elektiv",
       gyldighed: "national",
-      gaelderFor: ["diff-instabilitet"],
+      gaelderFor: ["diff-instabilitet", "diff-akillestendinopati"],
       forslagVed: ["diff-instabilitet"],
       foreslaaHvis: [[{ felt: "tidligere", er: "giveway" }]],
       medmindre: [...STRAKS, ...SAMME_DAG],
       notat: "Henvist til fysioterapi mhp. struktureret genoptræning af anklen.",
-      kilder: ["lh-ankel-ustabil"],
+      kilder: ["lh-ankel-ustabil", "lh-tendinopatier-ankel"],
       status: "UDKAST"
     },
     {
@@ -781,7 +832,7 @@ export const ankel: Region = {
         "Mistanke om akut fraktur (Ottawa-reglerne eller anden klinisk mistanke), luksation, akillesseneruptur eller ledinfektion; mistanke om Maisonneuve-skade eller syndesmoseskade med udtalte belastningsproblemer eller samtidig medial skade.",
       hast: "akut",
       gyldighed: "national",
-      forslagVed: ["diff-distorsion", "diff-fraktur", "diff-syndesmose", "diff-medial", "diff-akilles"],
+      forslagVed: ["diff-distorsion", "diff-fraktur", "diff-syndesmose", "diff-medial", "diff-akilles", "diff-akillestendinopati"],
       foreslaaHvis: SAMME_DAG,
       medmindre: STRAKS,
       notat: "Henvist samme dag til akut vurdering.",
@@ -846,6 +897,18 @@ export const ankel: Region = {
       gaelderFor: ["diff-instabilitet"],
       notat: "Henvist til ortopædkirurg mhp. kronisk ankelinstabilitet.",
       kilder: ["lh-ankel-ustabil"],
+      status: "UDKAST"
+    },
+    {
+      id: "hen-tendinopati",
+      til: "Idrætsklinik eller ortopædkirurgisk afdeling (akillestendinopati)",
+      kriterier:
+        "Symptomer i mere end 3 måneder: idrætsklinik eller ortopædkirurgisk afdeling med idrætstraumatologisk sektor. Vedvarende gener og manglende effekt af excentriske øvelser: højvolumeninjektion (HVI) eller operation kan undtagelsesvist være aktuel.",
+      hast: "elektiv",
+      gyldighed: "national",
+      gaelderFor: ["diff-akillestendinopati"],
+      notat: "Henvist pga. akillestendinopati uden tilstrækkelig effekt af træning.",
+      kilder: ["lh-tendinopatier-ankel", "lh-akillestendinose"],
       status: "UDKAST"
     },
     {
