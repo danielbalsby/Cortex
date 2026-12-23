@@ -5,11 +5,11 @@ import { REGIONER, type MskId } from "./regioner";
 // Koordinater i Krop.tsx' viewBox. Bilaterale regioner har to punkter, som begge åbner samme
 // region. Etiketterne står skiftevis venstre/højre, så de ikke står oven i hinanden.
 const PLACERING: Record<MskId, Pick<KropPunkt, "punkter" | "etiket">> = {
-  skulder: { punkter: [{ x: 148, y: 84 }, { x: 212, y: 84 }], etiket: { side: "hoejre", y: 84 } },
-  albue: { punkter: [{ x: 137, y: 150 }, { x: 223, y: 150 }], etiket: { side: "venstre", y: 150 } },
-  ryg: { punkter: [{ x: 180, y: 178 }], etiket: { side: "hoejre", y: 178 } },
-  knae: { punkter: [{ x: 164, y: 282 }, { x: 196, y: 282 }], etiket: { side: "venstre", y: 282 } },
-  ankel: { punkter: [{ x: 162, y: 362 }, { x: 198, y: 362 }], etiket: { side: "hoejre", y: 362 } }
+  skulder: { punkter: [{ x: 142, y: 91 }, { x: 218, y: 91 }], etiket: { side: "hoejre", y: 91 } },
+  albue: { punkter: [{ x: 133, y: 151 }, { x: 227, y: 151 }], etiket: { side: "venstre", y: 151 } },
+  ryg: { punkter: [{ x: 180, y: 170.5 }], etiket: { side: "hoejre", y: 170.5 } },
+  knae: { punkter: [{ x: 161, y: 285 }, { x: 199, y: 285 }], etiket: { side: "venstre", y: 285 } },
+  ankel: { punkter: [{ x: 160, y: 361 }, { x: 200, y: 361 }], etiket: { side: "hoejre", y: 361 } }
 };
 
 /** Punkterne til kroppen; regioner uden indhold vises nedtonet. Tasten er regionens nummer (1–5). */

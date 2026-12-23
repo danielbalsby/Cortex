@@ -5,11 +5,11 @@ import { INFEKTIONER } from "./regioner";
 // Koordinater i Krop.tsx' viewBox. Punkter uden indholdsfil vises nedtonet og gør intet – de
 // viser, hvad der kan komme (én region ad gangen).
 const PLACERING: Record<string, Pick<KropPunkt, "navn" | "punkter" | "etiket">> = {
-  bihuler: { navn: "Bihuler", punkter: [{ x: 180, y: 30 }], etiket: { side: "venstre", y: 26 } },
-  oere: { navn: "Ører", punkter: [{ x: 160, y: 40 }, { x: 200, y: 40 }], etiket: { side: "hoejre", y: 40 } },
+  bihuler: { navn: "Bihuler", punkter: [{ x: 180, y: 30 }], etiket: { side: "venstre", y: 30 } },
+  oere: { navn: "Ører", punkter: [{ x: 164, y: 40 }, { x: 196, y: 40 }], etiket: { side: "hoejre", y: 40 } },
   hals: { navn: "Hals/tonsiller", punkter: [{ x: 180, y: 64 }], etiket: { side: "venstre", y: 64 } },
   lunger: { navn: "Lunger", punkter: [{ x: 164, y: 108 }, { x: 196, y: 108 }], etiket: { side: "hoejre", y: 108 } },
-  hud: { navn: "Hud", punkter: [{ x: 223, y: 150 }], etiket: { side: "hoejre", y: 150 } },
+  hud: { navn: "Hud", punkter: [{ x: 227, y: 151 }], etiket: { side: "hoejre", y: 151 } },
   urinveje: { navn: "Urinveje", punkter: [{ x: 180, y: 182 }], etiket: { side: "venstre", y: 182 } }
 };
 

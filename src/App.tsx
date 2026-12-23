@@ -320,7 +320,7 @@ export function App() {
             {blok === "msk" ? "infektion" : "bevægeapparat"}.
           </p>
           {blok === "msk" ? (
-            <Krop punkter={mskPunkter((id) => Boolean(INDHOLD[id]))} onVaelg={(id) => vaelgRegion(id as RegionId)} />
+            <Krop rygsoejle punkter={mskPunkter((id) => Boolean(INDHOLD[id]))} onVaelg={(id) => vaelgRegion(id as RegionId)} />
           ) : (
             <Krop
               punkter={infektionPunkter((id) => Boolean(INDHOLD[id]))}
