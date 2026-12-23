@@ -70,15 +70,15 @@
 - **Neer** (neer, enkelt)
   - Negativ → "Neers test negativ."
   - Positiv → "Neers test positiv."
-- **Jobe/empty can** (jobe, enkelt)
-  - Negativ → "Jobes test (empty can) negativ."
-  - Positiv → "Jobes test (empty can) positiv."
 - **Kraft rotator cuff** (kraft, enkelt)
   - Normal → "Normal kraft i rotator cuffen."
   - ↓ abduktion → "Nedsat kraft ved isometrisk abduktion (supraspinatus)."
   - ↓ udadrot. → "Nedsat kraft ved isometrisk udadrotation (infraspinatus)."
   - ↓ indadrot. → "Nedsat kraft ved isometrisk indadrotation (subscapularis)."
   - ↓ flere planer → "Nedsat kraft i flere planer."
+- **Jobe/empty can** (jobe, enkelt)
+  - Negativ → "Jobes test (empty can) negativ."
+  - Positiv → "Jobes test (empty can) positiv."
 - **ER lag (arm ved siden)** (erlag, enkelt)
   - Negativ → "Intet udadrotations-lag (ER lag sign negativ)."
   - Positiv → "Udadrotations-lag (ER lag sign positiv)."

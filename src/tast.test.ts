@@ -29,7 +29,7 @@ describe("tolkTast – region åben", () => {
     expect(tolkTast({ key: "n" }, "felt", "region")).toEqual({ type: "normal" });
     expect(tolkTast({ key: "ArrowDown" }, "felt", "region")).toEqual({ type: "flyt", retning: 1 });
     expect(tolkTast({ key: "ArrowUp" }, "felt", "region")).toEqual({ type: "flyt", retning: -1 });
-    expect(tolkTast({ key: "Enter" }, "felt", "region")).toEqual({ type: "flyt", retning: 1 });
+    expect(tolkTast({ key: "Enter" }, "felt", "region")).toEqual({ type: "naeste" });
   });
 
   it("holdt Esc, tal og Ctrl+Z gentager ikke; piletaster må gentage", () => {
@@ -38,6 +38,15 @@ describe("tolkTast – region åben", () => {
     expect(tolkTast({ key: "4", repeat: true }, "felt", "start")).toEqual({ type: "ingen" });
     expect(tolkTast({ key: "z", ctrl: true, repeat: true }, "felt", "region")).toEqual({ type: "ingen" });
     expect(tolkTast({ key: "ArrowDown", repeat: true }, "felt", "region")).toEqual({ type: "flyt", retning: 1 });
+  });
+
+  it("F folder ekstra fund ud/ind i felterne, men ikke i tekstfelter, panel eller på startskærmen", () => {
+    expect(tolkTast({ key: "f" }, "felt", "region")).toEqual({ type: "flereFund" });
+    expect(tolkTast({ key: "F" }, "felt", "region")).toEqual({ type: "flereFund" });
+    expect(tolkTast({ key: "f" }, "tekst", "region")).toEqual({ type: "ingen" });
+    expect(tolkTast({ key: "f" }, "panel", "region")).toEqual({ type: "ingen" });
+    expect(tolkTast({ key: "f" }, "felt", "start")).toEqual({ type: "ingen" });
+    expect(tolkTast({ key: "f", repeat: true }, "felt", "region")).toEqual({ type: "ingen" });
   });
 
   it("holdt N-tast (repeat) gentager ikke", () => {
@@ -68,7 +77,7 @@ describe("tolkTast – region åben", () => {
   it("i tekstfelter skrives tal og bogstaver som tekst, men Enter går videre", () => {
     expect(tolkTast({ key: "3" }, "tekst", "region")).toEqual({ type: "ingen" });
     expect(tolkTast({ key: "n" }, "tekst", "region")).toEqual({ type: "ingen" });
-    expect(tolkTast({ key: "Enter" }, "tekst", "region")).toEqual({ type: "flyt", retning: 1 });
+    expect(tolkTast({ key: "Enter" }, "tekst", "region")).toEqual({ type: "naeste" });
   });
 
   // Fejlen fra revisionen 2026-11-14: Enter på "Kilderne er uenige" og kildelinks flyttede feltet.

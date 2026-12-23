@@ -135,6 +135,13 @@ kbd {
 .kunFlag { display: block; font-size: 0.72rem; color: var(--daempet); }
 .skjultBesked { margin: 0 0 10px; padding: 6px 10px; border: 1px solid #c9b458; border-left-width: 4px; border-radius: 6px; background: #fbf6dc; font-size: 0.88rem; }
 .fortryd { margin-left: 8px; padding: 1px 8px; border: 1px solid var(--tekst); border-radius: 5px; background: var(--flade); font-size: 0.85rem; }
+/* Ekstra fund (tast F): samme diskrete +/−-stil som de sammenfoldede sektioner til højre. */
+.flereFund { display: block; margin: 2px 0 2px 120px; padding: 3px 6px; border: 0; border-radius: 6px; background: transparent; color: var(--daempet); font: inherit; font-size: 0.88rem; cursor: pointer; }
+.flereFund::before { content: "+ "; }
+.flereFund[aria-expanded="true"]::before { content: "− "; }
+.flereFund:hover { background: #f3f5f4; color: var(--tekst); }
+.flereFund:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.flereFund kbd { margin-left: 4px; }
 .felt:has(.cprAdvarsel) { flex-wrap: wrap; }
 .cprAdvarsel { flex-basis: 100%; margin-left: 128px; font-size: 0.85rem; font-weight: 600; color: #7a5a00; }
 .felt input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }

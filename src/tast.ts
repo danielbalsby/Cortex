@@ -19,8 +19,10 @@ export type Handling =
   | { type: "aabn"; maal: string }
   | { type: "blok"; blok: BlokId }
   | { type: "flyt"; retning: 1 | -1 }
+  | { type: "naeste" }
   | { type: "tal"; tal: number }
   | { type: "normal" }
+  | { type: "flereFund" }
   | { type: "fortryd" }
   | { type: "tilNotat" }
   | { type: "tagForslag" }
@@ -62,11 +64,15 @@ export function tolkTast(tast: Tast, fokus: Fokus, skaerm: Skaerm, blok: BlokId 
   if (fokus !== "tekst" && (tast.key === "d" || tast.key === "D")) return { type: "tilDiagnoser" };
   if (fokus === "egen" || fokus === "panel") return INGEN;
 
-  if (tast.key === "ArrowDown" || tast.key === "Enter") return { type: "flyt", retning: 1 };
+  // Enter går til næste valgfelt og springer fritekst over; piletasterne går også i fritekst.
+  if (tast.key === "Enter") return { type: "naeste" };
+  if (tast.key === "ArrowDown") return { type: "flyt", retning: 1 };
   if (tast.key === "ArrowUp") return { type: "flyt", retning: -1 };
 
   if (fokus === "tekst") return INGEN; // almindelig skrivning
   if (/^[1-9]$/.test(tast.key)) return { type: "tal", tal: Number(tast.key) };
   if (tast.key === "n" || tast.key === "N") return { type: "normal" };
+  // F folder de ekstra fund ud eller ind (fx skulderens bekræftende tests).
+  if (tast.key === "f" || tast.key === "F") return { type: "flereFund" };
   return INGEN;
 }
