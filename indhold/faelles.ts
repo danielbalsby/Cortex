@@ -10,7 +10,7 @@ export const RH_MONOARTRIT: Kilde = {
   titel: "Forløbsbeskrivelse: Akut monoartritis",
   aar: 2025,
   url: "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/hovedstaden/almen-praksis/patientbehandling/patientforloeb/forloebsbeskrivelser-icpc/l-muskel-skelet-system/akut-monoartritis/",
-  sidstTjekket: "2026-11-14"
+  sidstTjekket: "2026-12-23"
 };
 
 export const RH_VISITATION_REUMATOLOGI: Kilde = {

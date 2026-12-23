@@ -54,13 +54,15 @@ P: Gradvis beskyttet belastning og bevægelse. Stabiliserende ankelortose.
 - Akut artrit, herunder septisk (diff-artrit)
 - Ikke-artikulær hævelse (erysipelas, dyb venetrombose, senelidelse) (diff-ikke-artikulaer)
 
-## Henvisning (8, statisk liste)
+## Henvisning (10, statisk liste)
 
 - Fysioterapi · elektiv (hen-fys)
 - Akut vurdering / indlæggelse straks · akut (hen-straks)
 - Røntgen eller akutmodtagelse samme dag · akut (hen-samme-dag)
+- Røntgen (stressfraktur eller bruskskade) (hen-roentgen)
 - Billeddiagnostik eller ortopædkirurgisk vurdering (hurtigt) · subakut (hen-hurtig)
 - Ortopædkirurg · elektiv (hen-langvarig)
 - Ortopædkirurg (bruskskade) · elektiv (hen-brusk)
 - Ortopædkirurg (instabilitet) · elektiv (hen-instabilitet)
 - Akut indlæggelse (ortopædkirurgi via CVI) · akut (hen-septisk)
+- Reumatologisk hotline / praktiserende reumatolog (hen-reumatolog)

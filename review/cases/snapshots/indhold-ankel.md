@@ -165,7 +165,7 @@
 
 - **beh-initial** [UDKAST] kilder: lh-ankelsmerter
   - Første smertefulde fase: ro, aflastning, beskyttelse og elevation. RICE kan anvendes: kulde 10–15 minutter ad gangen med klæde mellem hud og kuldepakning, elastisk bind ved hævelse (må ikke kompromittere cirkulation eller følesans), elevation over hjertehøjde. Paracetamol efter behov. RICE må ikke forsinke akut henvisning.
-  - Gælder: generelt
+  - Gælder: diff-distorsion, diff-fraktur, diff-syndesmose, diff-medial, diff-akilles, diff-sene
   - P: "Rådgivet om ro, aflastning, elevation og kulde. Paracetamol efter behov."
 - **beh-fraktur-mistanke** [UDKAST] kilder: lh-ankelsmerter, lh-ankelfraktur
   - Ved mistanke om fraktur eller ustabil skade: aflast og immobiliser indtil akut vurdering; undgå unødig belastning, indtil røntgen og behandlingsplan foreligger.
@@ -220,6 +220,9 @@
 - **Røntgen eller akutmodtagelse samme dag** (hen-samme-dag, akut, national) [UDKAST] kilder: lh-ankelsmerter, lh-ankelfraktur, lh-akillesseneruptur
   - Mistanke om akut fraktur (Ottawa-reglerne eller anden klinisk mistanke), luksation, akillesseneruptur eller ledinfektion; mistanke om Maisonneuve-skade eller syndesmoseskade med udtalte belastningsproblemer eller samtidig medial skade.
   - P: "Henvist samme dag til akut vurdering."
+- **Røntgen (stressfraktur eller bruskskade)** (hen-roentgen, –, national) [UDKAST] kilder: lh-ankelsmerter, lh-ankel-brusk
+  - Mistanke om stressfraktur: røntgen er første undersøgelse, men tidlige optagelser kan være normale; ved mistanke om stressfraktur i os naviculare bør afklaringen ikke udskydes til et senere kontrolrøntgen. Mistanke om bruskskade: røntgen er første valg; MR ved negativ røntgen og fortsat klinisk mistanke.
+  - P: "Henvist til røntgen."
 - **Billeddiagnostik eller ortopædkirurgisk vurdering (hurtigt)** (hen-hurtig, subakut, national) [UDKAST] kilder: lh-ankelsmerter
   - Fortsat mistanke om syndesmoseskade, seneluksation eller stressfraktur trods normal røntgen. Aflast og beskyt skaden imens. CT eller MR kan være relevant ved fortsat mistanke om strukturel skade.
   - P: "Henvist til hurtig videre vurdering trods normal røntgen."
@@ -235,14 +238,17 @@
 - **Akut indlæggelse (ortopædkirurgi via CVI)** (hen-septisk, akut, Region Hovedstaden) [UDKAST] kilder: rh-monoartrit
   - Mistanke om septisk artrit.
   - P: "Henvist akut til CVI mhp. septisk artrit."
+- **Reumatologisk hotline / praktiserende reumatolog** (hen-reumatolog, –, Region Hovedstaden) [UDKAST] kilder: rh-monoartrit
+  - Akut monoartrit uden mistanke om septisk artrit: ved betydelige smerter og/eller funktionsbegrænsning kan patienten konfereres med reumatologisk hotline mhp. akut eller subakut vurdering, ledpunktur og krystalmikroskopi. Både praktiserende speciallæger i reumatologi og reumatologiske afdelinger varetager udredning og behandling.
+  - P: "Konfereret med reumatolog."
 
 ## Kilder
 
-- lh-ankelsmerter: Lægehåndbogen 2026, Ankelsmerter (symptomer og tegn), tjekket 2026-12-11
-- lh-ankelskade-akut: Lægehåndbogen 2025, Ankelskade, akut, tjekket 2026-11-24
-- lh-ankelfraktur: Lægehåndbogen 2026, Ankel, frakturer, tjekket 2026-11-14
-- lh-akillesseneruptur: Lægehåndbogen 2025, Akillesseneruptur, tjekket 2026-11-14
-- lh-ankel-ustabil: Lægehåndbogen 2025, Kronisk lateral ankelinstabilitet, tjekket 2026-11-24
-- lh-ankel-brusk: Lægehåndbogen 2024, Ankel, bruskskader, tjekket 2026-11-14
-- rh-monoartrit: Region Hovedstaden 2025, Forløbsbeskrivelse: Akut monoartritis, tjekket 2026-11-14
+- lh-ankelsmerter: Lægehåndbogen 2026, Ankelsmerter (symptomer og tegn), tjekket 2026-12-23
+- lh-ankelskade-akut: Lægehåndbogen 2025, Ankelskade, akut, tjekket 2026-12-23
+- lh-ankelfraktur: Lægehåndbogen 2026, Ankel, frakturer, tjekket 2026-12-21
+- lh-akillesseneruptur: Lægehåndbogen 2025, Akillesseneruptur, tjekket 2026-12-23
+- lh-ankel-ustabil: Lægehåndbogen 2025, Kronisk lateral ankelinstabilitet, tjekket 2026-12-09
+- lh-ankel-brusk: Lægehåndbogen 2024, Ankel, bruskskader, tjekket 2026-11-26
+- rh-monoartrit: Region Hovedstaden 2025, Forløbsbeskrivelse: Akut monoartritis, tjekket 2026-12-23
 - netterstrom-wedin-2022-ankel: Sports Health 2022, Netterström-Wedin F m.fl. Diagnostic Accuracy of Clinical Tests Assessing Ligamentous Injury of the Talocrural and Subtalar Joints: A Systematic Review With Meta-Analysis (fuld tekst læst), tjekket 2026-11-28 (ikke-dansk)

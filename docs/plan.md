@@ -305,3 +305,12 @@ Lægen ønsker hjælp til at vælge den mest sandsynlige diagnose og plan. Valgt
 - Nyt henvisningspunkt: røntgen af columna ved frakturmistanke (Region H 2025).
 - Henvisninger, der kræver alder, antal uger eller operationsønske (MR, rygkirurgi, reumatologi, spinalstenose, spondylartrit), foreslås ikke automatisk; de vises med kriterier ved den valgte diagnose.
 - Alt er UDKAST. Røde flag er ikke ændret. Test: `lib/forslag-ryg.test.ts`.
+
+## 13. Forslag til diagnose og plan i ankel (lægens valg 2026-12-23)
+
+- Samme mønster som lænderyg (§12); motoren er uændret. 10 af 11 differentialdiagnoser har `foreneligHvis`. "Anden seneskade / peroneusluksation" kan ikke registreres med felterne og foreslås ikke.
+- Lateral distorsion foreslås først, når Ottawa er besvaret negativt. Fraktur, akillesseneruptur, syndesmoseskade, artrit og stressfraktur foreslås ved præcis de fund, der fremhæver de godkendte røde flag (test).
+- Vælges distorsion trods positiv Ottawa, foreslås kun vurdering samme dag; ved fejlstilling eller påvirket kredsløb/følesans kun akut vurdering straks.
+- To nye henvisningspunkter: røntgen ved mistanke om stressfraktur eller bruskskade, og reumatologisk hotline/praktiserende reumatolog ved artrit uden septisk mistanke (vises, foreslås ikke).
+- Henvisninger, der kræver normal røntgen, over 3 måneders gener eller afprøvet træning, foreslås ikke automatisk; de vises med kriterier ved den valgte diagnose.
+- Alt er UDKAST. Røde flag og felter er ikke ændret. Test: `lib/forslag-ankel.test.ts`.

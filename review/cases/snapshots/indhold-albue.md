@@ -242,4 +242,4 @@
 - lh-ulnarisneuropati: Lægehåndbogen 2025, Ulnarisneuropati, tjekket 2026-11-14
 - lh-albueskader: Lægehåndbogen 2021, Albueskader (frakturer, luksationer, muskel-seneskader), tjekket 2026-11-14
 - lh-caput-radii: Lægehåndbogen 2024, Caput radii frakturer, tjekket 2026-11-14
-- rh-monoartrit: Region Hovedstaden 2025, Forløbsbeskrivelse: Akut monoartritis, tjekket 2026-11-14
+- rh-monoartrit: Region Hovedstaden 2025, Forløbsbeskrivelse: Akut monoartritis, tjekket 2026-12-23

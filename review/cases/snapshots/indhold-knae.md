@@ -383,6 +383,6 @@
 - rh-traumatisk: Region Hovedstaden 2026, Forløbsbeskrivelse: Idrætsrelaterede traumatiske knæskader hos voksne, tjekket 2026-11-14
 - rh-non-traumatisk: Region Hovedstaden 2026, Forløbsbeskrivelse: Idrætsrelaterede non-traumatiske knæskader hos voksne, tjekket 2026-11-14
 - rh-knaeartrose: Region Hovedstaden 2024, Forløbsbeskrivelse: Knæartrose, tjekket 2026-11-14
-- rh-monoartrit: Region Hovedstaden 2025, Forløbsbeskrivelse: Akut monoartritis, tjekket 2026-11-14
+- rh-monoartrit: Region Hovedstaden 2025, Forløbsbeskrivelse: Akut monoartritis, tjekket 2026-12-23
 - rh-visitation-reumatologi: Region Hovedstaden 2025, Visitationsmeddelelse: Reumatologi (hotlines og henvisning efter 1.1.2025), tjekket 2026-11-15
 - lh-baker: Lægehåndbogen 2026, Bakers cyste, tjekket 2026-11-14
