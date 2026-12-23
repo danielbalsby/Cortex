@@ -47,7 +47,7 @@ P: Blodprøver taget mhp. underliggende sygdom. Henvist i pakkeforløb mhp. udre
 - Spondylolistese (diff-spondylolistese)
 - Anden årsag til ben- og lændesmerter (diff-andet)
 
-## Henvisning (12, statisk liste)
+## Henvisning (13, statisk liste)
 
 - Fysioterapi (eller kiropraktor) · elektiv (hen-fys)
 - Akut indlæggelse via CVI · akut (hen-cauda)
@@ -55,6 +55,7 @@ P: Blodprøver taget mhp. underliggende sygdom. Henvist i pakkeforløb mhp. udre
 - Akutmodtagelse · akut (hen-infektion)
 - [P] Pakkeforløb · subakut (hen-malignitet)
 - Rygsektionen, Rigshospitalet (konference) / Akut Modtagelse · akut (hen-fraktur)
+- Røntgen af columna (hen-roentgen)
 - MR af columna lumbalis (fra almen praksis) · elektiv (hen-mr)
 - Rygkirurgisk vurdering · elektiv (hen-rod-kirurgi)
 - Reumatologisk rygfunktion, Rigshospitalet, Valdemar Hansens Vej (elektiv) · elektiv (hen-reumatologi)

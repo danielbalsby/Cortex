@@ -99,3 +99,19 @@ describe("behandling med egen betingelse (foreslaaHvis)", () => {
     expect(planForslag(R2, { a: "ja", b: "x" }, ["d1"]).forslag).toContain("b5");
   });
 });
+
+describe("medmindre", () => {
+  const medmindre = [[{ felt: "b", er: "x" }]];
+  const R3: Region = {
+    ...R,
+    behandling: [{ id: "b6", tekst: "B6", forslagVed: ["d1"], medmindre, notat: "B6.", ...kilde }],
+    henvisning: [
+      { id: "h5", til: "H5", kriterier: "", gyldighed: "national", forslagVed: ["d1"], foreslaaHvis: [[{ felt: "a", er: "ja" }]], medmindre, notat: "H5.", ...kilde }
+    ]
+  };
+
+  it("spærrer forslaget, når fundet er registreret, men ikke når feltet er ubesvaret; henvisningen vises stadig", () => {
+    expect(planForslag(R3, { a: "ja" }, ["d1"])).toEqual({ forslag: ["b6", "h5"], vurder: [] });
+    expect(planForslag(R3, { a: "ja", b: "x" }, ["d1"])).toEqual({ forslag: [], vurder: ["h5"] });
+  });
+});

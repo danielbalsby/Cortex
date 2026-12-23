@@ -1,5 +1,5 @@
 import { RH_VISITATION_REUMATOLOGI } from "./faelles";
-import type { Region } from "./typer";
+import type { Betingelse, Region } from "./typer";
 
 // LÆNDERYG
 //
@@ -16,6 +16,19 @@ import type { Region } from "./typer";
 // læst den dag. Lægehåndbogen gengiver flere anbefalinger fra SST's nationale
 // kliniske retningslinjer (NKR) for lænderygsmerter og lumbal nerverodspåvirkning;
 // selve NKR er ikke læst (sst.dk afviste automatisk adgang). Kun du sætter "GODKENDT".
+
+// Forslag til diagnose og plan (2026-12-23, UDKAST): foreneligHvis, forslagVed, foreslaaHvis og medmindre.
+// Betingelserne for de alvorlige diagnoser er de samme som i de røde flag, du har godkendt.
+// Henvisninger, der afhænger af alder, uger eller operationsønske (MR, rygkirurgi, reumatologi, spinalstenose,
+// spondylartrit), foreslås aldrig automatisk, fordi felterne ikke kan afgøre kriteriet; de vises med kriterierne.
+
+// Cauda equina eller betydende parese, som i flag-cauda: akut vej, så almindelige råd og elektive veje ikke foreslås.
+const AKUT_NEUROLOGI: Betingelse[][] = [
+  [{ felt: "cauda", er: "ja" }],
+  [{ felt: "sensibilitet", er: "ridebukse" }],
+  [{ felt: "rektal", er: "nedsat" }],
+  [{ felt: "kraft", er: "betydende" }]
+];
 
 export const ryg: Region = {
   id: "ryg",
@@ -319,7 +332,7 @@ export const ryg: Region = {
       titel: "Lændesmerter – lave rygsmerter",
       aar: 2024,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/fysmed-og-rehab/tilstande-og-sygdomme/ryg-nakke-og-bryst/laendesmerter-lave-rygsmerter/",
-      sidstTjekket: "2026-11-24"
+      sidstTjekket: "2026-12-23"
     },
     {
       id: "lh-rygsmerter",
@@ -337,7 +350,7 @@ export const ryg: Region = {
       titel: "Lumbal rodaffektion",
       aar: 2026,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/neurologi/tilstande-og-sygdomme/muskelskelet/lumbal-rodaffektion/",
-      sidstTjekket: "2026-12-11"
+      sidstTjekket: "2026-12-23"
     },
     {
       id: "lh-spinalstenose",
@@ -346,7 +359,7 @@ export const ryg: Region = {
       titel: "Spinalstenose",
       aar: 2026,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/neurologi/tilstande-og-sygdomme/rygmarv/spinalstenose/",
-      sidstTjekket: "2026-11-14"
+      sidstTjekket: "2026-12-23"
     },
     {
       id: "rh-uden-udstraaling",
@@ -355,7 +368,7 @@ export const ryg: Region = {
       titel: "Forløbsbeskrivelse: Nakke- og lænderygsmerter uden radikulære symptomer",
       aar: 2025,
       url: "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/hovedstaden/almen-praksis/patientbehandling/patientforloeb/forloebsbeskrivelser-icpc/l-muskel-skelet-system/nakke-laende-ryg-smerter-uden-udstraaling/",
-      sidstTjekket: "2026-11-14"
+      sidstTjekket: "2026-12-23"
     },
     {
       id: "rh-cauda",
@@ -364,7 +377,7 @@ export const ryg: Region = {
       titel: "Forløbsbeskrivelse: Cauda equina og nyopstået parese",
       aar: 2025,
       url: "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/hovedstaden/almen-praksis/patientbehandling/patientforloeb/forloebsbeskrivelser-icpc/l-muskel-skelet-system/cauda-equina/",
-      sidstTjekket: "2026-11-14"
+      sidstTjekket: "2026-12-23"
     },
     {
       id: "rh-spondylartrit",
@@ -373,7 +386,7 @@ export const ryg: Region = {
       titel: "Forløbsbeskrivelse: Spondylartrit",
       aar: 2025,
       url: "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/hovedstaden/almen-praksis/patientbehandling/patientforloeb/forloebsbeskrivelser-icpc/l-muskel-skelet-system/spondylartrit/",
-      sidstTjekket: "2026-11-14"
+      sidstTjekket: "2026-12-23"
     },
     {
       id: "rh-billed",
@@ -382,7 +395,7 @@ export const ryg: Region = {
       titel: "Forløbsbeskrivelse: Columna thoracalis og lumbalis, billeddiagnostik af",
       aar: 2025,
       url: "https://www.sundhed.dk/sundhedsfaglig/information-til-praksis/hovedstaden/almen-praksis/patientbehandling/patientforloeb/forloebsbeskrivelser-icpc/a-alment-og-uspecificeret/skanning-billeddiagnostik/columna-lumbalis-thoracalis-billeddiagnostik-af/",
-      sidstTjekket: "2026-11-14"
+      sidstTjekket: "2026-12-23"
     },
     RH_VISITATION_REUMATOLOGI
   ],
@@ -500,6 +513,10 @@ export const ryg: Region = {
         "God prognose ved grønne flag og fravær af røde og gule flag"
       ],
       notat: "Foreneligt med uspecifikke lænderygsmerter.",
+      foreneligHvis: [
+        [{ felt: "udbredning", er: "laend" }, { felt: "cauda", er: "nej" }, { felt: "roedeflag", er: "ingen" }],
+        [{ felt: "udbredning", er: "laar" }, { felt: "cauda", er: "nej" }, { felt: "roedeflag", er: "ingen" }]
+      ],
       kilder: ["lh-laendesmerter"],
       status: "UDKAST"
     },
@@ -515,6 +532,19 @@ export const ryg: Region = {
         "Hyppigst 20–40 år; de fleste bedres gradvist over uger til måneder"
       ],
       notat: "Foreneligt med lumbal rodaffektion.",
+      foreneligHvis: [
+        [{ felt: "udbredning", er: "underknae" }],
+        [{ felt: "hoste", er: "ja" }],
+        [{ felt: "lasegue", er: "hoejre" }],
+        [{ felt: "lasegue", er: "venstre" }],
+        [{ felt: "lasegue", er: "krydset" }],
+        [{ felt: "kraft", er: "l4" }],
+        [{ felt: "kraft", er: "l5" }],
+        [{ felt: "kraft", er: "s1" }],
+        [{ felt: "reflekser", er: "patellar" }],
+        [{ felt: "reflekser", er: "achilles" }],
+        [{ felt: "sensibilitet", er: "dermatom" }]
+      ],
       kilder: ["lh-rodaffektion", "lh-laendesmerter"],
       status: "UDKAST"
     },
@@ -527,6 +557,11 @@ export const ryg: Region = {
         "Kan forekomme uden sensomotoriske symptomer i benene"
       ],
       notat: "Cauda equina-syndrom mistænkes.",
+      foreneligHvis: [
+        [{ felt: "cauda", er: "ja" }],
+        [{ felt: "sensibilitet", er: "ridebukse" }],
+        [{ felt: "rektal", er: "nedsat" }]
+      ],
       kilder: ["lh-rodaffektion", "rh-cauda"],
       status: "UDKAST"
     },
@@ -539,6 +574,9 @@ export const ryg: Region = {
         "Lindring ved foroverbøjning"
       ],
       notat: "Foreneligt med lumbal spinalstenose.",
+      foreneligHvis: [
+        [{ felt: "claudicatio", er: "ja" }]
+      ],
       kilder: ["lh-spinalstenose", "lh-laendesmerter"],
       status: "UDKAST"
     },
@@ -547,6 +585,10 @@ export const ryg: Region = {
       navn: "Vertebralt kompressionsbrud",
       kendetegn: ["Som følge af osteoporose eller metastase", "Under 5 % af alle med rygsmerter"],
       notat: "Vertebralt kompressionsbrud overvejes.",
+      foreneligHvis: [
+        [{ felt: "roedeflag", er: "traume" }],
+        [{ felt: "roedeflag", er: "osteoporose" }]
+      ],
       kilder: ["lh-laendesmerter", "rh-uden-udstraaling"],
       status: "UDKAST"
     },
@@ -560,6 +602,9 @@ export const ryg: Region = {
         "Lægehåndbogen: udtalt morgenstivhed over en time og høj SR er røde flag"
       ],
       notat: "Spondylartrit overvejes.",
+      foreneligHvis: [
+        [{ felt: "roedeflag", er: "morgenstivhed" }]
+      ],
       kilder: ["rh-spondylartrit", "lh-laendesmerter"],
       status: "UDKAST"
     },
@@ -571,6 +616,12 @@ export const ryg: Region = {
         "Ved langvarige gener: overvej prostata- og brystkræft"
       ],
       notat: "Malign årsag overvejes.",
+      foreneligHvis: [
+        [{ felt: "roedeflag", er: "kraeft" }],
+        [{ felt: "roedeflag", er: "vaegttab" }],
+        [{ felt: "roedeflag", er: "konstant" }],
+        [{ felt: "tidligere", er: "anderledes" }]
+      ],
       kilder: ["lh-laendesmerter", "lh-rodaffektion"],
       status: "UDKAST"
     },
@@ -579,6 +630,11 @@ export const ryg: Region = {
       navn: "Infektion (spondylodiscitis)",
       kendetegn: ["Feber, almen sygdomsfølelse, stofmisbrug, immunsuppression", "Røntgen er ikke tilstrækkeligt; udredes via specialafdeling"],
       notat: "Spinal infektion overvejes.",
+      foreneligHvis: [
+        [{ felt: "roedeflag", er: "feber" }],
+        [{ felt: "roedeflag", er: "immun" }],
+        [{ felt: "almen", er: "paavirket" }]
+      ],
       kilder: ["lh-laendesmerter", "rh-billed"],
       status: "UDKAST"
     },
@@ -611,6 +667,9 @@ export const ryg: Region = {
       id: "beh-raad",
       tekst:
         "Nyopståede lænderygsmerter: tryghedsskabende dialog om den gode prognose. Fortsæt vanlig aktivitet frem for aflastning og sengeleje (sengeleje kun hvis patienten ikke magter at være oppe, højst 2 dage). Sygemelding så kort som mulig med opfølgning efter 1–2 uger, evt. gradueret. Lumbal rodaffektion: let aktivitet frem for sengeleje. Spinalstenose: nedsæt smerteprovokerende aktiviteter og erstat med anden aktivitet; aktive øvelser.",
+      gaelderFor: ["diff-uspecifik", "diff-rod", "diff-stenose"],
+      forslagVed: ["diff-uspecifik", "diff-rod"],
+      medmindre: [...AKUT_NEUROLOGI, [{ felt: "varighed", er: "over12" }]],
       notat: "Informeret om den gode prognose. Rådgivet om at holde sig aktiv og lave øvelser. Opfølgning om 1–2 uger.",
       kilder: ["lh-laendesmerter", "rh-uden-udstraaling", "lh-rodaffektion", "lh-spinalstenose"],
       status: "UDKAST"
@@ -620,6 +679,8 @@ export const ryg: Region = {
       tekst:
         "Nyopståede lænderygsmerter: paracetamol og NSAID, hvis der ikke er kontraindikationer. Opioider kun efter nøje overvejelse; svage opioider kun ved kontraindikation for eller manglende effekt af NSAID. Anvend ikke SSRI, TCA eller neuroleptika. Kroniske lændesmerter: medicin bør kun spille en mindre rolle; anvend ikke opioider. Lumbal rodaffektion: paracetamol 1 g × 4 dagligt alene eller med NSAID (fx ibuprofen 400–600 mg × 3 dagligt i perioder på 1–2 uger, hvis det tåles); opioider kun kortvarigt ved meget stærke smerter; ved neuropatiske smerter evt. gabapentin eller pregabalin. Spinalstenose: paracetamol, evt. NSAID kortvarigt; medicin mod neuropatiske smerter kun efter nøje overvejelse. Sandsynliggjort spondylartrit: NSAID-behandlingsforsøg forud for henvisning til reumatolog.",
       gaelderFor: ["diff-uspecifik", "diff-rod", "diff-stenose", "diff-spa"],
+      forslagVed: ["diff-uspecifik", "diff-rod"],
+      medmindre: [...AKUT_NEUROLOGI, [{ felt: "varighed", er: "over12" }]],
       notat: "Paracetamol, evt. med NSAID i 1–2 uger.",
       kilder: ["lh-laendesmerter", "lh-rodaffektion", "lh-spinalstenose", "rh-spondylartrit"],
       status: "UDKAST"
@@ -629,6 +690,14 @@ export const ryg: Region = {
       tekst:
         "Nyopståede lænderygsmerter: overvej manuel ledmobilisering og superviseret fysisk træning i tillæg til vanlig behandling (NKR, gengivet i Lægehåndbogen). Træning har ikke bedre effekt end andre tiltag i akutfasen (0–4 uger), men anbefales ved langvarige gener og for at forebygge recidiv. Lumbal rodaffektion: superviseret øvelsesterapi, evt. retningsspecifikke øvelser eller neuromuskulær træning, og manuel ledmobilisering; ikke-kirurgisk behandling bør afprøves før kirurgisk vurdering, medmindre der er vedvarende meget stærke smerter, svære pareser eller cauda equina. Spinalstenose: aktive øvelser individuelt eller på hold; kiropraktor i pakkeforløb. Spondylartrit: evt. fysioterapi forud for henvisning. Anbefales ikke: traktion, TENS, ultralydsbehandling, korset/rygstøtte (Lægehåndbogen bygger her på NICE 2016, ikke-dansk, ikke læst direkte).",
       gaelderFor: ["diff-uspecifik", "diff-rod", "diff-stenose", "diff-spa"],
+      forslagVed: ["diff-uspecifik", "diff-rod", "diff-stenose"],
+      foreslaaHvis: [
+        [{ felt: "varighed", er: "6til12" }],
+        [{ felt: "varighed", er: "over12" }],
+        [{ felt: "udbredning", er: "underknae" }],
+        [{ felt: "claudicatio", er: "ja" }]
+      ],
+      medmindre: AKUT_NEUROLOGI,
       notat: "Superviseret træning hos fysioterapeut/kiropraktor, evt. med manuel behandling.",
       kilder: ["lh-laendesmerter", "lh-rodaffektion", "lh-spinalstenose", "rh-spondylartrit"],
       status: "UDKAST",
@@ -642,6 +711,18 @@ export const ryg: Region = {
       id: "beh-billed",
       tekst:
         "Ingen rutinemæssig røntgen eller MR ved nyopståede lænderygsmerter eller initialt ved nerverodsaffektion uden røde flag; degenerative fund korrelerer dårligt med symptomer. Røntgen ved traume med frakturmistanke, spondylolistese, skoliose; ikke ved recidiv, hvis der findes røntgen under 5 år gammel. Røntgen er ikke tilstrækkeligt ved mistanke om metastaser, prolaps, spinalstenose eller spondylodiscitis.",
+      gaelderFor: ["diff-uspecifik", "diff-rod"],
+      forslagVed: ["diff-uspecifik", "diff-rod"],
+      foreslaaHvis: [
+        [{ felt: "roedeflag", er: "ingen" }, { felt: "cauda", er: "nej" }, { felt: "varighed", er: "dage" }],
+        [{ felt: "roedeflag", er: "ingen" }, { felt: "cauda", er: "nej" }, { felt: "varighed", er: "uger" }]
+      ],
+      medmindre: [
+        ...AKUT_NEUROLOGI,
+        [{ felt: "almen", er: "paavirket" }],
+        [{ felt: "holdning", er: "deformitet" }],
+        [{ felt: "tidligere", er: "anderledes" }]
+      ],
       notat: "Ikke indikation for billeddiagnostik aktuelt.",
       kilder: ["lh-laendesmerter", "rh-billed", "lh-rodaffektion"],
       status: "UDKAST"
@@ -650,6 +731,9 @@ export const ryg: Region = {
       id: "beh-blodprover",
       tekst:
         "Ved usikkerhed om underliggende sygdom: Hb, leukocytter med differentialtælling, SR, CRP. Ved langvarige eller recidiverende gener: HLA-B27; overvej basisk fosfatase, calcium, fosfat, PSA.",
+      gaelderFor: ["diff-uspecifik", "diff-spa", "diff-malignitet"],
+      forslagVed: ["diff-spa", "diff-malignitet"],
+      medmindre: AKUT_NEUROLOGI,
       notat: "Blodprøver taget mhp. underliggende sygdom.",
       kilder: ["lh-laendesmerter"],
       status: "UDKAST"
@@ -658,6 +742,13 @@ export const ryg: Region = {
       id: "beh-langvarig",
       tekst:
         "Langvarige gener: genvurder efter 1–2 uger, identificér gule flag og komorbiditet tidligt. Tilrettelæg arbejdssituationen i samarbejde med arbejdsgiver. Sekundærforebyggende træning. Tværfaglige teams ved varighed over 4–8 uger.",
+      gaelderFor: ["diff-uspecifik", "diff-rod"],
+      forslagVed: ["diff-uspecifik", "diff-rod"],
+      foreslaaHvis: [
+        [{ felt: "varighed", er: "6til12" }, { felt: "guleflag", er: "arbejde" }],
+        [{ felt: "varighed", er: "over12" }, { felt: "guleflag", er: "arbejde" }]
+      ],
+      medmindre: AKUT_NEUROLOGI,
       notat: "Gule flag drøftet. Plan for arbejdsfastholdelse og træning.",
       kilder: ["lh-laendesmerter"],
       status: "UDKAST"
@@ -685,6 +776,8 @@ export const ryg: Region = {
         "Sikre symptomer og fund på cauda equina, betydelig parese nyopstået inden for 2 uger og/eller progredierende parese (grad 3 eller mindre). Akutmodtagelsen i planområdet; ved tværsnitssyndrom på malign eller traumatisk basis Rigshospitalet, Traumecentret.",
       hast: "akut",
       gyldighed: "Region Hovedstaden",
+      forslagVed: ["diff-cauda", "diff-rod", "diff-stenose", "diff-malignitet", "diff-sammenfald"],
+      foreslaaHvis: AKUT_NEUROLOGI,
       notat: "Henvist akut via CVI mhp. cauda equina / betydende parese.",
       kilder: ["rh-cauda", "lh-rodaffektion"],
       status: "UDKAST"
@@ -696,6 +789,7 @@ export const ryg: Region = {
         "Tvivlstilfælde ved mulig cauda equina eller parese, og meget svære smerter i kort tid: drøft i dagtid med reumatologisk funktion. Ryg (degenerativ, hele regionen): Rigshospitalet, Valdemar Hansens Vej, hotline kl. 08–15: 38 63 42 47. Rygkirurgisk bagvagt (Rigshospitalet, Valdemar Hansens Vej): 38 63 04 80.",
       hast: "subakut",
       gyldighed: "Region Hovedstaden",
+      gaelderFor: ["diff-cauda"],
       notat: "Drøftet med reumatologisk hotline.",
       kilder: ["rh-visitation-reumatologi", "rh-cauda"],
       status: "UDKAST",
@@ -713,6 +807,12 @@ export const ryg: Region = {
         "Mistanke om infektion (obs. spondylodiscitis): indlægges på lokal akutmodtagelse (Region Hovedstaden). Patienten skal udredes via specialafdeling.",
       hast: "akut",
       gyldighed: "Region Hovedstaden",
+      forslagVed: ["diff-infektion"],
+      foreslaaHvis: [
+        [{ felt: "roedeflag", er: "feber" }],
+        [{ felt: "roedeflag", er: "immun" }],
+        [{ felt: "almen", er: "paavirket" }]
+      ],
       notat: "Henvist akut mhp. udredning for infektion.",
       kilder: ["rh-uden-udstraaling", "rh-billed", "lh-laendesmerter"],
       status: "UDKAST",
@@ -729,6 +829,14 @@ export const ryg: Region = {
         "Mistanke om malignitet (cancer/metastaser): udredning i pakkeforløb. Tegn på tværsnitssyndrom eller betydende nyopstået parese: se det røde flag om cauda equina (akut).",
       hast: "subakut",
       gyldighed: "Region Hovedstaden",
+      forslagVed: ["diff-malignitet"],
+      foreslaaHvis: [
+        [{ felt: "roedeflag", er: "kraeft" }],
+        [{ felt: "roedeflag", er: "vaegttab" }],
+        [{ felt: "roedeflag", er: "konstant" }],
+        [{ felt: "tidligere", er: "anderledes" }]
+      ],
+      medmindre: AKUT_NEUROLOGI,
       notat: "Henvist i pakkeforløb mhp. udredning for malignitet.",
       kilder: ["rh-billed", "lh-laendesmerter"],
       status: "UDKAST",
@@ -745,8 +853,25 @@ export const ryg: Region = {
         "Mistanke om instabil fraktur: konferer med vagthavende på Rygsektionen. Osteoporotisk eller traumatisk sammenfald med akutte svære smerter: evt. indlæggelse på Akut Modtagelse.",
       hast: "akut",
       gyldighed: "Region Hovedstaden",
+      gaelderFor: ["diff-sammenfald"],
       notat: "Konfereret mhp. mulig columnafraktur.",
       kilder: ["rh-uden-udstraaling"],
+      status: "UDKAST"
+    },
+    {
+      id: "hen-roentgen",
+      til: "Røntgen af columna",
+      kriterier:
+        "Traume med mistanke om fraktur, herunder kompressionsfraktur eller lavenergifraktur betinget af osteoporose. Røntgen er ikke tilstrækkeligt ved mistanke om metastaser eller spondylodiscitis.",
+      gyldighed: "Region Hovedstaden",
+      forslagVed: ["diff-sammenfald"],
+      foreslaaHvis: [
+        [{ felt: "roedeflag", er: "traume" }],
+        [{ felt: "roedeflag", er: "osteoporose" }]
+      ],
+      medmindre: AKUT_NEUROLOGI,
+      notat: "Henvist til røntgen af columna mhp. fraktur.",
+      kilder: ["rh-billed", "lh-laendesmerter"],
       status: "UDKAST"
     },
     {
@@ -756,6 +881,7 @@ export const ryg: Region = {
         "Rodpåvirkning uden tilfredsstillende fremgang efter 8 ugers konservativ behandling; mistanke om diskusprolaps, spinalstenose eller spredning af kendt malign lidelse. Afklar først, om patienten er potentiel operationskandidat (MR skal være under 1 år gammel ved rygkirurgisk vurdering). Dynamisk henvisning \"MR henvisning i Region Hovedstaden\", sendes som REF 02 til radiologisk afdeling. MR af columna thoracalis kan ikke henvises fra almen praksis.",
       hast: "elektiv",
       gyldighed: "Region Hovedstaden",
+      gaelderFor: ["diff-rod", "diff-stenose"],
       notat: "Henvist til MR af columna lumbalis.",
       kilder: ["rh-billed"],
       status: "UDKAST"
@@ -766,6 +892,7 @@ export const ryg: Region = {
       kriterier: "Lumbal rodaffektion uden klar bedring på ikke-kirurgisk behandling. Akut kirurgisk vurdering ved svær og/eller progredierende parese og sfinkterforstyrrelser.",
       hast: "elektiv",
       gyldighed: "national",
+      gaelderFor: ["diff-rod"],
       notat: "Henvist til rygkirurgisk vurdering mhp. lumbal rodaffektion.",
       kilder: ["lh-rodaffektion"],
       status: "UDKAST",
@@ -779,9 +906,10 @@ export const ryg: Region = {
       id: "hen-reumatologi",
       til: "Reumatologisk rygfunktion, Rigshospitalet, Valdemar Hansens Vej (elektiv)",
       kriterier:
-        "Siden 1.1.2025 sendes alle elektive henvisninger med degenerativ rygsygdom fra hele regionen til visitationen på Rigshospitalet, Valdemar Hansens Vej. Svære uspecifikke lænderygsmerter i mere end 8 uger og under 6 måneder uden tilfredsstillende fremgang. Over 60 år: røntgen af columna lumbalis skal foreligge. Kroniske symptomer (over 6 måneder): kun hvis operation skønnes relevant og ønskes, og der foreligger MR efter symptomdebut og inden for det sidste år.",
+        "Siden 1.1.2025 sendes alle elektive henvisninger med degenerativ rygsygdom fra hele regionen til visitationen på Rigshospitalet, Valdemar Hansens Vej. Svære uspecifikke lænderygsmerter i mere end 8 uger og under 6 måneder uden tilfredsstillende fremgang. Over 60 år: røntgen af columna lumbalis skal foreligge. Kroniske symptomer (over 6 måneder): kun hvis operation skønnes relevant og ønskes, og der foreligger MR (evt. via praktiserende reumatolog) efter symptomdebut og inden for det sidste år.",
       hast: "elektiv",
       gyldighed: "Region Hovedstaden",
+      gaelderFor: ["diff-uspecifik"],
       notat: "Henvist elektivt til reumatologisk rygfunktion, Rigshospitalet.",
       kilder: ["rh-uden-udstraaling", "rh-visitation-reumatologi"],
       status: "UDKAST"
@@ -792,6 +920,7 @@ export const ryg: Region = {
       kriterier: "Mistanke om spinalstenose med manglende bedring på konservativ behandling, udtalte gener og behandlingsønske. Akut ved betydelig parese, myelopati eller cauda equina.",
       hast: "elektiv",
       gyldighed: "national",
+      gaelderFor: ["diff-stenose"],
       notat: "Henvist mhp. spinalstenose.",
       kilder: ["lh-spinalstenose"],
       status: "UDKAST"
@@ -803,6 +932,7 @@ export const ryg: Region = {
         "Rygsmerter i mere end 3 måneder, debut før 45 år, og ét eller flere spondylartrit-kendetegn. Henvisningen bør omfatte ryganamnese, familieanamnese, fund, parakliniske fund og NSAID-behandlingsforsøg. Planområde Midt, Byen og Bornholm: Frederiksberg Hospital; Nord og Syd: Rigshospitalet, Valdemar Hansens Vej.",
       hast: "elektiv",
       gyldighed: "Region Hovedstaden",
+      gaelderFor: ["diff-spa"],
       notat: "Henvist til reumatolog mhp. spondylartrit.",
       kilder: ["rh-spondylartrit", "rh-visitation-reumatologi"],
       status: "UDKAST"

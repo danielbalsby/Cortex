@@ -179,7 +179,7 @@
 
 - **beh-raad** [UDKAST] kilder: lh-laendesmerter, rh-uden-udstraaling, lh-rodaffektion, lh-spinalstenose
   - Nyopståede lænderygsmerter: tryghedsskabende dialog om den gode prognose. Fortsæt vanlig aktivitet frem for aflastning og sengeleje (sengeleje kun hvis patienten ikke magter at være oppe, højst 2 dage). Sygemelding så kort som mulig med opfølgning efter 1–2 uger, evt. gradueret. Lumbal rodaffektion: let aktivitet frem for sengeleje. Spinalstenose: nedsæt smerteprovokerende aktiviteter og erstat med anden aktivitet; aktive øvelser.
-  - Gælder: generelt
+  - Gælder: diff-uspecifik, diff-rod, diff-stenose
   - P: "Informeret om den gode prognose. Rådgivet om at holde sig aktiv og lave øvelser. Opfølgning om 1–2 uger."
 - **beh-medicin** [UDKAST] kilder: lh-laendesmerter, lh-rodaffektion, lh-spinalstenose, rh-spondylartrit
   - Nyopståede lænderygsmerter: paracetamol og NSAID, hvis der ikke er kontraindikationer. Opioider kun efter nøje overvejelse; svage opioider kun ved kontraindikation for eller manglende effekt af NSAID. Anvend ikke SSRI, TCA eller neuroleptika. Kroniske lændesmerter: medicin bør kun spille en mindre rolle; anvend ikke opioider. Lumbal rodaffektion: paracetamol 1 g × 4 dagligt alene eller med NSAID (fx ibuprofen 400–600 mg × 3 dagligt i perioder på 1–2 uger, hvis det tåles); opioider kun kortvarigt ved meget stærke smerter; ved neuropatiske smerter evt. gabapentin eller pregabalin. Spinalstenose: paracetamol, evt. NSAID kortvarigt; medicin mod neuropatiske smerter kun efter nøje overvejelse. Sandsynliggjort spondylartrit: NSAID-behandlingsforsøg forud for henvisning til reumatolog.
@@ -192,15 +192,15 @@
   - P: "Superviseret træning hos fysioterapeut/kiropraktor, evt. med manuel behandling."
 - **beh-billed** [UDKAST] kilder: lh-laendesmerter, rh-billed, lh-rodaffektion
   - Ingen rutinemæssig røntgen eller MR ved nyopståede lænderygsmerter eller initialt ved nerverodsaffektion uden røde flag; degenerative fund korrelerer dårligt med symptomer. Røntgen ved traume med frakturmistanke, spondylolistese, skoliose; ikke ved recidiv, hvis der findes røntgen under 5 år gammel. Røntgen er ikke tilstrækkeligt ved mistanke om metastaser, prolaps, spinalstenose eller spondylodiscitis.
-  - Gælder: generelt
+  - Gælder: diff-uspecifik, diff-rod
   - P: "Ikke indikation for billeddiagnostik aktuelt."
 - **beh-blodprover** [UDKAST] kilder: lh-laendesmerter
   - Ved usikkerhed om underliggende sygdom: Hb, leukocytter med differentialtælling, SR, CRP. Ved langvarige eller recidiverende gener: HLA-B27; overvej basisk fosfatase, calcium, fosfat, PSA.
-  - Gælder: generelt
+  - Gælder: diff-uspecifik, diff-spa, diff-malignitet
   - P: "Blodprøver taget mhp. underliggende sygdom."
 - **beh-langvarig** [UDKAST] kilder: lh-laendesmerter
   - Langvarige gener: genvurder efter 1–2 uger, identificér gule flag og komorbiditet tidligt. Tilrettelæg arbejdssituationen i samarbejde med arbejdsgiver. Sekundærforebyggende træning. Tværfaglige teams ved varighed over 4–8 uger.
-  - Gælder: generelt
+  - Gælder: diff-uspecifik, diff-rod
   - P: "Gule flag drøftet. Plan for arbejdsfastholdelse og træning."
 
 ## Henvisning
@@ -226,6 +226,9 @@
 - **Rygsektionen, Rigshospitalet (konference) / Akut Modtagelse** (hen-fraktur, akut, Region Hovedstaden) [UDKAST] kilder: rh-uden-udstraaling
   - Mistanke om instabil fraktur: konferer med vagthavende på Rygsektionen. Osteoporotisk eller traumatisk sammenfald med akutte svære smerter: evt. indlæggelse på Akut Modtagelse.
   - P: "Konfereret mhp. mulig columnafraktur."
+- **Røntgen af columna** (hen-roentgen, –, Region Hovedstaden) [UDKAST] kilder: rh-billed, lh-laendesmerter
+  - Traume med mistanke om fraktur, herunder kompressionsfraktur eller lavenergifraktur betinget af osteoporose. Røntgen er ikke tilstrækkeligt ved mistanke om metastaser eller spondylodiscitis.
+  - P: "Henvist til røntgen af columna mhp. fraktur."
 - **MR af columna lumbalis (fra almen praksis)** (hen-mr, elektiv, Region Hovedstaden) [UDKAST] kilder: rh-billed
   - Rodpåvirkning uden tilfredsstillende fremgang efter 8 ugers konservativ behandling; mistanke om diskusprolaps, spinalstenose eller spredning af kendt malign lidelse. Afklar først, om patienten er potentiel operationskandidat (MR skal være under 1 år gammel ved rygkirurgisk vurdering). Dynamisk henvisning "MR henvisning i Region Hovedstaden", sendes som REF 02 til radiologisk afdeling. MR af columna thoracalis kan ikke henvises fra almen praksis.
   - P: "Henvist til MR af columna lumbalis."
@@ -234,7 +237,7 @@
   - Lumbal rodaffektion uden klar bedring på ikke-kirurgisk behandling. Akut kirurgisk vurdering ved svær og/eller progredierende parese og sfinkterforstyrrelser.
   - P: "Henvist til rygkirurgisk vurdering mhp. lumbal rodaffektion."
 - **Reumatologisk rygfunktion, Rigshospitalet, Valdemar Hansens Vej (elektiv)** (hen-reumatologi, elektiv, Region Hovedstaden) [UDKAST] kilder: rh-uden-udstraaling, rh-visitation-reumatologi
-  - Siden 1.1.2025 sendes alle elektive henvisninger med degenerativ rygsygdom fra hele regionen til visitationen på Rigshospitalet, Valdemar Hansens Vej. Svære uspecifikke lænderygsmerter i mere end 8 uger og under 6 måneder uden tilfredsstillende fremgang. Over 60 år: røntgen af columna lumbalis skal foreligge. Kroniske symptomer (over 6 måneder): kun hvis operation skønnes relevant og ønskes, og der foreligger MR efter symptomdebut og inden for det sidste år.
+  - Siden 1.1.2025 sendes alle elektive henvisninger med degenerativ rygsygdom fra hele regionen til visitationen på Rigshospitalet, Valdemar Hansens Vej. Svære uspecifikke lænderygsmerter i mere end 8 uger og under 6 måneder uden tilfredsstillende fremgang. Over 60 år: røntgen af columna lumbalis skal foreligge. Kroniske symptomer (over 6 måneder): kun hvis operation skønnes relevant og ønskes, og der foreligger MR (evt. via praktiserende reumatolog) efter symptomdebut og inden for det sidste år.
   - P: "Henvist elektivt til reumatologisk rygfunktion, Rigshospitalet."
 - **Lokal neurologisk eller rygmedicinsk afdeling** (hen-stenose, elektiv, national) [UDKAST] kilder: lh-spinalstenose
   - Mistanke om spinalstenose med manglende bedring på konservativ behandling, udtalte gener og behandlingsønske. Akut ved betydelig parese, myelopati eller cauda equina.
@@ -248,12 +251,12 @@
 
 ## Kilder
 
-- lh-laendesmerter: Lægehåndbogen 2024, Lændesmerter – lave rygsmerter, tjekket 2026-11-24
+- lh-laendesmerter: Lægehåndbogen 2024, Lændesmerter – lave rygsmerter, tjekket 2026-12-23
 - lh-rygsmerter: Lægehåndbogen 2025, Rygsmerter, tjekket 2026-11-15
-- lh-rodaffektion: Lægehåndbogen 2026, Lumbal rodaffektion, tjekket 2026-12-11
-- lh-spinalstenose: Lægehåndbogen 2026, Spinalstenose, tjekket 2026-11-14
-- rh-uden-udstraaling: Region Hovedstaden 2025, Forløbsbeskrivelse: Nakke- og lænderygsmerter uden radikulære symptomer, tjekket 2026-11-14
-- rh-cauda: Region Hovedstaden 2025, Forløbsbeskrivelse: Cauda equina og nyopstået parese, tjekket 2026-11-14
-- rh-spondylartrit: Region Hovedstaden 2025, Forløbsbeskrivelse: Spondylartrit, tjekket 2026-11-14
-- rh-billed: Region Hovedstaden 2025, Forløbsbeskrivelse: Columna thoracalis og lumbalis, billeddiagnostik af, tjekket 2026-11-14
+- lh-rodaffektion: Lægehåndbogen 2026, Lumbal rodaffektion, tjekket 2026-12-23
+- lh-spinalstenose: Lægehåndbogen 2026, Spinalstenose, tjekket 2026-12-23
+- rh-uden-udstraaling: Region Hovedstaden 2025, Forløbsbeskrivelse: Nakke- og lænderygsmerter uden radikulære symptomer, tjekket 2026-12-23
+- rh-cauda: Region Hovedstaden 2025, Forløbsbeskrivelse: Cauda equina og nyopstået parese, tjekket 2026-12-23
+- rh-spondylartrit: Region Hovedstaden 2025, Forløbsbeskrivelse: Spondylartrit, tjekket 2026-12-23
+- rh-billed: Region Hovedstaden 2025, Forløbsbeskrivelse: Columna thoracalis og lumbalis, billeddiagnostik af, tjekket 2026-12-23
 - rh-visitation-reumatologi: Region Hovedstaden 2025, Visitationsmeddelelse: Reumatologi (hotlines og henvisning efter 1.1.2025), tjekket 2026-11-15
