@@ -33,6 +33,7 @@
   - Nej → "Ingen ben- eller baldesmerter, der begrænser gangdistancen."
   - Ja → "Ben- eller baldesmerter ved gang, der begrænser gangdistancen og lindres ved foroverbøjning."
 - **Røde flag (anamnese)** (roedeflag, flere)
+  - Ingen røde flag → "Benægter tidligere kræft, feber/almen sygdomsfølelse, vægttab, konstante smerter/hvilesmerter, traume, osteoporose/steroidbehandling, stofmisbrug/immunsuppression og morgenstivhed over en time."
   - Tidl. kræft → "Tidligere kræftsygdom."
   - Feber/almen sygdom → "Feber eller generel sygdomsfølelse."
   - Vægttab → "Vægttab."
@@ -42,6 +43,7 @@
   - Stofmisbrug/immunsupp. → "Stofmisbrug eller immunsuppressiv behandling."
   - Morgenstivhed > 1 t → "Udtalt morgenstivhed over en time."
 - **Gule flag** (guleflag, flere)
+  - Ingen gule flag → "Ingen sygemelding eller arbejdsrelaterede problemer, ingen angst/depression og ingen udbredte smerter/træthed."
   - Sygemelding/arbejde → "Sygemelding eller arbejdsrelaterede problemer."
   - Angst/depression → "Emotionelle problemer (angst eller depression)."
   - Udbredte smerter/træthed → "Generaliserede smerter, træthed eller andre tillægssymptomer."
