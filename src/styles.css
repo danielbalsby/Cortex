@@ -326,17 +326,22 @@ kbd {
 }
 
 /* Kropsoversigten på startskærmen: neutral silhuet, prikker i accentfarven. Ingen nye farver. */
-.krop { position: relative; width: min(360px, 80vw); max-height: 60vh; margin: 14px auto 0; }
-.krop svg { display: block; width: 100%; height: 100%; }
-.kropForm { fill: #cdd4d0; stroke: #b4bdb8; stroke-width: 1; stroke-linejoin: round; }
-.kropLinjer { fill: none; stroke: #f4f5f3; stroke-width: 1.2; stroke-linecap: round; opacity: 0.8; }
+.krop { position: relative; width: min(450px, 80vw, 54vh); min-width: 300px; margin: 14px auto 0; }
+.krop svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.kropToneTop { stop-color: #c6d0cb; }
+.kropToneBund { stop-color: #d9e0dc; }
+.kropLinjer { fill: none; stroke: var(--bg); stroke-width: 1.1; stroke-linecap: round; opacity: 0.75; }
+.kropRyg { fill: var(--bg); opacity: 0.75; }
 .kropPunkt { cursor: pointer; }
-.kropPunkt circle { fill: var(--accent-svag); stroke: var(--accent); stroke-width: 2; }
-.kropPunkt .streg { stroke: var(--kant); stroke-width: 1; }
-.kropPunkt.over circle { fill: var(--accent); }
+.kropPunkt circle { transition: fill 0.12s, fill-opacity 0.12s; }
+.kropPunkt .glorie { fill: var(--accent); fill-opacity: 0.14; }
+.kropPunkt .prik { fill: var(--accent); stroke: var(--flade); stroke-width: 1.8; }
+.kropPunkt .streg { stroke: #aab8b2; stroke-width: 0.9; }
+.kropPunkt.over .glorie { fill-opacity: 0.34; }
 .kropPunkt.over .streg { stroke: var(--accent); }
 .kropPunkt.uden { cursor: default; }
-.kropPunkt.uden circle { fill: var(--flade); stroke: var(--kant); }
+.kropPunkt.uden .glorie { fill: none; }
+.kropPunkt.uden .prik { fill: var(--flade); stroke: var(--kant); }
 .kropEtiket {
   position: absolute;
   transform: translateY(-50%);
