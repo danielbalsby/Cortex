@@ -1,5 +1,5 @@
 import { RH_MONOARTRIT } from "./faelles";
-import type { Region } from "./typer";
+import type { Betingelse, Region } from "./typer";
 
 // ANKEL
 //
@@ -14,6 +14,49 @@ import type { Region } from "./typer";
 // sider i Lægehåndbogen, som alle er læst den dag. Region Hovedstaden har ingen
 // forløbsbeskrivelse for akutte ankelskader hos voksne (kun "Smertefuld fod",
 // som handler om børn og unge, 2022). Kun du sætter status: "GODKENDT".
+
+// Forslag til diagnose og plan (2026-12-23, UDKAST): foreneligHvis, forslagVed, foreslaaHvis og medmindre.
+// De alvorlige diagnoser foreslås ved de samme fund, som fremhæver de røde flag, du har godkendt
+// (test i lib/forslag-ankel.test.ts). Kriterier, som felterne ikke kan afgøre ("normal røntgen",
+// "over 3 måneder", "usikker diagnose"), foreslås aldrig automatisk; punkterne vises med kriterierne.
+
+// Som flag-straks: akut vej straks, så intet andet end stabilisering foreslås ved siden af.
+const STRAKS: Betingelse[][] = [[{ felt: "inspektion", er: "fejlstilling" }], [{ felt: "neurovaskulaer", er: "paavirket" }]];
+
+// Som flag-fraktur (Ottawa for ankel og fod).
+const OTTAWA: Betingelse[][] = [
+  [{ felt: "knogleoemhed", er: "lat-malleol" }],
+  [{ felt: "knogleoemhed", er: "med-malleol" }],
+  [{ felt: "knogleoemhed", er: "naviculare" }],
+  [{ felt: "knogleoemhed", er: "mt5" }],
+  [
+    { felt: "skridt-straks", er: "nej" },
+    { felt: "skridt-nu", er: "nej" }
+  ]
+];
+
+// Vurdering samme dag (Lægehåndbogen, Ankelsmerter 2026): frakturmistanke inkl. fald på hælen, akillesseneruptur,
+// Maisonneuve, og syndesmoseskade med udtalte belastningsproblemer ("4 skridt nu: Kan ikke") eller medial skade.
+const SAMME_DAG: Betingelse[][] = [
+  ...OTTAWA,
+  [{ felt: "mekanisme", er: "hael" }],
+  [{ felt: "mekanisme", er: "smaeld" }],
+  [{ felt: "akilles", er: "positiv" }],
+  [{ felt: "fibula", er: "oem" }],
+  [{ felt: "syndesmose", er: "oem" }, { felt: "skridt-nu", er: "nej" }],
+  [{ felt: "syndesmose", er: "oem" }, { felt: "haevelse", er: "medial" }],
+  [{ felt: "mekanisme", er: "udadrotation" }, { felt: "skridt-nu", er: "nej" }],
+  [{ felt: "mekanisme", er: "udadrotation" }, { felt: "haevelse", er: "medial" }]
+];
+
+// Gener i flere måneder efter et traume (mulig bruskskade).
+const MAANEDER_EFTER_TRAUME: Betingelse[][] = [
+  [{ felt: "mekanisme", er: "inversion" }, { felt: "varighed", er: "maaneder" }],
+  [{ felt: "mekanisme", er: "udadrotation" }, { felt: "varighed", er: "maaneder" }],
+  [{ felt: "mekanisme", er: "hael" }, { felt: "varighed", er: "maaneder" }]
+];
+
+const EFTER_AKUT_FASE: Betingelse[][] = [[{ felt: "varighed", er: "uger" }], [{ felt: "varighed", er: "maaneder" }]];
 
 export const ankel: Region = {
   id: "ankel",
@@ -251,7 +294,7 @@ export const ankel: Region = {
       titel: "Ankelsmerter (symptomer og tegn)",
       aar: 2026,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/ortopaedi/symptomer-og-tegn/ankelsmerter/",
-      sidstTjekket: "2026-12-11"
+      sidstTjekket: "2026-12-23"
     },
     {
       id: "lh-ankelskade-akut",
@@ -260,7 +303,7 @@ export const ankel: Region = {
       titel: "Ankelskade, akut",
       aar: 2025,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/ortopaedi/tilstande-og-sygdomme/laeg-ankel-og-fod/ankelskade-akut/",
-      sidstTjekket: "2026-11-24"
+      sidstTjekket: "2026-12-23"
     },
     {
       id: "lh-ankelfraktur",
@@ -269,7 +312,7 @@ export const ankel: Region = {
       titel: "Ankel, frakturer",
       aar: 2026,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/ortopaedi/tilstande-og-sygdomme/knoglebrud/ankel/",
-      sidstTjekket: "2026-11-14"
+      sidstTjekket: "2026-12-21"
     },
     {
       id: "lh-akillesseneruptur",
@@ -278,7 +321,7 @@ export const ankel: Region = {
       titel: "Akillesseneruptur",
       aar: 2025,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/ortopaedi/tilstande-og-sygdomme/laeg-ankel-og-fod/akillesseneruptur/",
-      sidstTjekket: "2026-11-14"
+      sidstTjekket: "2026-12-23"
     },
     {
       id: "lh-ankel-ustabil",
@@ -287,7 +330,7 @@ export const ankel: Region = {
       titel: "Kronisk lateral ankelinstabilitet",
       aar: 2025,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/ortopaedi/tilstande-og-sygdomme/laeg-ankel-og-fod/ankel-ustabil/",
-      sidstTjekket: "2026-11-24"
+      sidstTjekket: "2026-12-09"
     },
     {
       id: "lh-ankel-brusk",
@@ -296,7 +339,7 @@ export const ankel: Region = {
       titel: "Ankel, bruskskader",
       aar: 2024,
       url: "https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/ortopaedi/tilstande-og-sygdomme/laeg-ankel-og-fod/ankel-bruskskader/",
-      sidstTjekket: "2026-11-14"
+      sidstTjekket: "2026-11-26"
     },
     RH_MONOARTRIT,
     // Likelihood ratio til rangering (læst 2026-11-28). Ikke-dansk; ikke fra almen praksis.
@@ -426,6 +469,21 @@ export const ankel: Region = {
         "Ny undersøgelse efter 3–5 dage giver mere korrekt vurdering"
       ],
       notat: "Foreneligt med lateral ankeldistorsion.",
+      // Først når Ottawa er besvaret negativt: ingen knogleømhed, og kunne gå straks eller nu.
+      foreneligHvis: [
+        [
+          { felt: "mekanisme", er: "inversion" },
+          { felt: "ledbaand", er: "oem" },
+          { felt: "knogleoemhed", er: "ingen" },
+          { felt: "skridt-straks", er: "ja" }
+        ],
+        [
+          { felt: "mekanisme", er: "inversion" },
+          { felt: "ledbaand", er: "oem" },
+          { felt: "knogleoemhed", er: "ingen" },
+          { felt: "skridt-nu", er: "ja" }
+        ]
+      ],
       kilder: ["lh-ankelsmerter", "lh-ankelskade-akut"],
       // Likelihood ratio (læst 2026-11-28, Netterström-Wedin 2022, puljet bivariat metaanalyse). Ligamentpalpation har kun spændvidder (sens. 95–100 %, spec. 0–32 %) og ingen LR.
       fund: [
@@ -449,6 +507,7 @@ export const ankel: Region = {
         "Frakturer er hyppigere hos ældre; nogle kan ligne en distorsion og være svære at se på første røntgen"
       ],
       notat: "Fraktur mistænkes.",
+      foreneligHvis: [...OTTAWA, [{ felt: "mekanisme", er: "hael" }], [{ felt: "inspektion", er: "fejlstilling" }]],
       kilder: ["lh-ankelsmerter", "lh-ankelfraktur", "lh-ankelskade-akut"],
       status: "UDKAST"
     },
@@ -461,6 +520,11 @@ export const ankel: Region = {
         "Maisonneuve: proksimal fibulafraktur og skade på syndesmosen"
       ],
       notat: "Syndesmoseskade mistænkes.",
+      foreneligHvis: [
+        [{ felt: "syndesmose", er: "oem" }],
+        [{ felt: "fibula", er: "oem" }],
+        [{ felt: "mekanisme", er: "udadrotation" }]
+      ],
       kilder: ["lh-ankelsmerter", "lh-ankelskade-akut"],
       status: "UDKAST"
     },
@@ -472,6 +536,7 @@ export const ankel: Region = {
         "Isolerede mediale ligamentskader er sjældne (1–2 % af ligamentskaderne i anklen)"
       ],
       notat: "Medial ligamentskade overvejes.",
+      foreneligHvis: [[{ felt: "mekanisme", er: "udadrotation" }, { felt: "haevelse", er: "medial" }]],
       kilder: ["lh-ankelskade-akut"],
       status: "UDKAST"
     },
@@ -484,6 +549,7 @@ export const ankel: Region = {
         "Aktiv plantarfleksion kan være mulig liggende uden modstand trods ruptur"
       ],
       notat: "Akillesseneruptur mistænkes.",
+      foreneligHvis: [[{ felt: "mekanisme", er: "smaeld" }], [{ felt: "akilles", er: "positiv" }]],
       kilder: ["lh-akillesseneruptur", "lh-ankelsmerter"],
       status: "UDKAST"
     },
@@ -507,6 +573,7 @@ export const ankel: Region = {
         "Tidlige røntgenoptagelser kan være normale"
       ],
       notat: "Stressfraktur mistænkes.",
+      foreneligHvis: [[{ felt: "mekanisme", er: "overbelastning" }]],
       kilder: ["lh-ankelsmerter"],
       status: "UDKAST"
     },
@@ -518,6 +585,7 @@ export const ankel: Region = {
         "Røntgen viser ofte et lille knoglefragment; ellers MR ved fortsat mistanke"
       ],
       notat: "Osteokondral skade overvejes.",
+      foreneligHvis: MAANEDER_EFTER_TRAUME,
       kilder: ["lh-ankel-brusk", "lh-ankelsmerter"],
       status: "UDKAST"
     },
@@ -531,6 +599,7 @@ export const ankel: Region = {
         "Funktionel (proprioceptiv): negativ løshedsundersøgelse"
       ],
       notat: "Foreneligt med kronisk lateral ankelinstabilitet.",
+      foreneligHvis: [[{ felt: "tidligere", er: "giveway" }]],
       kilder: ["lh-ankel-ustabil"],
       status: "UDKAST"
     },
@@ -542,6 +611,7 @@ export const ankel: Region = {
         "Region Hovedstaden: hyppige differentialdiagnoser er urinsyregigt, pyrofosfatartrit, reaktiv artrit og sarkoidose (ofte ankelled og erythema nodosum)"
       ],
       notat: "Akut artrit overvejes.",
+      foreneligHvis: [[{ felt: "inspektion", er: "roedme" }], [{ felt: "inspektion", er: "varme" }], [{ felt: "feber", er: "ja" }]],
       kilder: ["lh-ankelsmerter", "rh-monoartrit"],
       status: "UDKAST"
     },
@@ -551,6 +621,7 @@ export const ankel: Region = {
       navn: "Ikke-artikulær hævelse (erysipelas, dyb venetrombose, senelidelse)",
       kendetegn: ["Region Hovedstaden: de vigtigste ikke-artikulære differentialdiagnoser til akut monoartrit er erysipelas, dyb venetrombose og senelidelser"],
       notat: "Ikke-artikulær årsag (erysipelas, dyb venetrombose, senelidelse) overvejes.",
+      foreneligHvis: [[{ felt: "inspektion", er: "roedme" }], [{ felt: "inspektion", er: "varme" }]],
       kilder: ["rh-monoartrit"],
       status: "UDKAST"
     }
@@ -561,6 +632,10 @@ export const ankel: Region = {
       id: "beh-initial",
       tekst:
         "Første smertefulde fase: ro, aflastning, beskyttelse og elevation. RICE kan anvendes: kulde 10–15 minutter ad gangen med klæde mellem hud og kuldepakning, elastisk bind ved hævelse (må ikke kompromittere cirkulation eller følesans), elevation over hjertehøjde. Paracetamol efter behov. RICE må ikke forsinke akut henvisning.",
+      gaelderFor: ["diff-distorsion", "diff-fraktur", "diff-syndesmose", "diff-medial", "diff-akilles", "diff-sene"],
+      forslagVed: ["diff-distorsion", "diff-syndesmose", "diff-medial"],
+      // Kulde og kompression: tilbageholdenhed ved nedsat følesans eller cirkulation (Lægehåndbogen, Ankelsmerter 2026).
+      medmindre: [...STRAKS, ...SAMME_DAG, ...EFTER_AKUT_FASE, [{ felt: "disposition", er: "foelesans" }]],
       notat: "Rådgivet om ro, aflastning, elevation og kulde. Paracetamol efter behov.",
       kilder: ["lh-ankelsmerter"],
       status: "UDKAST"
@@ -570,6 +645,8 @@ export const ankel: Region = {
       tekst:
         "Ved mistanke om fraktur eller ustabil skade: aflast og immobiliser indtil akut vurdering; undgå unødig belastning, indtil røntgen og behandlingsplan foreligger.",
       gaelderFor: ["diff-fraktur", "diff-syndesmose"],
+      forslagVed: ["diff-fraktur", "diff-syndesmose"],
+      foreslaaHvis: [...STRAKS, ...SAMME_DAG],
       notat: "Aflastet og immobiliseret indtil akut vurdering.",
       kilder: ["lh-ankelsmerter", "lh-ankelfraktur"],
       status: "UDKAST"
@@ -578,6 +655,7 @@ export const ankel: Region = {
       id: "beh-akilles-skinne",
       tekst: "Ved mistanke om akillesseneruptur: anklen plantarflekteret i egnet skinne; undgå dorsalfleksion og belastning indtil vurderingen.",
       gaelderFor: ["diff-akilles"],
+      forslagVed: ["diff-akilles"],
       notat: "Anklen plantarflekteret i skinne indtil vurdering.",
       kilder: ["lh-ankelsmerter"],
       status: "UDKAST"
@@ -587,6 +665,8 @@ export const ankel: Region = {
       tekst:
         "Ukompliceret lateral distorsion: behovet for ro er størst de første 1–2 døgn; derefter gradvis beskyttet belastning og bevægelse. Ved svær distorsion kan kortvarig immobilisering være nødvendig, typisk op til 10 dage. En stabiliserende ankelortose begrænser ny inversion; et elastisk bind giver ikke samme beskyttelse. Rutinemæssig tidlig henvisning til fysioterapeut anbefales ikke.",
       gaelderFor: ["diff-distorsion"],
+      forslagVed: ["diff-distorsion"],
+      medmindre: [...STRAKS, ...SAMME_DAG, ...EFTER_AKUT_FASE],
       notat: "Gradvis beskyttet belastning og bevægelse. Stabiliserende ankelortose.",
       kilder: ["lh-ankelsmerter"],
       status: "UDKAST"
@@ -610,6 +690,9 @@ export const ankel: Region = {
       tekst:
         "Efter den akutte fase: mobilisering, ankeløvelser og proprioceptiv træning. Tape eller ortose anbefales i 6–12 måneder efter akut ankelskade som sekundær profylakse. Ultralydsbehandling anbefales ikke.",
       gaelderFor: ["diff-distorsion", "diff-instabilitet"],
+      forslagVed: ["diff-distorsion"],
+      foreslaaHvis: EFTER_AKUT_FASE,
+      medmindre: [...STRAKS, ...SAMME_DAG],
       notat: "Instrueret i ankeløvelser og balancetræning. Tape eller ortose ved sport i 6–12 måneder.",
       kilder: ["lh-ankelskade-akut"],
       status: "UDKAST"
@@ -628,6 +711,7 @@ export const ankel: Region = {
       tekst:
         "Overbelastning: den udløsende aktivitet standses eller reduceres. Ved mistanke om stressfraktur aflastes, og diagnosen afklares, før belastningen øges. Smerter efter overbelastning skal ikke automatisk behandles som en forstuvning.",
       gaelderFor: ["diff-stressfraktur", "diff-sene"],
+      forslagVed: ["diff-stressfraktur"],
       notat: "Udløsende aktivitet reduceret; aflastning indtil afklaring.",
       kilder: ["lh-ankelsmerter"],
       status: "UDKAST"
@@ -636,6 +720,7 @@ export const ankel: Region = {
       id: "beh-brusk",
       tekst: "Mistanke om bruskskade: undgå kraftig belastning, indtil diagnosen er afklaret.",
       gaelderFor: ["diff-brusk"],
+      forslagVed: ["diff-brusk"],
       notat: "Rådgivet om at undgå kraftig belastning indtil afklaring.",
       kilder: ["lh-ankel-brusk"],
       status: "UDKAST"
@@ -669,6 +754,9 @@ export const ankel: Region = {
       hast: "elektiv",
       gyldighed: "national",
       gaelderFor: ["diff-instabilitet"],
+      forslagVed: ["diff-instabilitet"],
+      foreslaaHvis: [[{ felt: "tidligere", er: "giveway" }]],
+      medmindre: [...STRAKS, ...SAMME_DAG],
       notat: "Henvist til fysioterapi mhp. struktureret genoptræning af anklen.",
       kilder: ["lh-ankel-ustabil"],
       status: "UDKAST"
@@ -680,6 +768,8 @@ export const ankel: Region = {
         "Åben skade med mistanke om dyb skade, fejlstilling med truet hud, kredsløbs- eller nervepåvirkning, mistanke om kompartmentsyndrom.",
       hast: "akut",
       gyldighed: "national",
+      forslagVed: ["diff-distorsion", "diff-fraktur", "diff-syndesmose", "diff-medial", "diff-akilles"],
+      foreslaaHvis: STRAKS,
       notat: "Henvist straks til akut vurdering.",
       kilder: ["lh-ankelsmerter", "lh-ankelfraktur"],
       status: "UDKAST"
@@ -691,8 +781,24 @@ export const ankel: Region = {
         "Mistanke om akut fraktur (Ottawa-reglerne eller anden klinisk mistanke), luksation, akillesseneruptur eller ledinfektion; mistanke om Maisonneuve-skade eller syndesmoseskade med udtalte belastningsproblemer eller samtidig medial skade.",
       hast: "akut",
       gyldighed: "national",
+      forslagVed: ["diff-distorsion", "diff-fraktur", "diff-syndesmose", "diff-medial", "diff-akilles"],
+      foreslaaHvis: SAMME_DAG,
+      medmindre: STRAKS,
       notat: "Henvist samme dag til akut vurdering.",
       kilder: ["lh-ankelsmerter", "lh-ankelfraktur", "lh-akillesseneruptur"],
+      status: "UDKAST"
+    },
+    {
+      id: "hen-roentgen",
+      til: "Røntgen (stressfraktur eller bruskskade)",
+      kriterier:
+        "Mistanke om stressfraktur: røntgen er første undersøgelse, men tidlige optagelser kan være normale; ved mistanke om stressfraktur i os naviculare bør afklaringen ikke udskydes til et senere kontrolrøntgen. Mistanke om bruskskade: røntgen er første valg; MR ved negativ røntgen og fortsat klinisk mistanke.",
+      gyldighed: "national",
+      forslagVed: ["diff-stressfraktur", "diff-brusk"],
+      foreslaaHvis: [[{ felt: "mekanisme", er: "overbelastning" }], ...MAANEDER_EFTER_TRAUME],
+      medmindre: STRAKS,
+      notat: "Henvist til røntgen.",
+      kilder: ["lh-ankelsmerter", "lh-ankel-brusk"],
       status: "UDKAST"
     },
     {
@@ -702,6 +808,7 @@ export const ankel: Region = {
         "Fortsat mistanke om syndesmoseskade, seneluksation eller stressfraktur trods normal røntgen. Aflast og beskyt skaden imens. CT eller MR kan være relevant ved fortsat mistanke om strukturel skade.",
       hast: "subakut",
       gyldighed: "national",
+      gaelderFor: ["diff-syndesmose", "diff-sene", "diff-stressfraktur"],
       notat: "Henvist til hurtig videre vurdering trods normal røntgen.",
       kilder: ["lh-ankelsmerter"],
       status: "UDKAST"
@@ -713,6 +820,7 @@ export const ankel: Region = {
         "Ankelskade, hvor patienten ikke er symptomfri efter 3 måneder (revurder om fraktur er overset), eller længerevarende ankelsmerter uden sikker årsag. Røntgen bør gentages efter 1 måned, hvis der fortsat er smerter ved almindelig gang.",
       hast: "elektiv",
       gyldighed: "national",
+      gaelderFor: ["diff-distorsion", "diff-brusk"],
       notat: "Henvist til ortopædkirurg pga. vedvarende gener efter ankelskade.",
       kilder: ["lh-ankelskade-akut", "lh-ankel-brusk"],
       status: "UDKAST"
@@ -723,6 +831,7 @@ export const ankel: Region = {
       kriterier: "Klinisk mistanke om bruskskade og knogleavulsion, eller røntgenfund med mistanke om osteokondral fraktur.",
       hast: "elektiv",
       gyldighed: "national",
+      gaelderFor: ["diff-brusk"],
       notat: "Henvist til ortopædkirurg mhp. osteokondral skade.",
       kilder: ["lh-ankel-brusk"],
       status: "UDKAST"
@@ -734,6 +843,7 @@ export const ankel: Region = {
         "Manglende bedring efter målrettet konservativ behandling; klinisk eller radiologisk påvist mekanisk løshed; ledsagende deformitet, bruskskade eller seneskade.",
       hast: "elektiv",
       gyldighed: "national",
+      gaelderFor: ["diff-instabilitet"],
       notat: "Henvist til ortopædkirurg mhp. kronisk ankelinstabilitet.",
       kilder: ["lh-ankel-ustabil"],
       status: "UDKAST"
@@ -744,7 +854,23 @@ export const ankel: Region = {
       kriterier: "Mistanke om septisk artrit.",
       hast: "akut",
       gyldighed: "Region Hovedstaden",
+      forslagVed: ["diff-artrit"],
+      foreslaaHvis: [
+        [{ felt: "feber", er: "ja" }],
+        [{ felt: "inspektion", er: "varme" }, { felt: "inspektion", er: "roedme" }, { felt: "haevelse", er: "udtalt" }]
+      ],
       notat: "Henvist akut til CVI mhp. septisk artrit.",
+      kilder: ["rh-monoartrit"],
+      status: "UDKAST"
+    },
+    {
+      id: "hen-reumatolog",
+      til: "Reumatologisk hotline / praktiserende reumatolog",
+      kriterier:
+        "Akut monoartrit uden mistanke om septisk artrit: ved betydelige smerter og/eller funktionsbegrænsning kan patienten konfereres med reumatologisk hotline mhp. akut eller subakut vurdering, ledpunktur og krystalmikroskopi. Både praktiserende speciallæger i reumatologi og reumatologiske afdelinger varetager udredning og behandling.",
+      gyldighed: "Region Hovedstaden",
+      gaelderFor: ["diff-artrit"],
+      notat: "Konfereret med reumatolog.",
       kilder: ["rh-monoartrit"],
       status: "UDKAST"
     }

@@ -2,6 +2,26 @@
 
 Status 2026-11-17. Du har besluttet at starte fase 3 (forslag) før dit testresultat fra `docs/ux-review/test-frase-mod-cortex.md`; testen er stadig relevant for notatdelen. Halten hos børn og alloplastik står fortsat kun på listen (`review/MANGLER.md`). Vercel-henvisningerne er ikke rørt.
 
+## Ankel: forslag til diagnose og plan (2026-12-23, UDKAST)
+
+| Valgt diagnose | Foreslås med ét tryk (A) |
+|---|---|
+| Lateral distorsion | timer/dage: ro, elevation, kulde, paracetamol, gradvis belastning og ortose · uger/måneder: ankeløvelser og balancetræning |
+| Fraktur | aflastning/immobilisering og røntgen eller akutmodtagelse samme dag |
+| Syndesmose- eller medial skade | samme dag ved øm proksimal fibula, manglende gang nu eller medial hævelse; ellers ro og elevation |
+| Akillesseneruptur | skinne i plantarfleksion og samme dag |
+| Stressfraktur, bruskskade | aflastning og røntgen |
+| Kronisk instabilitet | fysioterapi |
+| Akut artrit | akut indlæggelse ved feber, eller når leddet er både rødt, varmt og udtalt hævet |
+| Fejlstilling eller påvirket kredsløb/følesans (traumediagnoserne) | akut vurdering straks |
+
+**Mine fortolkninger, som du bør se på:**
+- NSAID foreslås ikke ved distorsion. Lægehåndbogens to sider er uenige (2025: NSAID evt. med paracetamol; 2026: kun paracetamol). Forslaget følger den nyeste; NSAID-punktet vises med konflikten.
+- Kontrol efter 3–5 dage foreslås ikke rutinemæssigt, fordi kilden knytter den til usikker diagnose. Punktet står på listen.
+- "4 skridt nu: Kan ikke" er brugt som "udtalte belastningsproblemer", og medial hævelse som "samtidig medial skade".
+- Bruskskade foreslås ved gener i måneder efter traume. Kilden angiver ingen tidsgrænse, og aflåsning kan ikke registreres.
+- Overbelastning foreslår kun stressfraktur. Akillestendinopati findes slet ikke i ankel-indholdet.
+
 ## Lænderyg: forslag til diagnose og plan (2026-12-23, UDKAST)
 
 | Valgt diagnose | Foreslås med ét tryk (A) |

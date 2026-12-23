@@ -294,7 +294,7 @@
 - lh-ac-artrose: Lægehåndbogen 2026, Acromioclaviculærleddet, artrose, tjekket 2026-11-14
 - rh-rotatorcuff: Region Hovedstaden 2025, Forløbsbeskrivelse: Rotatorcuff lidelser, tjekket 2026-11-14
 - rh-skulder-billed: Region Hovedstaden 2024, Forløbsbeskrivelse: Skulder, billeddiagnostik af, tjekket 2026-11-14
-- rh-monoartrit: Region Hovedstaden 2025, Forløbsbeskrivelse: Akut monoartritis, tjekket 2026-11-14
+- rh-monoartrit: Region Hovedstaden 2025, Forløbsbeskrivelse: Akut monoartritis, tjekket 2026-12-23
 - zhao-2024-skulder: BMC Musculoskelet Disord 2024, Zhao Q m.fl. Evidence-based approach to the shoulder examination for subacromial bursitis and rotator cuff tears: a systematic review and meta-analysis (fuld tekst læst, tabel 2 og 3), tjekket 2026-11-24 (ikke-dansk)
 - hermans-2013-cuff: JAMA (Rational Clinical Examination) 2013, Hermans J m.fl. Does this patient with shoulder pain have rotator cuff disease? (kun resumé læst), tjekket 2026-11-24 (ikke-dansk)
 - luime-2004-instabilitet: JAMA (Rational Clinical Examination) 2004, Luime JJ m.fl. Does this patient have an instability of the shoulder or a labrum lesion? (kun resumé læst), tjekket 2026-11-24 (ikke-dansk)
