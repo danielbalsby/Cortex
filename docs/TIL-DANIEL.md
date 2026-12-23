@@ -10,6 +10,7 @@ Status 2026-11-17. Du har besluttet at starte fase 3 (forslag) før dit testresu
 | Fraktur | aflastning/immobilisering og røntgen eller akutmodtagelse samme dag |
 | Syndesmose- eller medial skade | samme dag ved øm proksimal fibula, manglende gang nu eller medial hævelse; ellers ro og elevation |
 | Akillesseneruptur | skinne i plantarfleksion og samme dag |
+| Akillestendinopati | reduceret belastning, excentrisk træning i 3 måneder og hælindlæg; ved smæld i læggen kun samme dag |
 | Stressfraktur, bruskskade | aflastning og røntgen |
 | Kronisk instabilitet | fysioterapi |
 | Akut artrit | akut indlæggelse ved feber, eller når leddet er både rødt, varmt og udtalt hævet |
@@ -20,7 +21,8 @@ Status 2026-11-17. Du har besluttet at starte fase 3 (forslag) før dit testresu
 - Kontrol efter 3–5 dage foreslås ikke rutinemæssigt, fordi kilden knytter den til usikker diagnose. Punktet står på listen.
 - "4 skridt nu: Kan ikke" er brugt som "udtalte belastningsproblemer", og medial hævelse som "samtidig medial skade".
 - Bruskskade foreslås ved gener i måneder efter traume. Kilden angiver ingen tidsgrænse, og aflåsning kan ikke registreres.
-- Overbelastning foreslår kun stressfraktur. Akillestendinopati findes slet ikke i ankel-indholdet.
+- Overbelastning alene foreslår kun stressfraktur. Akillestendinopati foreslås, når akillessenen er registreret som øm eller fortykket (nyt tredje valg i feltet Akillessene).
+- Lægehåndbogens to sider er uenige om akillestendinopati (træning eller aflastning til symptomfrihed; hælindlæg i måneder eller uger). Forslaget følger den nyeste (2026); konflikten står på punktet. NSAID er ikke med i notatsætningen.
 
 ## Lænderyg: forslag til diagnose og plan (2026-12-23, UDKAST)
 

@@ -70,6 +70,7 @@
 - **Akillessene** (akilles, enkelt)
   - Intakt, Thompson neg. → "Akillessenen uden defekt; negativ Simmonds-Thompson-test."
   - Thompson +/defekt → "Positiv Simmonds-Thompson-test eller palpabel defekt i akillessenen."
+  - Øm/fortykket, Thompson neg. → "Akillessenen øm eller fortykket, uden defekt; negativ Simmonds-Thompson-test."
 - **Supplerende** (objektivt-tekst, tekst)
 
 ## Røde flag
@@ -134,6 +135,13 @@
   - Kan ikke stå på tæer; positiv Thompsons test; ofte palpabel defekt
   - Aktiv plantarfleksion kan være mulig liggende uden modstand trods ruptur
   - V: "Akillesseneruptur mistænkes."
+- **Akillestendinopati** (diff-akillestendinopati) [UDKAST] kilder: lh-akillestendinose, lh-tendinopatier-ankel
+  - Smerter og hævelse bag hælen og op over senen ved gang eller løb
+  - Smerter ved start af aktivitet, som aftager undervejs og forværres efterfølgende; morgenstivhed
+  - Senen øm og evt. fortykket, især ved fæstet på calcaneus; smerter ved isometrisk plantarfleksion (stå på tæer)
+  - Udløsende årsag: ændret træning, uvant belastning eller fodtøj
+  - Differentialdiagnose: akillesseneruptur
+  - V: "Foreneligt med akillestendinopati."
 - **Anden seneskade / peroneusluksation** (diff-sene) [UDKAST] kilder: lh-ankelsmerter, lh-ankelskade-akut
   - Smerter og hævelse langs en sene
   - Smerter bag laterale malleol med klik eller sene, der springer frem over malleolen: peroneal seneluksation
@@ -196,6 +204,11 @@
   - Overbelastning: den udløsende aktivitet standses eller reduceres. Ved mistanke om stressfraktur aflastes, og diagnosen afklares, før belastningen øges. Smerter efter overbelastning skal ikke automatisk behandles som en forstuvning.
   - Gælder: diff-stressfraktur, diff-sene
   - P: "Udløsende aktivitet reduceret; aflastning indtil afklaring."
+- **beh-akillestendinopati** [UDKAST] kilder: lh-akillestendinose, lh-tendinopatier-ankel
+  - Konflikt: "Akillestendinose" (2026): excentrisk træning og reduceret aktivitet er basisbehandlingen, og hælindlæg bruges, til smerterne er væsentligt bedre, hvilket kan tage 3–12 måneder. "Tendinopatier, ankel og læg" (2025): aflastning til symptomfrihed, og hælindlæg i nogle uger. Teksten her følger den nyeste side.
+  - Akillestendinopati: reduceret aktivitet kombineret med excentrisk træning er basisbehandlingen; ofte er 3 måneders træningsprogram nødvendigt, med gradvis øget belastning. Skoindlæg på 0,5–2 cm under hælen. NSAID ved behov, fx ibuprofen 400 mg × 3 dagligt, evt. som gel. Glukokortikoidinjektion: dokumentation for effekt mangler, og intratendinøs injektion er associeret med seneruptur.
+  - Gælder: diff-akillestendinopati
+  - P: "Rådgivet om reduceret belastning og excentrisk træning i 3 måneder. Hælindlæg."
 - **beh-brusk** [UDKAST] kilder: lh-ankel-brusk
   - Mistanke om bruskskade: undgå kraftig belastning, indtil diagnosen er afklaret.
   - Gælder: diff-brusk
@@ -211,8 +224,8 @@
 
 ## Henvisning
 
-- **Fysioterapi** (hen-fys, elektiv, national) [UDKAST] kilder: lh-ankel-ustabil
-  - Kronisk lateral ankelinstabilitet: struktureret genoptræningsforløb med balance- og proprioceptionsøvelser, styrketræning af peronealmuskulaturen og neuromuskulær kontrol- og reaktionstræning. Kirurgi først ved persisterende instabilitet trods 3–6 måneders struktureret fysioterapi.
+- **Fysioterapi** (hen-fys, elektiv, national) [UDKAST] kilder: lh-ankel-ustabil, lh-tendinopatier-ankel
+  - Kronisk lateral ankelinstabilitet: struktureret genoptræningsforløb med balance- og proprioceptionsøvelser, styrketræning af peronealmuskulaturen og neuromuskulær kontrol- og reaktionstræning. Kirurgi først ved persisterende instabilitet trods 3–6 måneders struktureret fysioterapi. Akillestendinopati: tilpasset øvelsesprogram.
   - P: "Henvist til fysioterapi mhp. struktureret genoptræning af anklen."
 - **Akut vurdering / indlæggelse straks** (hen-straks, akut, national) [UDKAST] kilder: lh-ankelsmerter, lh-ankelfraktur
   - Åben skade med mistanke om dyb skade, fejlstilling med truet hud, kredsløbs- eller nervepåvirkning, mistanke om kompartmentsyndrom.
@@ -235,6 +248,9 @@
 - **Ortopædkirurg (instabilitet)** (hen-instabilitet, elektiv, national) [UDKAST] kilder: lh-ankel-ustabil
   - Manglende bedring efter målrettet konservativ behandling; klinisk eller radiologisk påvist mekanisk løshed; ledsagende deformitet, bruskskade eller seneskade.
   - P: "Henvist til ortopædkirurg mhp. kronisk ankelinstabilitet."
+- **Idrætsklinik eller ortopædkirurgisk afdeling (akillestendinopati)** (hen-tendinopati, elektiv, national) [UDKAST] kilder: lh-tendinopatier-ankel, lh-akillestendinose
+  - Symptomer i mere end 3 måneder: idrætsklinik eller ortopædkirurgisk afdeling med idrætstraumatologisk sektor. Vedvarende gener og manglende effekt af excentriske øvelser: højvolumeninjektion (HVI) eller operation kan undtagelsesvist være aktuel.
+  - P: "Henvist pga. akillestendinopati uden tilstrækkelig effekt af træning."
 - **Akut indlæggelse (ortopædkirurgi via CVI)** (hen-septisk, akut, Region Hovedstaden) [UDKAST] kilder: rh-monoartrit
   - Mistanke om septisk artrit.
   - P: "Henvist akut til CVI mhp. septisk artrit."
@@ -248,6 +264,8 @@
 - lh-ankelskade-akut: Lægehåndbogen 2025, Ankelskade, akut, tjekket 2026-12-23
 - lh-ankelfraktur: Lægehåndbogen 2026, Ankel, frakturer, tjekket 2026-12-21
 - lh-akillesseneruptur: Lægehåndbogen 2025, Akillesseneruptur, tjekket 2026-12-23
+- lh-akillestendinose: Lægehåndbogen 2026, Akillestendinose, tjekket 2026-12-23
+- lh-tendinopatier-ankel: Lægehåndbogen 2025, Tendinopatier, ankel og læg, tjekket 2026-12-23
 - lh-ankel-ustabil: Lægehåndbogen 2025, Kronisk lateral ankelinstabilitet, tjekket 2026-12-09
 - lh-ankel-brusk: Lægehåndbogen 2024, Ankel, bruskskader, tjekket 2026-11-26
 - rh-monoartrit: Region Hovedstaden 2025, Forløbsbeskrivelse: Akut monoartritis, tjekket 2026-12-23
