@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 
+import { INDHOLD } from "../indhold";
 import { hals } from "../indhold/hals";
 import { knae } from "../indhold/knae";
 import { bygNotat } from "./notat";
-import { naboFelt, skiftFlere, udfyldNormale, vaelgMedTal } from "./tastatur";
+import { naboFelt, naesteValgfelt, skiftFlere, synligeFelter, udfyldNormale, vaelgMedTal } from "./tastatur";
 
 describe("vaelgMedTal (knæ)", () => {
   it("vælger med tal og rykker frem", () => {
@@ -99,5 +100,46 @@ describe("flervalg med et udelukkende valg (hals: hoste/snue, alarm, tonsiller)"
     expect(bygNotat(hals, { tonsiller: ["haevede", "belaegninger", "roede"] })).toBe(
       "O: Røde tonsiller. Tonsilbelægninger. Hævede tonsiller."
     );
+  });
+});
+
+describe("Ingen røde/gule flag (lænderyg)", () => {
+  it("tast 1 vælger 'Ingen røde flag' og rydder positive valg; et positivt valg rydder 'Ingen'", async () => {
+    const { ryg } = await import("../indhold/ryg");
+    const ingen = vaelgMedTal(ryg, { roedeflag: ["kraeft", "feber"] }, "roedeflag", 1);
+    expect(ingen.svar).toEqual({ roedeflag: ["ingen"] });
+    const kraeft = vaelgMedTal(ryg, ingen.svar, "roedeflag", 2);
+    expect(kraeft.svar).toEqual({ roedeflag: ["kraeft"] });
+    expect(vaelgMedTal(ryg, { roedeflag: ["ingen"] }, "roedeflag", 1).svar).toEqual({});
+    expect(vaelgMedTal(ryg, { guleflag: ["psyke"] }, "guleflag", 1).svar).toEqual({ guleflag: ["ingen"] });
+  });
+
+  it("'Ingen røde flag' skrives i notatet, fremhæver intet flag og N sætter det aldrig", async () => {
+    const { ryg } = await import("../indhold/ryg");
+    const { sorterFlag } = await import("./flag");
+    expect(bygNotat(ryg, { roedeflag: ["ingen"] })).toMatch(/^S: Benægter tidligere kræft/);
+    expect(udfyldNormale(ryg, {}).roedeflag).toBeUndefined();
+    const flag = sorterFlag(ryg, { roedeflag: ["ingen"] });
+    expect(flag.matcher).toEqual([]);
+    expect(flag.oevrige).toHaveLength(ryg.roedeFlag.length); // alle røde flag vises stadig
+  });
+});
+
+describe("næste valgfelt (tal og Enter) springer fritekst over, så D og A ikke skrives i notatet", () => {
+  it.each(Object.values(INDHOLD).filter((region) => region !== undefined))("$navn: aldrig et tekstfelt, og sidste valgfelt bliver stående", (region) => {
+    const felter = synligeFelter(region, {}, false);
+    const valgfelter = felter.filter((felt) => felt.type !== "tekst");
+    for (const felt of felter) {
+      const naeste = felter.find((item) => item.id === naesteValgfelt(region, {}, felt.id, false))!;
+      expect(naeste.type, felt.id).not.toBe("tekst");
+    }
+    const sidste = valgfelter[valgfelter.length - 1].id;
+    expect(naesteValgfelt(region, {}, sidste, false)).toBe(sidste);
+    // Enter i det sidste fritekstfelt går tilbage til sidste valgfelt, så genvejene virker igen.
+    expect(naesteValgfelt(region, {}, felter[felter.length - 1].id, false)).toBe(sidste);
+  });
+
+  it("fritekst nås stadig med pil ned", () => {
+    expect(naboFelt(hals, {}, "strepa", 1)).toBe("objektivt-tekst");
   });
 });
