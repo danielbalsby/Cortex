@@ -40,7 +40,7 @@ S: Smerter i lænden uden udstråling. Akut debut ved løft eller vrid.
 - Spondylolistese (diff-spondylolistese)
 - Anden årsag til ben- og lændesmerter (diff-andet)
 
-## Henvisning (12, statisk liste)
+## Henvisning (13, statisk liste)
 
 - Fysioterapi (eller kiropraktor) · elektiv (hen-fys)
 - Akut indlæggelse via CVI · akut (hen-cauda)
@@ -48,6 +48,7 @@ S: Smerter i lænden uden udstråling. Akut debut ved løft eller vrid.
 - Akutmodtagelse · akut (hen-infektion)
 - Pakkeforløb · subakut (hen-malignitet)
 - Rygsektionen, Rigshospitalet (konference) / Akut Modtagelse · akut (hen-fraktur)
+- Røntgen af columna (hen-roentgen)
 - MR af columna lumbalis (fra almen praksis) · elektiv (hen-mr)
 - Rygkirurgisk vurdering · elektiv (hen-rod-kirurgi)
 - Reumatologisk rygfunktion, Rigshospitalet, Valdemar Hansens Vej (elektiv) · elektiv (hen-reumatologi)

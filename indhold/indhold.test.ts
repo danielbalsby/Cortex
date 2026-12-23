@@ -179,12 +179,15 @@ describe.each(regioner)("indhold: $navn", (region) => {
       for (const id of behandling.forslagVed ?? []) {
         expect(behandling.gaelderFor ?? [], `"${behandling.id}" foreslås ved "${id}", men gælder ikke for den`).toContain(id);
       }
+      for (const gruppe of behandling.foreslaaHvis ?? []) tjekBetingelser(gruppe, `foreslaaHvis i "${behandling.id}"`);
+      for (const gruppe of behandling.medmindre ?? []) tjekBetingelser(gruppe, `medmindre i "${behandling.id}"`);
     }
     for (const henvisning of region.henvisning) {
       for (const id of [...(henvisning.gaelderFor ?? []), ...(henvisning.forslagVed ?? [])]) {
         expect(diffIder, `"${henvisning.id}" henviser til ukendt diagnose "${id}"`).toContain(id);
       }
       for (const gruppe of henvisning.foreslaaHvis ?? []) tjekBetingelser(gruppe, `foreslaaHvis i "${henvisning.id}"`);
+      for (const gruppe of henvisning.medmindre ?? []) tjekBetingelser(gruppe, `medmindre i "${henvisning.id}"`);
       if (henvisning.forslagVed?.length)
         expect(henvisning.foreslaaHvis?.length ?? 0, `"${henvisning.id}" har forslagVed uden foreslaaHvis`).toBeGreaterThan(0);
     }

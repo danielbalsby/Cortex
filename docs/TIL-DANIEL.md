@@ -2,6 +2,25 @@
 
 Status 2026-11-17. Du har besluttet at starte fase 3 (forslag) før dit testresultat fra `docs/ux-review/test-frase-mod-cortex.md`; testen er stadig relevant for notatdelen. Halten hos børn og alloplastik står fortsat kun på listen (`review/MANGLER.md`). Vercel-henvisningerne er ikke rørt.
 
+## Lænderyg: forslag til diagnose og plan (2026-12-23, UDKAST)
+
+| Valgt diagnose | Foreslås med ét tryk (A) |
+|---|---|
+| Uspecifikke lænderygsmerter | under 12 uger: råd og analgetika · under 6 uger uden røde flag: "ikke indikation for billeddiagnostik" · fra 6 uger: superviseret træning · fra 6 uger med sygemelding: arbejdsfastholdelse |
+| Lumbal rodaffektion | som ovenfor, og træning fra start ved udstråling under knæet |
+| Spinalstenose | superviseret træning |
+| Kompressionsbrud | røntgen af columna |
+| Spondylartrit | blodprøver |
+| Malignitet | blodprøver og pakkeforløb |
+| Infektion | akutmodtagelse |
+| Cauda equina, eller betydende parese ved rodaffektion, stenose, malignitet eller kompressionsbrud | kun akut indlæggelse via CVI |
+
+**Mine fortolkninger, som du bør se på:**
+- "Nyopstået" er sat til under 12 uger for råd og analgetika. Kilden angiver ingen grænse.
+- Kilden siger, at træning ikke har bedre effekt i akutfasen (0–4 uger). Feltet hedder "Under 6 uger", så træning foreslås først fra 6 uger ved uspecifikke smerter.
+- "Betydende parese" foreslår akut indlæggelse, selv om Region H kræver, at paresen er nyopstået inden for 2 uger eller progredierende. Det kan felterne ikke afgøre.
+- Region H er selv uenig om malignitet (pakkeforløb eller akutmodtagelse). Forslaget følger pakkeforløb, som du afgjorde 2026-11-16; konflikten står på punktet.
+
 ## Rolig konsultationsskærm (2026-11-24)
 
 Højre side tager nu udgangspunkt i dine valg (progressive disclosure). Intet klinisk indhold er ændret, og intet punkt er fjernet.

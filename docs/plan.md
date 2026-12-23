@@ -296,4 +296,12 @@ Lægen ønsker hjælp til at vælge den mest sandsynlige diagnose og plan. Valgt
 
 - PR 72–76 er flettet sammen med main: "Ingen røde flag"/"Ingen gule flag" i lænderyg (bruger det fælles `alene`-valg), færre objektive rækker i skulder (tast `F`), rolig "Obs diagnoser", 6 behandlingsvalg i lænderyg og henvisningstekst med kopiknap.
 - Rettet: efter det sidste svar landede markøren i "Supplerende", så `D` og `A` blev skrevet i notatet. Tal og `Enter` springer nu fritekst over; fritekst nås med piletasterne eller musen (`naesteValgfelt` i `lib/tastatur.ts`).
-- Ikke med: forslag til diagnose og plan i lænderyg.
+- Ikke med: forslag til diagnose og plan i lænderyg. (Bygget samme dag, se §12.)
+
+## 12. Forslag til diagnose og plan i lænderyg (lægens valg 2026-12-23)
+
+- 8 af 10 differentialdiagnoser har `foreneligHvis`. Uspecifikke lænderygsmerter foreslås først, når røde flag og cauda er besvaret negativt. Spondylolistese og "anden årsag" kan ikke registreres med felterne og foreslås ikke.
+- Planforslag pr. diagnose med `forslagVed`/`foreslaaHvis`. Nyt fælles, valgfrit felt `medmindre` i `typer.ts` (samme navn og betydning som i `Score`): punktet foreslås ikke, når fundet er registreret. Bruges, så råd, medicin og pakkeforløb ikke foreslås ved cauda equina eller betydende parese; dér foreslås kun akut indlæggelse.
+- Nyt henvisningspunkt: røntgen af columna ved frakturmistanke (Region H 2025).
+- Henvisninger, der kræver alder, antal uger eller operationsønske (MR, rygkirurgi, reumatologi, spinalstenose, spondylartrit), foreslås ikke automatisk; de vises med kriterier ved den valgte diagnose.
+- Alt er UDKAST. Røde flag er ikke ændret. Test: `lib/forslag-ryg.test.ts`.

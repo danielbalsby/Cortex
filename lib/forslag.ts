@@ -45,11 +45,12 @@ export type PlanForslag = {
 export function planForslag(region: Region, svar: Svar, valgte: readonly string[]): PlanForslag {
   const diagnoser = region.differentialdiagnoser.filter((d) => valgte.includes(d.id)).map((d) => d.id);
   const ved = (ids: string[] | undefined) => (ids ?? []).some((id) => diagnoser.includes(id));
+  const spaerret = (grupper: Betingelse[][] | undefined) => betingelsesStatus(grupper, svar) === "matcher";
   const behandling = region.behandling
-    .filter((b) => ved(b.forslagVed) && (!b.foreslaaHvis || betingelsesStatus(b.foreslaaHvis, svar) === "matcher"))
+    .filter((b) => ved(b.forslagVed) && !spaerret(b.medmindre) && (!b.foreslaaHvis || betingelsesStatus(b.foreslaaHvis, svar) === "matcher"))
     .map((b) => b.id);
   const henvisning = region.henvisning
-    .filter((h) => ved(h.forslagVed) && betingelsesStatus(h.foreslaaHvis, svar) === "matcher")
+    .filter((h) => ved(h.forslagVed) && !spaerret(h.medmindre) && betingelsesStatus(h.foreslaaHvis, svar) === "matcher")
     .map((h) => h.id);
   const forslag = [...behandling, ...henvisning];
   const vurder = region.henvisning

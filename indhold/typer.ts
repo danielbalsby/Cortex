@@ -102,6 +102,9 @@ export type Behandling = Kildebelagt & {
   // Valgfri: punktet foreslås kun, når betingelserne passer med lægens fund (fx alder, allergi).
   // Udeladt = foreslås ved forslagVed som hidtil. Skjuler aldrig punktet; det står stadig på listen.
   foreslaaHvis?: Betingelse[][];
+  // Valgfri: punktet foreslås ikke, hvis en af grupperne passer (fx "hold dig aktiv" ved betydende parese).
+  // Skjuler aldrig punktet. Ubesvaret spærrer ikke.
+  medmindre?: Betingelse[][];
   notat: string; // sætning til P, hvis lægen krydser den af
 };
 
@@ -116,6 +119,9 @@ export type Henvisning = Kildebelagt & {
   // Uden foreslaaHvis foreslås henvisningen aldrig automatisk; den vises med sine kriterier.
   forslagVed?: string[];
   foreslaaHvis?: Betingelse[][];
+  // Valgfri: punktet foreslås ikke, hvis en af grupperne passer (fx "hold dig aktiv" ved betydende parese).
+  // Skjuler aldrig punktet. Ubesvaret spærrer ikke.
+  medmindre?: Betingelse[][];
   notat: string; // sætning til P, hvis lægen krydser den af
 };
 
