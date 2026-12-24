@@ -22,6 +22,8 @@ export type Handling =
   | { type: "naeste" }
   | { type: "tal"; tal: number }
   | { type: "normal" }
+  | { type: "standardforloeb" }
+  | { type: "godkendForudfyldte" }
   | { type: "flereFund" }
   | { type: "fortryd" }
   | { type: "tilNotat" }
@@ -62,6 +64,8 @@ export function tolkTast(tast: Tast, fokus: Fokus, skaerm: Skaerm, blok: BlokId 
   // A tager "Forslag til plan" med i P (ét tryk, én fortryd); D flytter fokus til de forenelige diagnoser.
   if (fokus !== "tekst" && (tast.key === "a" || tast.key === "A")) return { type: "tagForslag" };
   if (fokus !== "tekst" && (tast.key === "d" || tast.key === "D")) return { type: "tilDiagnoser" };
+  // G godkender alle forudfyldte fund fra standardforløbet (ét tryk, én fortryd).
+  if (fokus !== "tekst" && (tast.key === "g" || tast.key === "G")) return { type: "godkendForudfyldte" };
   if (fokus === "egen" || fokus === "panel") return INGEN;
 
   // Enter går til næste valgfelt og springer fritekst over; piletasterne går også i fritekst.
@@ -72,6 +76,8 @@ export function tolkTast(tast: Tast, fokus: Fokus, skaerm: Skaerm, blok: BlokId 
   if (fokus === "tekst") return INGEN; // almindelig skrivning
   if (/^[1-9]$/.test(tast.key)) return { type: "tal", tal: Number(tast.key) };
   if (tast.key === "n" || tast.key === "N") return { type: "normal" };
+  // S forudfylder regionens standardforløb. Fundene kommer først i notatet, når de er godkendt (G).
+  if (tast.key === "s" || tast.key === "S") return { type: "standardforloeb" };
   // F folder de ekstra fund ud eller ind (fx skulderens bekræftende tests).
   if (tast.key === "f" || tast.key === "F") return { type: "flereFund" };
   return INGEN;

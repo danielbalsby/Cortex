@@ -69,6 +69,18 @@ describe.each(regioner)("indhold: $navn", (region) => {
     else expect(nFund, "ny region uden låst N-liste").toEqual([]);
   });
 
+  it("har et standardforløb uden felter, der indgår i et rødt flag", () => {
+    const flagFelter = new Set(region.roedeFlag.flatMap((flag) => (flag.fremhaevHvis ?? []).flat().map((b) => b.felt)));
+    for (const [id, vaerdi] of Object.entries(region.standardforloeb?.fund ?? {})) {
+      const felt = felter.find((item) => item.id === id);
+      expect(felt, `standardforløb: ukendt felt "${id}"`).toBeDefined();
+      expect(flagFelter.has(id), `"${id}" indgår i et rødt flag og må ikke forudfyldes`).toBe(false);
+      expect(felt?.kunTilFlag || felt?.visHvis || felt?.ekstra, `"${id}" vises ikke altid i notatet`).toBeFalsy();
+      expect(felt?.type, `"${id}" har forkert type`).toBe(Array.isArray(vaerdi) ? "flere" : "enkelt");
+      for (const valg of [vaerdi].flat()) expect(felt?.valg?.map((v) => v.id), `"${id}"`).toContain(valg);
+    }
+  });
+
   it("har visHvis-betingelser, der peger på eksisterende felter og valg", () => {
     for (const felt of felter) tjekBetingelser(felt.visHvis, `visHvis i "${felt.id}"`);
   });

@@ -32,6 +32,16 @@ describe("tolkTast – region åben", () => {
     expect(tolkTast({ key: "Enter" }, "felt", "region")).toEqual({ type: "naeste" });
   });
 
+  it("S forudfylder standardforløbet, G godkender – ikke i tekstfelter, og S ikke fra beslutningsstøtten", () => {
+    expect(tolkTast({ key: "s" }, "felt", "region")).toEqual({ type: "standardforloeb" });
+    expect(tolkTast({ key: "G" }, "felt", "region")).toEqual({ type: "godkendForudfyldte" });
+    expect(tolkTast({ key: "g" }, "egen", "region")).toEqual({ type: "godkendForudfyldte" });
+    expect(tolkTast({ key: "s" }, "panel", "region")).toEqual({ type: "ingen" });
+    expect(tolkTast({ key: "s" }, "tekst", "region")).toEqual({ type: "ingen" });
+    expect(tolkTast({ key: "g" }, "tekst", "region")).toEqual({ type: "ingen" });
+    expect(tolkTast({ key: "g", repeat: true }, "felt", "region")).toEqual({ type: "ingen" });
+  });
+
   it("holdt Esc, tal og Ctrl+Z gentager ikke; piletaster må gentage", () => {
     expect(tolkTast({ key: "Escape", repeat: true }, "felt", "region")).toEqual({ type: "ingen" });
     expect(tolkTast({ key: "3", repeat: true }, "felt", "region")).toEqual({ type: "ingen" });
