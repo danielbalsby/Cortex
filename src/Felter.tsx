@@ -12,13 +12,33 @@ type Props = {
   onAktiv: (feltId: string) => void;
   onSvar: (feltId: string, vaerdi: string | string[]) => void;
   nSat?: readonly string[]; // felter udfyldt af N og ikke rørt siden
+  forudfyldte?: Svar; // fund fra standardforløbet, som ikke er godkendt endnu
+  onStandardforloeb?: () => void;
   flereFund?: boolean; // ekstra fund foldet ud (tast F)
   onFlereFund?: () => void;
 };
 
-export function Felter({ region, svar, aktivFelt, onAktiv, onSvar, nSat = [], flereFund = false, onFlereFund }: Props) {
+export function Felter({
+  region,
+  svar,
+  aktivFelt,
+  onAktiv,
+  onSvar,
+  nSat = [],
+  forudfyldte = {},
+  onStandardforloeb,
+  flereFund = false,
+  onFlereFund
+}: Props) {
+  // Knappen vises kun, før lægen er gået i gang; S virker stadig bagefter.
+  const visStandard = region.standardforloeb && Object.keys(svar).length === 0 && Object.keys(forudfyldte).length === 0;
   return (
     <>
+      {visStandard && (
+        <button className="standardforloeb" onMouseDown={(event) => event.preventDefault()} onClick={onStandardforloeb}>
+          <kbd>S</kbd> {region.standardforloeb?.navn}
+        </button>
+      )}
       {region.grupper.map((gruppe) => {
         const viste = gruppe.felter.filter((felt) => erVist(felt, svar, flereFund));
         const foldet = sammenfoldede(gruppe.felter, svar);
@@ -56,6 +76,7 @@ export function Felter({ region, svar, aktivFelt, onAktiv, onSvar, nSat = [], fl
               vaerdi={svar[felt.id]}
               aktiv={felt.id === aktivFelt}
               afN={nSat.includes(felt.id)}
+              forudfyldt={felt.id in svar ? undefined : forudfyldte[felt.id]}
               onAktiv={onAktiv}
               onSvar={onSvar}
             />
@@ -73,6 +94,7 @@ function FeltRaekke({
   vaerdi,
   aktiv,
   afN,
+  forudfyldt,
   onAktiv,
   onSvar
 }: {
@@ -80,6 +102,7 @@ function FeltRaekke({
   vaerdi: string | string[] | undefined;
   aktiv: boolean;
   afN: boolean;
+  forudfyldt: string | string[] | undefined;
   onAktiv: Props["onAktiv"];
   onSvar: Props["onSvar"];
 }) {
@@ -125,6 +148,8 @@ function FeltRaekke({
 
   const valgte = Array.isArray(vaerdi) ? vaerdi : vaerdi ? [vaerdi] : [];
 
+  const foreslaaet = (valgId: string) => (Array.isArray(forudfyldt) ? forudfyldt.includes(valgId) : forudfyldt === valgId);
+
   function klik(valgId: string) {
     onAktiv(felt.id);
     const valgt = valgte.includes(valgId);
@@ -153,8 +178,14 @@ function FeltRaekke({
         {(felt.valg ?? []).map((valg, index) => (
           <button
             key={valg.id}
-            className={valgte.includes(valg.id) ? (afN ? "chip valgt afN" : "chip valgt") : "chip"}
-            title={afN && valgte.includes(valg.id) ? "Sat med N – ikke bekræftet enkeltvis" : valg.hjaelp}
+            className={valgte.includes(valg.id) ? (afN ? "chip valgt afN" : "chip valgt") : foreslaaet(valg.id) ? "chip forudfyldt" : "chip"}
+            title={
+              afN && valgte.includes(valg.id)
+                ? "Sat med N – ikke bekræftet enkeltvis"
+                : foreslaaet(valg.id)
+                  ? "Forudfyldt – kommer først i notatet, når du godkender (G)"
+                  : valg.hjaelp
+            }
             aria-pressed={valgte.includes(valg.id)}
             tabIndex={-1}
             // Fokus bliver på rækken, så tal og piletaster virker efter et museklik.
@@ -163,6 +194,7 @@ function FeltRaekke({
           >
             {aktiv && index < 9 && <kbd>{index + 1}</kbd>}
             {valg.label}
+            {foreslaaet(valg.id) && <span className="nMaerke" aria-label="forudfyldt, ikke godkendt">?</span>}
             {afN && valgte.includes(valg.id) && <span className="nMaerke">N</span>}
           </button>
         ))}

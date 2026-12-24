@@ -5,6 +5,7 @@ import { eksempel } from "../indhold/eksempel";
 import type { Svar } from "../indhold/typer";
 import { planForslag } from "../lib/forslag";
 import { kopier } from "../lib/kopier";
+import { foersteUbesvarede, forudfyld, godkendForudfyldte } from "../lib/standardforloeb";
 import { alleFelter, bygNotat, saetSvar, skjulteSvar, synligeSvar } from "../lib/notat";
 import { erVist, naboFelt, naesteValgfelt, sammenfoldede, udfyldNormale, vaelgMedTal } from "../lib/tastatur";
 import { Beslutningsstoette, FlagStribe } from "./Beslutningsstoette";
@@ -19,7 +20,7 @@ import { tolkTast, type Fokus, type Skaerm } from "./tast";
 
 const NULSTIL_VINDUE_MS = 1000;
 
-type Tilstand = { svar: Svar; valgte: string[]; nSat: string[] };
+type Tilstand = { svar: Svar; valgte: string[]; nSat: string[]; forudfyldte: Svar };
 
 // "eksempel" er ikke en klinisk region. Den viser kun, hvordan panelet ser ud (tast 0).
 type Aaben = RegionId | "eksempel" | "gennemgang";
@@ -43,6 +44,8 @@ export function App() {
   const [historik, setHistorik] = useState<Tilstand[]>([]);
   // Felter, som N har udfyldt, og som lægen ikke har rørt siden. Vises afvigende på knapperne.
   const [nSat, setNSat] = useState<string[]>([]);
+  // Fund fra standardforløbet (S), som lægen endnu ikke har godkendt (G). Indgår hverken i notat, flag eller forslag.
+  const [forudfyldte, setForudfyldte] = useState<Svar>({});
   // Ekstra fund (fx skulderens bekræftende tests) foldet ud. Kun visning – ikke en del af notatet.
   const [flereFund, setFlereFund] = useState(false);
   // Den konsultation, der blev ryddet ved Esc Esc eller regionsskift – kan hentes tilbage med Ctrl+Z.
@@ -52,18 +55,21 @@ export function App() {
   const aktiv = region === "eksempel" ? eksempel : ALLE_REGIONER.find((item) => item.id === region);
   const notat = indhold ? bygNotat(indhold, svar, valgte) : "";
   const synlige = indhold ? synligeSvar(indhold, svar) : svar;
+  const antalForudfyldte = Object.keys(forudfyldte).length;
   const skjulte = indhold ? skjulteSvar(indhold, svar) : [];
 
   // Skift af region rydder altid svarene: et notat hører til én region.
   function vaelgRegion(id: Aaben | undefined) {
     const nyt = hentIndhold(id);
-    if (region && (Object.keys(svar).length > 0 || valgte.length > 0)) ryddet.current = { region, svar, valgte, nSat, historik };
+    if (region && (Object.keys(svar).length > 0 || valgte.length > 0 || antalForudfyldte > 0))
+      ryddet.current = { region, svar, valgte, nSat, forudfyldte, historik };
     setRegion(id);
     const nyBlok = id ? blokFor(id) : undefined;
     if (nyBlok) setBlok(nyBlok);
     setSvar({});
     setValgte([]);
     setNSat([]);
+    setForudfyldte({});
     setHistorik([]);
     setKopiStatus("");
     setFlereFund(false);
@@ -92,7 +98,7 @@ export function App() {
   }
 
   function husk() {
-    setHistorik((h) => [...h.slice(-49), { svar, valgte, nSat }]);
+    setHistorik((h) => [...h.slice(-49), { svar, valgte, nSat, forudfyldte }]);
   }
 
   function fortryd() {
@@ -107,6 +113,7 @@ export function App() {
       setSvar(gammel.svar);
       setValgte(gammel.valgte);
       setNSat(gammel.nSat);
+      setForudfyldte(gammel.forudfyldte);
       setHistorik(gammel.historik);
       setKopiStatus("");
       const genskabt = hentIndhold(gammel.region);
@@ -117,6 +124,7 @@ export function App() {
     setSvar(forrige.svar);
     setValgte(forrige.valgte);
     setNSat(forrige.nSat);
+    setForudfyldte(forrige.forudfyldte);
     setKopiStatus("");
   }
 
@@ -128,8 +136,25 @@ export function App() {
       (id) => JSON.stringify(svar[id]) !== JSON.stringify(naeste[id])
     );
     setNSat((nu) => (fraN ? [...new Set([...nu, ...aendret])] : nu.filter((id) => !aendret.includes(id))));
+    // Et felt, lægen selv har rørt, er ikke længere forudfyldt – heller ikke, hvis svaret slettes igen.
+    setForudfyldte((nu) => Object.fromEntries(Object.entries(nu).filter(([id]) => !aendret.includes(id))));
     setSvar(naeste);
     setKopiStatus(""); // kvitteringen gælder kun det notat, der blev kopieret
+  }
+
+  // S: forudfyld det typiske forløb og gå til det første felt, lægen selv skal besvare.
+  function startStandardforloeb() {
+    if (!indhold?.standardforloeb || antalForudfyldte > 0) return;
+    const fund = forudfyld(indhold, svar);
+    if (Object.keys(fund).length === 0) return;
+    husk();
+    setForudfyldte(fund);
+    setAktivFelt(foersteUbesvarede(indhold, svar, fund, flereFund) ?? aktivFelt);
+  }
+
+  // G: ét tryk godkender alle forudfyldte fund. De bliver lægens svar og kommer i notatet.
+  function godkendAlle() {
+    if (indhold && antalForudfyldte > 0) opdaterSvar(godkendForudfyldte(indhold, svar, forudfyldte));
   }
 
   function vaelgPunkt(id: string) {
@@ -198,13 +223,13 @@ export function App() {
           if (indhold) setAktivFelt(naboFelt(indhold, svar, aktivFelt, handling.retning, flereFund));
           return;
         case "naeste":
-          if (indhold) setAktivFelt(naesteValgfelt(indhold, svar, aktivFelt, flereFund));
+          if (indhold) setAktivFelt(naesteValgfelt(indhold, svar, aktivFelt, flereFund, forudfyldte));
           return;
         case "tal": {
           if (!indhold || !aktivFelt) return;
           const resultat = vaelgMedTal(indhold, svar, aktivFelt, handling.tal);
           opdaterSvar(resultat.svar);
-          if (resultat.rykFrem) setAktivFelt(naesteValgfelt(indhold, resultat.svar, aktivFelt, flereFund));
+          if (resultat.rykFrem) setAktivFelt(naesteValgfelt(indhold, resultat.svar, aktivFelt, flereFund, forudfyldte));
           return;
         }
         case "tilNotat": {
@@ -224,6 +249,12 @@ export function App() {
           return;
         case "normal":
           if (indhold) opdaterSvar(udfyldNormale(indhold, svar, flereFund), true);
+          return;
+        case "standardforloeb":
+          startStandardforloeb();
+          return;
+        case "godkendForudfyldte":
+          godkendAlle();
           return;
         case "flereFund":
           skiftFlereFund();
@@ -291,6 +322,8 @@ export function App() {
             )}
             <Felter
               nSat={nSat}
+              forudfyldte={forudfyldte}
+              onStandardforloeb={startStandardforloeb}
               region={indhold}
               svar={svar}
               aktivFelt={aktivFelt}
@@ -301,7 +334,7 @@ export function App() {
             />
           </section>
           <section className="panel" aria-label="Notat og beslutningsstøtte">
-            <Notat tekst={notat} status={kopiStatus} onKopier={kopierNotat} />
+            <Notat tekst={notat} status={kopiStatus} onKopier={kopierNotat} antalForudfyldte={antalForudfyldte} onGodkend={godkendAlle} />
             <Beslutningsstoette region={indhold} svar={synlige} valgte={valgte} onVaelg={vaelgPunkt} onTagForslag={tagForslag} />
           </section>
         </main>
@@ -342,7 +375,11 @@ export function App() {
         {indhold && (
           <span className="genveje">
             <kbd>1</kbd>–<kbd>9</kbd> vælg · <kbd>↑</kbd>
-            <kbd>↓</kbd> felt · <kbd>⏎</kbd> næste (ikke fritekst) · <kbd>N</kbd> normal · <kbd>V</kbd>/<kbd>P</kbd> på punkt til notat · <kbd>D</kbd> diagnoseforslag · <kbd>A</kbd> tag planforslag · <kbd>Ctrl</kbd>
+            <kbd>↓</kbd> felt · <kbd>⏎</kbd> næste (ikke fritekst) · <kbd>N</kbd> normal · {indhold.standardforloeb && (
+              <>
+                <kbd>S</kbd> standardforløb · <kbd>G</kbd> godkend forudfyldte ·{" "}
+              </>
+            )}<kbd>V</kbd>/<kbd>P</kbd> på punkt til notat · <kbd>D</kbd> diagnoseforslag · <kbd>A</kbd> tag planforslag · <kbd>Ctrl</kbd>
             <kbd>⏎</kbd> kopiér
           </span>
         )}

@@ -48,12 +48,19 @@ export function naboFelt(
  * Næste felt efter et svar (tal) eller Enter. Springer fritekst over: ellers havner markøren i
  * "Supplerende", og genvejene D, V og A bliver skrevet som bogstaver i notatet. Er der ikke flere
  * valgfelter, er svaret det sidste valgfelt. Fritekst nås med piletasterne eller musen.
+ * `forudfyldte` (standardforløb) springes også over, så lægen kun stopper ved det, der mangler svar.
  */
-export function naesteValgfelt(region: Region, svar: Svar, aktivId: string | undefined, flereFund = true): string | undefined {
+export function naesteValgfelt(
+  region: Region,
+  svar: Svar,
+  aktivId: string | undefined,
+  flereFund = true,
+  forudfyldte: Svar = {}
+): string | undefined {
   const alle = alleFelter(region);
   const fra = alle.findIndex((felt) => felt.id === aktivId);
   const kandidat = (felt: Felt) => felt.type !== "tekst" && erVist(felt, svar, flereFund);
-  return (alle.slice(fra + 1).find(kandidat) ?? alle.slice(0, fra + 1).reverse().find(kandidat))?.id ?? aktivId;
+  return (alle.slice(fra + 1).find((felt) => kandidat(felt) && !(felt.id in forudfyldte)) ?? alle.slice(0, fra + 1).reverse().find(kandidat))?.id ?? aktivId;
 }
 
 /**

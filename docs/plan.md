@@ -321,3 +321,13 @@ Lægen ønsker hjælp til at vælge den mest sandsynlige diagnose og plan. Valgt
 - Feltet Akillessene har fået et tredje valg, "Øm/fortykket, Thompson neg.". Ingen ny række, og de to øvrige valg samt `flag-akilles` er uændrede.
 - Ved smæld i læggen eller andre fund, der kræver vurdering samme dag, foreslås ikke træning, kun den akutte vej.
 - Fysioterapi og henvisning efter 3 måneder vises med kriterier, men foreslås ikke automatisk. Alt er UDKAST.
+
+## 15. Standardforløb i lænderyg (lægens valg 2026-12-24)
+
+- Tast `S` (eller knappen øverst) forudfylder "Akut lændesmerte, ukompliceret": 13 fund, gule og stiplede. Markøren går kun til de felter, der mangler svar. Tast `G` godkender de forudfyldte fund samlet; `Ctrl+Z` fortryder.
+- Forudfyldte fund holdes adskilt fra lægens svar (`lib/standardforloeb.ts`). Før `G` indgår de hverken i notat, røde flag eller forslag.
+- Røde flag forudfyldes aldrig: lægen svarer selv på blære/tarm/ridebukse og røde flag, og intet forudfyldt fund må fremhæve et rødt flag (test i `indhold/indhold.test.ts`).
+- Tidligere episoder, almentilstand, gang/holdning, kraft og sensibilitet kan også udløse et rødt flag. De forudfyldes efter lægens valg på beslutningskort 2026-12-24 og godkendes samlet med resten.
+- Målt i Chromium, inkl. regionsvalg og kopiering, samme færdige notat: 22 tastetryk før, 10 efter.
+- Et fund, der ikke er undersøgt, fjernes ved at vælge det og fravælge det igen.
+- Valget af de 13 fund (bl.a. nedsat bevægelighed) er Claudes forslag til det typiske forløb, ikke kildebelagt. Rettes i `indhold/ryg.ts`. Andre regioner får et standardforløb ved at tilføje `standardforloeb` i indholdsfilen.

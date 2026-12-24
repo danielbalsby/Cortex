@@ -24,6 +24,10 @@ const N_FUND: Record<string, string[]> = {
   bihuler: [],
   hud: [],
 };
+// Røde flag-felter, som et standardforløb (tast S) aldrig må forudfylde. En region med standardforløb skal stå her.
+const ALDRIG_FORUDFYLDT: Record<string, string[]> = {
+  ryg: ["cauda", "roedeflag", "rektal"]
+};
 const DATO = /^\d{4}-\d{2}-\d{2}$/;
 
 function unikke(ider: string[], hvad: string) {
@@ -67,6 +71,25 @@ describe.each(regioner)("indhold: $navn", (region) => {
     const nFund = felter.filter((felt) => (felt.valg ?? []).some((valg) => valg.normal)).map((felt) => felt.id);
     if (region.id in N_FUND) expect(nFund.sort()).toEqual([...N_FUND[region.id]].sort());
     else expect(nFund, "ny region uden låst N-liste").toEqual([]);
+  });
+
+  it("har et standardforløb uden røde flag-felter og uden fund, der fremhæver et rødt flag", () => {
+    if (!region.standardforloeb) return;
+    const aldrig = ALDRIG_FORUDFYLDT[region.id];
+    expect(aldrig, "region med standardforløb uden låst liste over røde flag-felter").toBeDefined();
+    for (const id of aldrig) expect(feltIder, `ukendt felt "${id}"`).toContain(id);
+    const fremhaever = new Set(region.roedeFlag.flatMap((flag) => (flag.fremhaevHvis ?? []).flat().map((b) => `${b.felt}=${b.er}`)));
+    for (const [id, vaerdi] of Object.entries(region.standardforloeb.fund)) {
+      const felt = felter.find((item) => item.id === id);
+      expect(felt, `standardforløb: ukendt felt "${id}"`).toBeDefined();
+      expect(aldrig, `"${id}" er et rødt flag-felt og må ikke forudfyldes`).not.toContain(id);
+      expect(felt?.kunTilFlag || felt?.visHvis || felt?.ekstra, `"${id}" vises ikke altid i notatet`).toBeFalsy();
+      expect(felt?.type, `"${id}" har forkert type`).toBe(Array.isArray(vaerdi) ? "flere" : "enkelt");
+      for (const valg of [vaerdi].flat()) {
+        expect(felt?.valg?.map((v) => v.id), `"${id}"`).toContain(valg);
+        expect(fremhaever.has(`${id}=${valg}`), `"${id}=${valg}" fremhæver et rødt flag`).toBe(false);
+      }
+    }
   });
 
   it("har visHvis-betingelser, der peger på eksisterende felter og valg", () => {

@@ -155,9 +155,17 @@ export type Score = Kildebelagt & {
   trin: { fra: number; til: number; tekst: string }[];
 };
 
+/**
+ * Det typiske, ukomplicerede forløb (tast S). Fundene er forslag: de vises markeret i felterne og kommer
+ * først i notatet, når lægen godkender dem samlet (tast G). Regionens rene røde flag-felter
+ * og fund, der fremhæver et rødt flag, må aldrig stå her (testen fejler).
+ */
+export type Standardforloeb = { navn: string; fund: Svar };
+
 export type Region = {
   id: string;
   navn: string;
+  standardforloeb?: Standardforloeb;
   grupper: FeltGruppe[]; // indtastning: rækkefølgen på skærmen
   notat: NotatAfsnit[]; // notatskabelon: rækkefølge og overskrifter i notatet
   kilder: Kilde[];
