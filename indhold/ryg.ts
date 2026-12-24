@@ -34,19 +34,24 @@ export const ryg: Region = {
   id: "ryg",
   navn: "Lænderyg",
 
-  // Tast S. Felter, der indgår i et rødt flag, er bevidst udeladt og skal besvares hver gang: tidligere episoder,
-  // blære/tarm/ridebukse, røde flag, almentilstand, gang/holdning, kraft og sensibilitet.
+  // Tast S. Blære/tarm/ridebukse og røde flag er bevidst udeladt og skal besvares hver gang. Tidligere episoder,
+  // almentilstand, gang/holdning, kraft og sensibilitet forudfyldes efter lægens valg 2026-12-24.
   standardforloeb: {
     navn: "Akut lændesmerte, ukompliceret",
     fund: {
       udbredning: "laend",
       debut: "akut",
       varighed: "dage",
+      tidligere: "foerste",
       claudicatio: "nej",
       guleflag: ["ingen"],
+      almen: "upaavirket",
+      holdning: "normal",
       bevaegelighed: "nedsat",
       lasegue: "neg",
-      reflekser: "normale"
+      kraft: "normal",
+      reflekser: "normale",
+      sensibilitet: "normal"
     }
   },
 

@@ -157,8 +157,8 @@ export type Score = Kildebelagt & {
 
 /**
  * Det typiske, ukomplicerede forløb (tast S). Fundene er forslag: de vises markeret i felterne og kommer
- * først i notatet, når lægen godkender dem samlet (tast G). Felter, der indgår i et rødt flag, må aldrig
- * stå her (testen fejler).
+ * først i notatet, når lægen godkender dem samlet (tast G). Regionens rene røde flag-felter
+ * og fund, der fremhæver et rødt flag, må aldrig stå her (testen fejler).
  */
 export type Standardforloeb = { navn: string; fund: Svar };
 
